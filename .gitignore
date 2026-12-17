@@ -3,10 +3,7 @@ node_modules/
 .env.*
 !.env.example
 
-# Night shift output: regenerated every run.
-# runs/ stays tracked so the unattended log can be committed.
-state/
-reports/
+# Night shift output is committed: runs/, state/, and reports/.
 
 # Omega and Tirion local state
 .omega/
