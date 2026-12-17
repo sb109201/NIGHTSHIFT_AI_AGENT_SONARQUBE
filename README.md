@@ -29,7 +29,7 @@ npm install
 cp .env.example .env   # optional: add SonarQube credentials
 ```
 
-For SonarQube Cloud, fill in `sonar-project.properties` (`sonar.organization`, `sonar.projectKey`) and put the same values plus a token in `.env`.
+SonarQube Cloud is connected as organization `sb109201`, project `sb109201_NIGHTSHIFT_AI_AGENT_SONARQUBE`, at `https://sonarcloud.io`. Those values are in `sonar-project.properties`. Put `SONAR_TOKEN` in `.env`, and the same organization and project key if you need to override them.
 
 ## Run
 
