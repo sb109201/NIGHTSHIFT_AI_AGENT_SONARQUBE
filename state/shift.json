@@ -1,0 +1,24 @@
+{
+  "runId": "2026-12-17T05-27-07-067Z",
+  "status": "finished",
+  "live": false,
+  "startedAt": "2026-12-17T05:27:07.068Z",
+  "starts": [
+    {
+      "at": "2026-12-17T05:27:07.068Z",
+      "pid": 52769,
+      "mode": "fresh"
+    }
+  ],
+  "signals": [],
+  "completedSteps": [
+    "input",
+    "scan",
+    "plan",
+    "fix",
+    "report",
+    "final"
+  ],
+  "endedAt": "2026-12-17T05:27:07.119Z",
+  "lastStatus": "succeeded"
+}
