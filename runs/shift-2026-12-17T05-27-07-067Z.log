@@ -1,0 +1,32 @@
+2026-12-17T05:27:07.068Z [shift] starting shift 2026-12-17T05-27-07-067Z (dry run)
+2026-12-17T05:27:07.069Z [shift] state: /Users/bibhabmukhopadhyay/Desktop/NIGHTSHIFT_AI_AGENT_SONARQUBE/state/ log: /Users/bibhabmukhopadhyay/Desktop/NIGHTSHIFT_AI_AGENT_SONARQUBE/runs/shift-2026-12-17T05-27-07-067Z.log
+2026-12-17T05:27:07.074Z [workflow] step input started
+2026-12-17T05:27:07.076Z [workflow] step input finished
+2026-12-17T05:27:07.077Z [workflow] checkpoint saved: superstep 0, next [scan]
+2026-12-17T05:27:07.077Z [workflow] step scan started
+2026-12-17T05:27:07.078Z [scanner] 6 issues from local. SonarQube not configured (needs SONAR_TOKEN, SONAR_ORGANIZATION, SONAR_PROJECT_KEY); using the local deterministic issue list.
+2026-12-17T05:27:07.078Z [workflow] step scan finished
+2026-12-17T05:27:07.079Z [workflow] checkpoint saved: superstep 1, next [plan]
+2026-12-17T05:27:07.079Z [workflow] step plan started
+2026-12-17T05:27:07.079Z [planner] picked 3 of 6 issues; skipped 3
+2026-12-17T05:27:07.079Z [planner]   skip local-4 (javascript:S2068): security issue: a human decides the fix
+2026-12-17T05:27:07.079Z [planner]   skip local-5 (javascript:S5332): security issue: a human decides the fix
+2026-12-17T05:27:07.079Z [planner]   skip local-6 (javascript:S3776): refactor, not a local fix
+2026-12-17T05:27:07.079Z [workflow] step plan finished
+2026-12-17T05:27:07.080Z [workflow] checkpoint saved: superstep 2, next [fix]
+2026-12-17T05:27:07.080Z [workflow] step fix started
+2026-12-17T05:27:07.114Z [planner] tirion: available (tirion 0.5.0.983+a793bae22837); mode: dry run (Tirion is not asked to edit)
+2026-12-17T05:27:07.115Z [planner] local-1: dry run, would run: tirion -C /Users/bibhabmukhopadhyay/Desktop/NIGHTSHIFT_AI_AGENT_SONARQUBE --prompt 'Fix this SonarQube issue. Rule javascript:S1481 (MINOR CODE_SMELL) in demo/legacy.js at line 7: Remove the declaration of the unused '\''unused'\'' variable. Make the smallest local change that resolves it. Do not change behaviour or public API, do not touch other files, do not commit. Reply with one line saying what you changed.' --mode build --access workspace --format text
+2026-12-17T05:27:07.115Z [planner] local-2: dry run, would run: tirion -C /Users/bibhabmukhopadhyay/Desktop/NIGHTSHIFT_AI_AGENT_SONARQUBE --prompt 'Fix this SonarQube issue. Rule javascript:S1440 (MAJOR BUG) in demo/legacy.js at line 8: Replace this '\''=='\'' with '\''==='\'' (use strict equality). Make the smallest local change that resolves it. Do not change behaviour or public API, do not touch other files, do not commit. Reply with one line saying what you changed.' --mode build --access workspace --format text
+2026-12-17T05:27:07.115Z [planner] local-3: dry run, would run: tirion -C /Users/bibhabmukhopadhyay/Desktop/NIGHTSHIFT_AI_AGENT_SONARQUBE --prompt 'Fix this SonarQube issue. Rule javascript:S2486 (MINOR CODE_SMELL) in demo/legacy.js at line 13: Handle this exception or don'\''t catch it at all. Make the smallest local change that resolves it. Do not change behaviour or public API, do not touch other files, do not commit. Reply with one line saying what you changed.' --mode build --access workspace --format text
+2026-12-17T05:27:07.116Z [workflow] step fix finished
+2026-12-17T05:27:07.116Z [workflow] checkpoint saved: superstep 3, next [report]
+2026-12-17T05:27:07.116Z [workflow] step report started
+2026-12-17T05:27:07.117Z [reporter] wrote /Users/bibhabmukhopadhyay/Desktop/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-report.md
+2026-12-17T05:27:07.117Z [workflow] step report finished
+2026-12-17T05:27:07.117Z [workflow] checkpoint saved: superstep 4, next [final]
+2026-12-17T05:27:07.117Z [workflow] step final started
+2026-12-17T05:27:07.117Z [workflow] step final finished
+2026-12-17T05:27:07.118Z [workflow] checkpoint saved: superstep 5, next []
+2026-12-17T05:27:07.119Z [workflow] checkpoint saved: superstep 5, next []
+2026-12-17T05:27:07.119Z [shift] workflow succeeded
