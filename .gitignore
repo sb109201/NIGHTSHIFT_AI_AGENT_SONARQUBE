@@ -1,0 +1,16 @@
+node_modules/
+.env
+.env.*
+!.env.example
+
+# Night shift output: regenerated every run.
+# runs/ stays tracked so the unattended log can be committed.
+state/
+reports/
+
+# Omega and Tirion local state
+.omega/
+.tirion/
+.agents/
+*.tmp
+.DS_Store

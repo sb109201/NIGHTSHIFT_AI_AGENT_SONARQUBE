@@ -1,0 +1,22 @@
+{
+  "name": "nightshift-techdebt-crew",
+  "version": "0.1.0",
+  "description": "A crash-safe tech-debt night crew (Scanner, Planner, Reporter) built with Tirion on Omega, fed by SonarQube.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/index.mjs",
+    "shift": "node --env-file-if-exists=.env src/index.mjs",
+    "shift:live": "NIGHTSHIFT_LIVE=1 node --env-file-if-exists=.env src/index.mjs",
+    "pull-the-plug": "node scripts/pull-the-plug.mjs",
+    "overnight": "node --env-file-if-exists=.env scripts/overnight.mjs",
+    "test": "node scripts/pull-the-plug.mjs"
+  },
+  "dependencies": {
+    "@future-agi/omega-core": "1.4.2",
+    "@future-agi/omega-memory": "1.4.2",
+    "@future-agi/omega-sdk": "1.4.2"
+  }
+}
