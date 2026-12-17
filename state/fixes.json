@@ -1,0 +1,38 @@
+{
+  "local-1": {
+    "key": "local-1",
+    "rule": "javascript:S1481",
+    "file": "demo/legacy.js",
+    "line": 7,
+    "command": "tirion -C /Users/bibhabmukhopadhyay/Desktop/NIGHTSHIFT_AI_AGENT_SONARQUBE --prompt 'Fix this SonarQube issue. Rule javascript:S1481 (MINOR CODE_SMELL) in demo/legacy.js at line 7: Remove the declaration of the unused '\\''unused'\\'' variable. Make the smallest local change that resolves it. Do not change behaviour or public API, do not touch other files, do not commit. Reply with one line saying what you changed.' --mode build --access workspace --format text",
+    "attempts": 1,
+    "startedAt": "2026-12-17T05:27:07.115Z",
+    "status": "dry_run",
+    "note": "dry run: Tirion was not asked to edit; this is the command a live shift runs",
+    "endedAt": "2026-12-17T05:27:07.115Z"
+  },
+  "local-2": {
+    "key": "local-2",
+    "rule": "javascript:S1440",
+    "file": "demo/legacy.js",
+    "line": 8,
+    "command": "tirion -C /Users/bibhabmukhopadhyay/Desktop/NIGHTSHIFT_AI_AGENT_SONARQUBE --prompt 'Fix this SonarQube issue. Rule javascript:S1440 (MAJOR BUG) in demo/legacy.js at line 8: Replace this '\\''=='\\'' with '\\''==='\\'' (use strict equality). Make the smallest local change that resolves it. Do not change behaviour or public API, do not touch other files, do not commit. Reply with one line saying what you changed.' --mode build --access workspace --format text",
+    "attempts": 1,
+    "startedAt": "2026-12-17T05:27:07.115Z",
+    "status": "dry_run",
+    "note": "dry run: Tirion was not asked to edit; this is the command a live shift runs",
+    "endedAt": "2026-12-17T05:27:07.115Z"
+  },
+  "local-3": {
+    "key": "local-3",
+    "rule": "javascript:S2486",
+    "file": "demo/legacy.js",
+    "line": 13,
+    "command": "tirion -C /Users/bibhabmukhopadhyay/Desktop/NIGHTSHIFT_AI_AGENT_SONARQUBE --prompt 'Fix this SonarQube issue. Rule javascript:S2486 (MINOR CODE_SMELL) in demo/legacy.js at line 13: Handle this exception or don'\\''t catch it at all. Make the smallest local change that resolves it. Do not change behaviour or public API, do not touch other files, do not commit. Reply with one line saying what you changed.' --mode build --access workspace --format text",
+    "attempts": 1,
+    "startedAt": "2026-12-17T05:27:07.115Z",
+    "status": "dry_run",
+    "note": "dry run: Tirion was not asked to edit; this is the command a live shift runs",
+    "endedAt": "2026-12-17T05:27:07.115Z"
+  }
+}

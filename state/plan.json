@@ -1,0 +1,58 @@
+{
+  "plannedAt": "2026-12-17T05:27:07.079Z",
+  "picked": [
+    {
+      "key": "local-1",
+      "rule": "javascript:S1481",
+      "severity": "MINOR",
+      "type": "CODE_SMELL",
+      "file": "demo/legacy.js",
+      "line": 7,
+      "message": "Remove the declaration of the unused 'unused' variable.",
+      "tags": [
+        "unused"
+      ]
+    },
+    {
+      "key": "local-2",
+      "rule": "javascript:S1440",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "file": "demo/legacy.js",
+      "line": 8,
+      "message": "Replace this '==' with '===' (use strict equality).",
+      "tags": [
+        "suspicious"
+      ]
+    },
+    {
+      "key": "local-3",
+      "rule": "javascript:S2486",
+      "severity": "MINOR",
+      "type": "CODE_SMELL",
+      "file": "demo/legacy.js",
+      "line": 13,
+      "message": "Handle this exception or don't catch it at all.",
+      "tags": [
+        "error-handling"
+      ]
+    }
+  ],
+  "skipped": [
+    {
+      "key": "local-4",
+      "rule": "javascript:S2068",
+      "reason": "security issue: a human decides the fix"
+    },
+    {
+      "key": "local-5",
+      "rule": "javascript:S5332",
+      "reason": "security issue: a human decides the fix"
+    },
+    {
+      "key": "local-6",
+      "rule": "javascript:S3776",
+      "reason": "refactor, not a local fix"
+    }
+  ]
+}
