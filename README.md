@@ -58,7 +58,7 @@ It stays up for `NIGHTSHIFT_FOR_MS` (default 6 hours). If no shift has finished,
 - `runs/shift-<id>.log` a timestamped line for every step and every Tirion command.
 - `reports/morning-report.md` the morning report.
 
-All three are git-ignored and rewritten each night.
+`runs/`, `state/`, and `reports/` are committed so the latest shift is visible on GitHub. The next run rewrites them.
 
 ## Crash safety and the pull-the-plug test
 
