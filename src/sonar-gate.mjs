@@ -1,6 +1,7 @@
 // SonarQube gate: after Tirion edits, analyze and only treat a fix as done when the quality gate passes
 // and the issue is no longer open. Nothing is marked merge-ready until then.
 import { spawn } from "node:child_process";
+import { dirname, join } from "node:path";
 import { FILES } from "./config.mjs";
 import { log, sleep, writeJson } from "./store.mjs";
 
@@ -43,8 +44,11 @@ export function runSonarAnalysis(config, analysisCwd) {
       `-Dsonar.projectKey=${config.sonar.projectKey}`,
       `-Dsonar.token=${config.sonar.token}`
     ];
+    // Resolve npx by absolute path (it lives next to the running node binary) rather than
+    // relying on PATH, which a writable PATH entry could hijack (javascript:S4036 / CWE-426).
+    const npx = join(dirname(process.execPath), process.platform === "win32" ? "npx.cmd" : "npx");
     log("gate", `running sonar analysis in ${analysisCwd}`);
-    const child = spawn("npx", args, {
+    const child = spawn(npx, args, {
       cwd: analysisCwd,
       env: { ...process.env, SONAR_TOKEN: config.sonar.token },
       stdio: ["ignore", "pipe", "pipe"]
