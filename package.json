@@ -17,6 +17,7 @@
   "dependencies": {
     "@future-agi/omega-core": "1.4.2",
     "@future-agi/omega-memory": "1.4.2",
-    "@future-agi/omega-sdk": "1.4.2"
+    "@future-agi/omega-sdk": "1.4.2",
+    "@sonar/scan": "5.1.0"
   }
 }

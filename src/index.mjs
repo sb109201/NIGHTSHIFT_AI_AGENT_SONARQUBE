@@ -1,8 +1,11 @@
 // One night shift: Scanner -> Planner -> Reporter. Run again after a kill and it continues from the last saved step.
+import { dirname } from "node:path";
 import { FILES, loadConfig } from "./config.mjs";
 import { killActiveChild } from "./planner.mjs";
 import { ensureDirs, log, openLog, readJson, remove, writeJson } from "./store.mjs";
 import { createRunner, nightShiftWorkflow } from "./workflow.mjs";
+
+const stateDir = () => `${dirname(FILES.shift)}/`;
 
 ensureDirs();
 const config = loadConfig();
@@ -11,7 +14,7 @@ const now = () => new Date().toISOString();
 let shift = readJson(FILES.shift);
 if (!shift || shift.status !== "running") {
   // No unfinished shift: start a new night with clean state.
-  for (const file of [FILES.checkpoint, FILES.issues, FILES.plan, FILES.fixes]) remove(file);
+  for (const file of [FILES.checkpoint, FILES.issues, FILES.plan, FILES.fixes, FILES.mergeReady]) remove(file);
   shift = { runId: now().replace(/[:.]/g, "-"), status: "running", live: config.live, startedAt: now(), starts: [], signals: [], completedSteps: [] };
 }
 const saved = readJson(FILES.checkpoint);
@@ -22,7 +25,7 @@ const logFile = openLog(shift.runId);
 log("shift", resuming
   ? `RESUMING shift ${shift.runId} from checkpoint (done: ${saved.checkpoint.completedNodeIds.join(", ")}; next: ${saved.checkpoint.nextNodeIds.join(", ")})`
   : `starting shift ${shift.runId} (${config.live ? "live" : "dry run"})`);
-log("shift", `state: ${FILES.shift.replace(/[^/]+$/, "")} log: ${logFile}`);
+log("shift", `state: ${stateDir()} log: ${logFile}`);
 
 let currentStep;
 for (const signal of ["SIGTERM", "SIGINT"]) {
@@ -53,4 +56,4 @@ if (result.status !== "succeeded") {
   console.error(`shift did not finish (${result.status}); run it again to retry from the last saved step`);
   process.exit(1);
 }
-console.log(`\nreport: ${FILES.report}\nstate:  ${FILES.shift.replace(/[^/]+$/, "")}\nlog:    ${logFile}`);
+console.log(`\nreport: ${FILES.report}\nstate:  ${stateDir()}\nlog:    ${logFile}`);

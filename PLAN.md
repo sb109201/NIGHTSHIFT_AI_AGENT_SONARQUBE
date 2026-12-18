@@ -5,7 +5,7 @@ Goal: two Omega agents work through open SonarQube issues overnight, save progre
 ## Agents
 
 1. **Scanner** (`src/scanner.mjs`): reads open issues from SonarQube (`/api/issues/search`, token from env). With no credentials, or on a read error, it uses a fixed local list against `demo/legacy.js`. Writes `state/issues.json`.
-2. **Fixer** (`src/planner.mjs`): selects safe issues (known local rule, file and line, not security, not blocker, not a refactor), then hands each to `tirion --prompt` headlessly. Writes `state/plan.json` and `state/fixes.json`. If Tirion is missing it records a no-op checkpoint and marks the issue `needs_human`.
+2. **Fixer** (`src/planner.mjs`): selects safe issues (known local rule, file and line, not security, not blocker, not a refactor), then hands each to `tirion --prompt` headlessly. Writes `state/plan.json` and `state/fixes.json`. After Tirion edits, `src/sonar-gate.mjs` runs `@sonar/scan`, checks the quality gate, and only marks `fixed` / merge-ready when the gate is OK and the issue is closed. If Tirion is missing it records a no-op checkpoint and marks the issue `needs_human`.
 
 The morning report (`src/reporter.mjs`) is a plain closing step in the workflow, not a third agent. It only states what the state files show.
 

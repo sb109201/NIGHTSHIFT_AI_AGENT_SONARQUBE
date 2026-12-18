@@ -2,7 +2,8 @@
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-export const ROOT = process.env.NIGHTSHIFT_ROOT ?? join(dirname(fileURLToPath(import.meta.url)), "..");
+// Treat blank NIGHTSHIFT_ROOT as unset (dotenv / --env-file often set KEY= to "").
+export const ROOT = (process.env.NIGHTSHIFT_ROOT || "").trim() || join(dirname(fileURLToPath(import.meta.url)), "..");
 export const DIRS = {
   state: join(ROOT, "state"),
   runs: join(ROOT, "runs"),
@@ -14,6 +15,7 @@ export const FILES = {
   issues: join(DIRS.state, "issues.json"), // Scanner output
   plan: join(DIRS.state, "plan.json"), // Planner's picks and the reason for each skip
   fixes: join(DIRS.state, "fixes.json"), // per-issue fix progress, written around every Tirion call
+  mergeReady: join(DIRS.state, "merge-ready.json"), // only true when SonarQube quality gate OK after Tirion
   report: join(DIRS.reports, "morning-report.md")
 };
 
@@ -22,12 +24,19 @@ const int = (name, fallback) => {
   return Number.isFinite(n) && n >= 0 ? n : fallback;
 };
 
+/** Strip trailing / without a backtracking regex (avoids javascript:S8786). */
+function stripTrailingSlashes(value) {
+  let host = value;
+  while (host.endsWith("/")) host = host.slice(0, -1);
+  return host;
+}
+
 export function loadConfig() {
   const sonar = {
     token: process.env.SONAR_TOKEN,
     organization: process.env.SONAR_ORGANIZATION,
     projectKey: process.env.SONAR_PROJECT_KEY,
-    host: (process.env.SONAR_HOST_URL || "https://sonarcloud.io").replace(/\/+$/, "")
+    host: stripTrailingSlashes(process.env.SONAR_HOST_URL || "https://sonarcloud.io")
   };
   return {
     sonar,

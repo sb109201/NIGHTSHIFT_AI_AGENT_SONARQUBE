@@ -1,0 +1,32 @@
+2026-12-18T04:24:10.926Z [shift] starting shift 2026-12-18T04-24-10-925Z (live)
+2026-12-18T04:24:10.927Z [shift] state: state/ log: runs/shift-2026-12-18T04-24-10-925Z.log
+2026-12-18T04:24:10.932Z [workflow] step input started
+2026-12-18T04:24:10.934Z [workflow] step input finished
+2026-12-18T04:24:10.935Z [workflow] checkpoint saved: superstep 0, next [scan]
+2026-12-18T04:24:10.935Z [workflow] step scan started
+2026-12-18T04:24:11.457Z [scanner] 3 issues from sonarqube:https://sonarcloud.io. read open issues for sb109201_NIGHTSHIFT_AI_AGENT_SONARQUBE
+2026-12-18T04:24:11.459Z [workflow] step scan finished
+2026-12-18T04:24:11.462Z [workflow] checkpoint saved: superstep 1, next [plan]
+2026-12-18T04:24:11.462Z [workflow] step plan started
+2026-12-18T04:24:11.465Z [planner] picked 3 of 3 issues; skipped 0
+2026-12-18T04:24:11.466Z [workflow] step plan finished
+2026-12-18T04:24:11.468Z [workflow] checkpoint saved: superstep 2, next [fix]
+2026-12-18T04:24:11.468Z [workflow] step fix started
+2026-12-18T04:24:11.528Z [planner] tirion: available (tirion 0.5.0.983+a793bae22837); mode: live
+2026-12-18T04:24:11.529Z [planner] AaKC4xMdgXs3Gmm8DsBN: running tirion -C '' --prompt 'Fix this SonarQube issue. Rule javascript:S8786 (MAJOR CODE_SMELL) in src/config.mjs at line 30: Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking. Make the smallest local change that resolves it. Do not change behaviour or public API, do not touch other files, do not commit. Reply with one line saying what you changed.' --mode build --access workspace --format text
+2026-12-18T04:24:11.582Z [planner] AaKC4xMdgXs3Gmm8DsBN: failed (Tirion exited 2)
+2026-12-18T04:24:11.582Z [planner] AaKC4xNxgXs3Gmm8DsBO: running tirion -C '' --prompt 'Fix this SonarQube issue. Rule javascript:S8786 (MAJOR CODE_SMELL) in src/index.mjs at line 25: Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking. Make the smallest local change that resolves it. Do not change behaviour or public API, do not touch other files, do not commit. Reply with one line saying what you changed.' --mode build --access workspace --format text
+2026-12-18T04:24:11.632Z [planner] AaKC4xNxgXs3Gmm8DsBO: failed (Tirion exited 2)
+2026-12-18T04:24:11.633Z [planner] AaKC4xNxgXs3Gmm8DsBP: running tirion -C '' --prompt 'Fix this SonarQube issue. Rule javascript:S8786 (MAJOR CODE_SMELL) in src/index.mjs at line 56: Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking. Make the smallest local change that resolves it. Do not change behaviour or public API, do not touch other files, do not commit. Reply with one line saying what you changed.' --mode build --access workspace --format text
+2026-12-18T04:24:11.681Z [planner] AaKC4xNxgXs3Gmm8DsBP: failed (Tirion exited 2)
+2026-12-18T04:24:11.681Z [workflow] step fix finished
+2026-12-18T04:24:11.682Z [workflow] checkpoint saved: superstep 3, next [report]
+2026-12-18T04:24:11.682Z [workflow] step report started
+2026-12-18T04:24:11.683Z [reporter] wrote reports/morning-report.md
+2026-12-18T04:24:11.683Z [workflow] step report finished
+2026-12-18T04:24:11.683Z [workflow] checkpoint saved: superstep 4, next [final]
+2026-12-18T04:24:11.683Z [workflow] step final started
+2026-12-18T04:24:11.683Z [workflow] step final finished
+2026-12-18T04:24:11.684Z [workflow] checkpoint saved: superstep 5, next []
+2026-12-18T04:24:11.684Z [workflow] checkpoint saved: superstep 5, next []
+2026-12-18T04:24:11.684Z [shift] workflow succeeded

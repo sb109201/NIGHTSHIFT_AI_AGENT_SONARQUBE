@@ -2,3 +2,25 @@
 2026-12-17T05:03:09.662Z log: /Users/bibhabmukhopadhyay/Desktop/NIGHTSHIFT_AI_AGENT_SONARQUBE/runs/overnight.log
 2026-12-17T05:03:09.662Z starting first shift
 2026-12-17T05:03:10.377Z shift exited 0
+2026-12-18T04:00:58.054Z overnight started for 21600000ms, check every 600000ms
+2026-12-18T04:00:58.055Z log: runs/overnight.log
+2026-12-18T04:00:58.055Z starting first shift
+2026-12-18T04:01:00.298Z shift exited 0
+2026-12-18T04:01:24.597Z overnight started for 21600000ms, check every 600000ms
+2026-12-18T04:01:24.598Z log: runs/overnight.log
+2026-12-18T04:01:24.598Z still on duty; no new issues; report reports/morning-report.md
+
+2026-12-18T04:24:40.512Z duty window started for 21600000ms, check every 600000ms, live=0
+2026-12-18T04:24:40.513Z log: runs/overnight.log
+2026-12-18T04:24:40.513Z still on duty; shift finished; report reports/morning-report.md
+
+# --- new 6h window 2026-12-18T04:41:26Z ---
+2026-12-18T04:41:26.994Z duty window started for 21600000ms, check every 600000ms, live=0
+2026-12-18T04:41:26.996Z log: runs/overnight.log
+2026-12-18T04:41:26.996Z resuming unfinished shift from Omega checkpoint
+2026-12-18T04:41:27.989Z shift exited 0
+2026-12-18T04:46:54.647Z duty window started for 21600000ms, check every 600000ms, live=0
+2026-12-18T04:46:54.651Z log: runs/overnight.log
+2026-12-18T04:46:54.651Z still on duty; shift finished; report reports/morning-report.md
+2026-12-18T04:56:54.656Z still on duty; shift finished; report reports/morning-report.md
+2026-12-18T05:06:54.660Z still on duty; shift finished; report reports/morning-report.md

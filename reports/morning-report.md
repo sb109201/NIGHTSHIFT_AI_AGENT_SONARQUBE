@@ -1,33 +1,28 @@
-# Morning report: shift 2026-12-17T05-27-07-067Z
+# Morning report: shift 2026-12-18T04-29-15-875Z
 
-Mode: **dry run**. Issue source: **local**. SonarQube not configured (needs SONAR_TOKEN, SONAR_ORGANIZATION, SONAR_PROJECT_KEY); using the local deterministic issue list.
+Mode: **dry run**. Issue source: **sonarqube:https://sonarcloud.io**. read open issues for sb109201_NIGHTSHIFT_AI_AGENT_SONARQUBE
 
-Issues found: 6. Picked for auto-fix: 3. Fixed: 0. Failed: 0. Needs a human: 3. Dry-run only: 3.
+Issues found: 3. Picked for auto-fix: 3. Fixed: 0. Failed: 2. Needs a human: 0. Dry-run only: 1.
 
 ## Fixed
 - none
 
 ## Failed
-- none
+- `AaKC4xMdgXs3Gmm8DsBN` javascript:S8786 at src/config.mjs:30: Tirion exited 0 but did not change the file (Tirion said: tirion: completed in 38s, 4 tool calls, 1 file, claude-opus-4-8, 99,896 input and 2,040 output tokens, $0.31, session sess_7e43fdce5c1df1f1)
+- `AaKC4xNxgXs3Gmm8DsBO` javascript:S8786 at src/index.mjs:25: Tirion exited 0 but did not change the file (Tirion said: tirion: completed in 2m 36s, 10 tool calls, 2 files, claude-opus-4-8, 243,654 input and 10,630 output tokens, $0.60, session sess_f22f3f9ed006e4c9)
 
 ## Dry run: not attempted
-- `local-1` javascript:S1481 at demo/legacy.js:7: dry run: Tirion was not asked to edit; this is the command a live shift runs
-  - command: `tirion -C /Users/bibhabmukhopadhyay/Desktop/NIGHTSHIFT_AI_AGENT_SONARQUBE --prompt 'Fix this SonarQube issue. Rule javascript:S1481 (MINOR CODE_SMELL) in demo/legacy.js at line 7: Remove the declaration of the unused '\''unused'\'' variable. Make the smallest local change that resolves it. Do not change behaviour or public API, do not touch other files, do not commit. Reply with one line saying what you changed.' --mode build --access workspace --format text`
-- `local-2` javascript:S1440 at demo/legacy.js:8: dry run: Tirion was not asked to edit; this is the command a live shift runs
-  - command: `tirion -C /Users/bibhabmukhopadhyay/Desktop/NIGHTSHIFT_AI_AGENT_SONARQUBE --prompt 'Fix this SonarQube issue. Rule javascript:S1440 (MAJOR BUG) in demo/legacy.js at line 8: Replace this '\''=='\'' with '\''==='\'' (use strict equality). Make the smallest local change that resolves it. Do not change behaviour or public API, do not touch other files, do not commit. Reply with one line saying what you changed.' --mode build --access workspace --format text`
-- `local-3` javascript:S2486 at demo/legacy.js:13: dry run: Tirion was not asked to edit; this is the command a live shift runs
-  - command: `tirion -C /Users/bibhabmukhopadhyay/Desktop/NIGHTSHIFT_AI_AGENT_SONARQUBE --prompt 'Fix this SonarQube issue. Rule javascript:S2486 (MINOR CODE_SMELL) in demo/legacy.js at line 13: Handle this exception or don'\''t catch it at all. Make the smallest local change that resolves it. Do not change behaviour or public API, do not touch other files, do not commit. Reply with one line saying what you changed.' --mode build --access workspace --format text`
+- `AaKC4xNxgXs3Gmm8DsBP` javascript:S8786 at src/index.mjs:56: dry run: Tirion was not asked to edit; this is the command a live shift runs
+  - command: `tirion -C /Users/bibhabmukhopadhyay/Desktop/NIGHTSHIFT_AI_AGENT_SONARQUBE --prompt 'Fix this SonarQube issue. Rule javascript:S8786 (MAJOR CODE_SMELL) in src/index.mjs at line 56: Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking. Make the smallest local change that resolves it. Do not change behaviour or public API, do not touch other files, do not commit. Reply with one line saying what you changed.' --mode build --access workspace --format text`
 
 ## Stopped and resumed
-- 2026-12-17T05:27:07.068Z: started fresh (pid 52769)
-- this shift was not interrupted
+- 2026-12-18T04:29:15.875Z: started fresh (pid 99559)
+- 2026-12-18T04:41:27.924Z: resumed (next steps: fix) (pid 9106)
+- 2026-12-18T04:36:32.634Z: received SIGTERM while running step `fix`; progress was already on disk
 
 ## Needs a human
-- `local-4` javascript:S2068 at demo/legacy.js:4: security issue: a human decides the fix
-- `local-5` javascript:S5332 at demo/legacy.js:18: security issue: a human decides the fix
-- `local-6` javascript:S3776 at demo/legacy.js:21: refactor, not a local fix
+- none
 
 ## Honest notes
 - A fix counts as done only when Tirion exited 0 and the file changed. Run the SonarQube scan again to confirm the issue is gone.
 - Dry run: nothing in this repository was edited. Run `npm run shift:live` for Tirion to apply fixes.
-- The issues came from the built-in local list, not from a real SonarQube project.

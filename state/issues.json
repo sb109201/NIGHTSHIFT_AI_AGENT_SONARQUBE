@@ -1,81 +1,45 @@
 {
-  "scannedAt": "2026-12-17T05:27:07.078Z",
-  "source": "local",
-  "note": "SonarQube not configured (needs SONAR_TOKEN, SONAR_ORGANIZATION, SONAR_PROJECT_KEY); using the local deterministic issue list.",
+  "scannedAt": "2026-12-18T04:29:16.815Z",
+  "source": "sonarqube:https://sonarcloud.io",
+  "note": "read open issues for sb109201_NIGHTSHIFT_AI_AGENT_SONARQUBE",
   "issues": [
     {
-      "key": "local-1",
-      "rule": "javascript:S1481",
-      "severity": "MINOR",
-      "type": "CODE_SMELL",
-      "file": "demo/legacy.js",
-      "line": 7,
-      "message": "Remove the declaration of the unused 'unused' variable.",
-      "tags": [
-        "unused"
-      ]
-    },
-    {
-      "key": "local-2",
-      "rule": "javascript:S1440",
+      "key": "AaKC4xMdgXs3Gmm8DsBN",
+      "rule": "javascript:S8786",
       "severity": "MAJOR",
-      "type": "BUG",
-      "file": "demo/legacy.js",
-      "line": 8,
-      "message": "Replace this '==' with '===' (use strict equality).",
-      "tags": [
-        "suspicious"
-      ]
-    },
-    {
-      "key": "local-3",
-      "rule": "javascript:S2486",
-      "severity": "MINOR",
       "type": "CODE_SMELL",
-      "file": "demo/legacy.js",
-      "line": 13,
-      "message": "Handle this exception or don't catch it at all.",
+      "file": "src/config.mjs",
+      "line": 30,
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
       "tags": [
-        "error-handling"
+        "performance",
+        "regex"
       ]
     },
     {
-      "key": "local-4",
-      "rule": "javascript:S2068",
-      "severity": "BLOCKER",
-      "type": "VULNERABILITY",
-      "file": "demo/legacy.js",
-      "line": 4,
-      "message": "Review this potentially hard-coded password.",
-      "tags": [
-        "cwe",
-        "owasp-a2",
-        "security"
-      ]
-    },
-    {
-      "key": "local-5",
-      "rule": "javascript:S5332",
-      "severity": "CRITICAL",
-      "type": "SECURITY_HOTSPOT",
-      "file": "demo/legacy.js",
-      "line": 18,
-      "message": "Using http protocol is insecure. Use https instead.",
-      "tags": [
-        "cwe",
-        "security"
-      ]
-    },
-    {
-      "key": "local-6",
-      "rule": "javascript:S3776",
-      "severity": "CRITICAL",
+      "key": "AaKC4xNxgXs3Gmm8DsBO",
+      "rule": "javascript:S8786",
+      "severity": "MAJOR",
       "type": "CODE_SMELL",
-      "file": "demo/legacy.js",
-      "line": 21,
-      "message": "Refactor this function to reduce its Cognitive Complexity from 16 to the 15 allowed.",
+      "file": "src/index.mjs",
+      "line": 25,
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
       "tags": [
-        "brain-overload"
+        "performance",
+        "regex"
+      ]
+    },
+    {
+      "key": "AaKC4xNxgXs3Gmm8DsBP",
+      "rule": "javascript:S8786",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "file": "src/index.mjs",
+      "line": 56,
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "tags": [
+        "performance",
+        "regex"
       ]
     }
   ]
