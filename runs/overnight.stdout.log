@@ -44,3 +44,93 @@ report: /Users/bibhabmukhopadhyay/Desktop/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/
 state:  /Users/bibhabmukhopadhyay/Desktop/NIGHTSHIFT_AI_AGENT_SONARQUBE/state/
 log:    /Users/bibhabmukhopadhyay/Desktop/NIGHTSHIFT_AI_AGENT_SONARQUBE/runs/shift-2026-12-17T05-03-10-319Z.log
 2026-12-17T05:03:10.377Z shift exited 0
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm.
+
+> nightshift-techdebt-crew@0.1.0 overnight
+> node --env-file-if-exists=.env scripts/overnight.mjs
+
+2026-12-18T04:00:58.054Z overnight started for 21600000ms, check every 600000ms
+2026-12-18T04:00:58.055Z log: runs/overnight.log
+2026-12-18T04:00:58.055Z starting first shift
+2026-12-18T04:00:59.034Z [shift] starting shift 2026-12-18T04-00-59-033Z (dry run)
+2026-12-18T04:00:59.034Z [shift] state: state/ log: runs/shift-2026-12-18T04-00-59-033Z.log
+2026-12-18T04:00:59.039Z [workflow] step input started
+2026-12-18T04:00:59.040Z [workflow] step input finished
+2026-12-18T04:00:59.041Z [workflow] checkpoint saved: superstep 0, next [scan]
+2026-12-18T04:00:59.041Z [workflow] step scan started
+2026-12-18T04:01:00.209Z [scanner] 3 issues from sonarqube:https://sonarcloud.io. read open issues for sb109201_NIGHTSHIFT_AI_AGENT_SONARQUBE
+2026-12-18T04:01:00.215Z [workflow] step scan finished
+2026-12-18T04:01:00.219Z [workflow] checkpoint saved: superstep 1, next [plan]
+2026-12-18T04:01:00.220Z [workflow] step plan started
+2026-12-18T04:01:00.221Z [planner] picked 0 of 3 issues; skipped 3
+2026-12-18T04:01:00.221Z [planner]   skip AaKC4xMdgXs3Gmm8DsBN (javascript:S8786): rule is not on the safe-to-auto-fix list
+2026-12-18T04:01:00.222Z [planner]   skip AaKC4xNxgXs3Gmm8DsBO (javascript:S8786): rule is not on the safe-to-auto-fix list
+2026-12-18T04:01:00.222Z [planner]   skip AaKC4xNxgXs3Gmm8DsBP (javascript:S8786): rule is not on the safe-to-auto-fix list
+2026-12-18T04:01:00.222Z [workflow] step plan finished
+2026-12-18T04:01:00.223Z [workflow] checkpoint saved: superstep 2, next [fix]
+2026-12-18T04:01:00.223Z [workflow] step fix started
+2026-12-18T04:01:00.278Z [planner] tirion: available (tirion 0.5.0.983+a793bae22837); mode: dry run (Tirion is not asked to edit)
+2026-12-18T04:01:00.279Z [workflow] step fix finished
+2026-12-18T04:01:00.279Z [workflow] checkpoint saved: superstep 3, next [report]
+2026-12-18T04:01:00.279Z [workflow] step report started
+2026-12-18T04:01:00.280Z [reporter] wrote reports/morning-report.md
+2026-12-18T04:01:00.280Z [workflow] step report finished
+2026-12-18T04:01:00.280Z [workflow] checkpoint saved: superstep 4, next [final]
+2026-12-18T04:01:00.280Z [workflow] step final started
+2026-12-18T04:01:00.281Z [workflow] step final finished
+2026-12-18T04:01:00.282Z [workflow] checkpoint saved: superstep 5, next []
+2026-12-18T04:01:00.283Z [workflow] checkpoint saved: superstep 5, next []
+2026-12-18T04:01:00.283Z [shift] workflow succeeded
+
+report: reports/morning-report.md
+state:  state/
+log:    runs/shift-2026-12-18T04-00-59-033Z.log
+2026-12-18T04:01:00.298Z shift exited 0
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm.
+
+> nightshift-techdebt-crew@0.1.0 overnight
+> node --env-file-if-exists=.env scripts/overnight.mjs
+
+2026-12-18T04:01:24.597Z overnight started for 21600000ms, check every 600000ms
+2026-12-18T04:01:24.598Z log: runs/overnight.log
+2026-12-18T04:01:24.598Z still on duty; no new issues; report reports/morning-report.md
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm.
+
+> nightshift-techdebt-crew@0.1.0 overnight
+> node --env-file-if-exists=.env scripts/overnight.mjs
+
+2026-12-18T04:24:40.512Z duty window started for 21600000ms, check every 600000ms, live=0
+2026-12-18T04:24:40.513Z log: runs/overnight.log
+2026-12-18T04:24:40.513Z still on duty; shift finished; report reports/morning-report.md
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm.
+
+> nightshift-techdebt-crew@0.1.0 overnight
+> node --env-file-if-exists=.env scripts/overnight.mjs
+
+2026-12-18T04:41:26.994Z duty window started for 21600000ms, check every 600000ms, live=0
+2026-12-18T04:41:26.996Z log: runs/overnight.log
+2026-12-18T04:41:26.996Z resuming unfinished shift from Omega checkpoint
+2026-12-18T04:41:27.925Z [shift] RESUMING shift 2026-12-18T04-29-15-875Z from checkpoint (done: input, scan, plan; next: fix)
+2026-12-18T04:41:27.926Z [shift] state: /Users/bibhabmukhopadhyay/Desktop/NIGHTSHIFT_AI_AGENT_SONARQUBE/state/ log: /Users/bibhabmukhopadhyay/Desktop/NIGHTSHIFT_AI_AGENT_SONARQUBE/runs/shift-2026-12-18T04-29-15-875Z.log
+2026-12-18T04:41:27.933Z [workflow] step fix started
+2026-12-18T04:41:27.971Z [planner] tirion: available (tirion 0.5.0.983+a793bae22837); mode: dry run (Tirion is not asked to edit)
+2026-12-18T04:41:27.972Z [planner] AaKC4xMdgXs3Gmm8DsBN: already failed, not redoing
+2026-12-18T04:41:27.972Z [planner] AaKC4xNxgXs3Gmm8DsBO: already failed, not redoing
+2026-12-18T04:41:27.972Z [planner] AaKC4xNxgXs3Gmm8DsBP: was interrupted mid-fix, running it again
+2026-12-18T04:41:27.972Z [planner] AaKC4xNxgXs3Gmm8DsBP: dry run, would run: tirion -C /Users/bibhabmukhopadhyay/Desktop/NIGHTSHIFT_AI_AGENT_SONARQUBE --prompt 'Fix this SonarQube issue. Rule javascript:S8786 (MAJOR CODE_SMELL) in src/index.mjs at line 56: Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking. Make the smallest local change that resolves it. Do not change behaviour or public API, do not touch other files, do not commit. Reply with one line saying what you changed.' --mode build --access workspace --format text
+2026-12-18T04:41:27.973Z [workflow] step fix finished
+2026-12-18T04:41:27.974Z [workflow] checkpoint saved: superstep 3, next [report]
+2026-12-18T04:41:27.974Z [workflow] step report started
+2026-12-18T04:41:27.974Z [reporter] wrote /Users/bibhabmukhopadhyay/Desktop/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-report.md
+2026-12-18T04:41:27.974Z [workflow] step report finished
+2026-12-18T04:41:27.975Z [workflow] checkpoint saved: superstep 4, next [final]
+2026-12-18T04:41:27.975Z [workflow] step final started
+2026-12-18T04:41:27.975Z [workflow] step final finished
+2026-12-18T04:41:27.976Z [workflow] checkpoint saved: superstep 5, next []
+2026-12-18T04:41:27.976Z [workflow] checkpoint saved: superstep 5, next []
+2026-12-18T04:41:27.977Z [shift] workflow succeeded
+
+report: /Users/bibhabmukhopadhyay/Desktop/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-report.md
+state:  /Users/bibhabmukhopadhyay/Desktop/NIGHTSHIFT_AI_AGENT_SONARQUBE/state/
+log:    /Users/bibhabmukhopadhyay/Desktop/NIGHTSHIFT_AI_AGENT_SONARQUBE/runs/shift-2026-12-18T04-29-15-875Z.log
+2026-12-18T04:41:27.989Z shift exited 0
