@@ -31,16 +31,26 @@ export function runReporter(config) {
     "",
     `Mode: **${config.live ? "live" : "dry run"}**. Issue source: **${scan.source}**. ${scan.note ?? ""}`,
     "",
-    `Issues found: ${scan.issues.length}. Picked for auto-fix: ${plan.picked.length}. Fixed: ${by("fixed").length}. Failed: ${by("failed").length}. Needs a human: ${needsHuman.length}. Dry-run only: ${by("dry_run").length}.`,
+    `Issues found: ${scan.issues.length}. Picked for auto-fix: ${plan.picked.length}. Fixed (gate OK): ${by("fixed").length}. Failed: ${by("failed").length}. Pending gate: ${by("edited_pending_gate").length}. Needs a human: ${needsHuman.length}. Dry-run only: ${by("dry_run").length}.`,
     "",
-    "## Fixed",
+    "## Fixed (Tirion + SonarQube quality gate OK)",
     bullet(by("fixed").map(fix)),
     "",
     "## Failed",
     bullet(by("failed").map((f) => `${fix(f)}${f.tirionOutput ? ` (Tirion said: ${f.tirionOutput.split("\n").pop()})` : ""}`)),
     "",
+    "## Waiting on SonarQube gate",
+    bullet(by("edited_pending_gate").map(fix), "- none"),
+    "",
     "## Dry run: not attempted",
     config.live ? "- none (live shift)" : bullet(by("dry_run").map((f) => `${fix(f)}\n  - command: \`${f.command}\``)),
+    "",
+    "## Merge readiness",
+    (() => {
+      const merge = readJson(FILES.mergeReady, null);
+      if (!merge) return "- no gate check ran this shift";
+      return `- ready: **${merge.ready ? "yes" : "no"}** (gate: ${merge.gate ?? "n/a"}). ${merge.note}`;
+    })(),
     "",
     "## Stopped and resumed",
     bullet(started),
@@ -50,7 +60,8 @@ export function runReporter(config) {
     bullet(needsHuman),
     "",
     "## Honest notes",
-    "- A fix counts as done only when Tirion exited 0 and the file changed. Run the SonarQube scan again to confirm the issue is gone.",
+    "- A fix is merge-ready only when Tirion edited the file, the SonarQube quality gate is OK, and the issue is no longer open.",
+    "- Nothing is auto-merged. Merge only what `state/merge-ready.json` marks ready.",
     ...(config.live ? [] : ["- Dry run: nothing in this repository was edited. Run `npm run shift:live` for Tirion to apply fixes."]),
     ...(scan.source === "local" ? ["- The issues came from the built-in local list, not from a real SonarQube project."] : []),
     ""

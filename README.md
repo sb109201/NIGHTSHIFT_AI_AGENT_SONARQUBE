@@ -16,7 +16,7 @@ The exact command the Fixer runs for each issue (also printed in the log and the
 tirion -C <project> --prompt '<fix this issue: rule, file, line, message ...>' --mode build --access workspace --format text
 ```
 
-The crew is one Omega workflow: `input -> scan -> plan -> fix -> report -> output`. Each agent and the report step is an Omega tool called by a `toolStep`, and the workflow runner writes a checkpoint after every step. The model route is the Claude Code subscription already on the machine, used through Tirion; no API key is needed or read.
+The crew is one Omega workflow: `input -> scan -> plan -> fix -> report -> output`. Each agent and the report step is an Omega tool called by a `toolStep`, and the workflow runner writes a checkpoint after every step. After Tirion edits a file, Omega runs a SonarQube analysis (`@sonar/scan`) and only marks the fix **merge-ready** when the quality gate is OK and the issue is no longer open (`state/merge-ready.json`). Nothing is auto-merged.
 
 `@future-agi/omega-sdk` supplies `tool()` and `@future-agi/omega-core` the workflow runner. `@future-agi/omega-memory` is installed but not used yet; the crew keeps its memory in `state/`.
 
@@ -38,19 +38,21 @@ npm start            # one night shift, dry run: walks every step, Tirion is che
 npm run shift:live   # same, but Tirion edits files to fix the picked issues
 ```
 
-A dry run is the default because a live run spends model time and changes files. Live fixes land in the working tree and are never committed. Review them with `git diff`, then rescan in SonarQube. A fix counts as done only when Tirion exited 0 **and** the file changed.
+A dry run is the default because a live run spends model time and changes files. Live fixes land in the working tree and are never auto-committed. A fix counts as merge-ready only when Tirion exited 0, the file changed, the SonarQube quality gate is **OK**, and the issue is closed. Check `state/merge-ready.json` and `git diff` before you merge anything.
 
 Settings (all in `.env.example`): `NIGHTSHIFT_LIVE`, `NIGHTSHIFT_MAX_FIXES` (default 5), `NIGHTSHIFT_FIX_TIMEOUT_MS`, `NIGHTSHIFT_STEP_DELAY_MS`, `TIRION_BIN`, `NIGHTSHIFT_ROOT`.
 
-## Six-hour run
+## Six-hour run (any time of day)
 
-Leave this running and do not touch it. The machine needs to stay awake (plugged in, lid open).
+The duty window is six hours of wall clock, not “after dark.” Run it whenever you want:
 
 ```sh
 npm run overnight
 ```
 
-It stays up for `NIGHTSHIFT_FOR_MS` (default 6 hours). If no shift has finished, it runs one dry shift. After that it checks in every `NIGHTSHIFT_INTERVAL_MS` (default 10 minutes), writes a timestamped line to `runs/overnight.log`, and does not start the same shift again.
+It stays up for `NIGHTSHIFT_FOR_MS` (default 6 hours). If a shift is unfinished, Omega resumes from `state/checkpoint.json`. If none has finished, it starts one (live or dry from `NIGHTSHIFT_LIVE`). After that it checks in every `NIGHTSHIFT_INTERVAL_MS` (default 10 minutes) and writes `runs/overnight.log`.
+
+Omega saves progress so a crash or a restart continues. It does not keep a sleeping laptop running. For one continuous 6-hour log, the process needs a machine that stays up (plugged in, or a small always-on host). Closing the lid stops the process; open it later and run `npm run overnight` again to resume from the last checkpoint.
 
 ## Where things live
 
