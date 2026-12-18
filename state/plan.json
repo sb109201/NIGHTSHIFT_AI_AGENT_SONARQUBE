@@ -1,58 +1,45 @@
 {
-  "plannedAt": "2026-12-17T05:27:07.079Z",
+  "plannedAt": "2026-12-18T04:29:16.823Z",
   "picked": [
     {
-      "key": "local-1",
-      "rule": "javascript:S1481",
-      "severity": "MINOR",
-      "type": "CODE_SMELL",
-      "file": "demo/legacy.js",
-      "line": 7,
-      "message": "Remove the declaration of the unused 'unused' variable.",
-      "tags": [
-        "unused"
-      ]
-    },
-    {
-      "key": "local-2",
-      "rule": "javascript:S1440",
+      "key": "AaKC4xMdgXs3Gmm8DsBN",
+      "rule": "javascript:S8786",
       "severity": "MAJOR",
-      "type": "BUG",
-      "file": "demo/legacy.js",
-      "line": 8,
-      "message": "Replace this '==' with '===' (use strict equality).",
+      "type": "CODE_SMELL",
+      "file": "src/config.mjs",
+      "line": 30,
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
       "tags": [
-        "suspicious"
+        "performance",
+        "regex"
       ]
     },
     {
-      "key": "local-3",
-      "rule": "javascript:S2486",
-      "severity": "MINOR",
+      "key": "AaKC4xNxgXs3Gmm8DsBO",
+      "rule": "javascript:S8786",
+      "severity": "MAJOR",
       "type": "CODE_SMELL",
-      "file": "demo/legacy.js",
-      "line": 13,
-      "message": "Handle this exception or don't catch it at all.",
+      "file": "src/index.mjs",
+      "line": 25,
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
       "tags": [
-        "error-handling"
+        "performance",
+        "regex"
+      ]
+    },
+    {
+      "key": "AaKC4xNxgXs3Gmm8DsBP",
+      "rule": "javascript:S8786",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "file": "src/index.mjs",
+      "line": 56,
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "tags": [
+        "performance",
+        "regex"
       ]
     }
   ],
-  "skipped": [
-    {
-      "key": "local-4",
-      "rule": "javascript:S2068",
-      "reason": "security issue: a human decides the fix"
-    },
-    {
-      "key": "local-5",
-      "rule": "javascript:S5332",
-      "reason": "security issue: a human decides the fix"
-    },
-    {
-      "key": "local-6",
-      "rule": "javascript:S3776",
-      "reason": "refactor, not a local fix"
-    }
-  ]
+  "skipped": []
 }

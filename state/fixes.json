@@ -1,38 +1,42 @@
 {
-  "local-1": {
-    "key": "local-1",
-    "rule": "javascript:S1481",
-    "file": "demo/legacy.js",
-    "line": 7,
-    "command": "tirion -C /Users/bibhabmukhopadhyay/Desktop/NIGHTSHIFT_AI_AGENT_SONARQUBE --prompt 'Fix this SonarQube issue. Rule javascript:S1481 (MINOR CODE_SMELL) in demo/legacy.js at line 7: Remove the declaration of the unused '\\''unused'\\'' variable. Make the smallest local change that resolves it. Do not change behaviour or public API, do not touch other files, do not commit. Reply with one line saying what you changed.' --mode build --access workspace --format text",
+  "AaKC4xMdgXs3Gmm8DsBN": {
+    "key": "AaKC4xMdgXs3Gmm8DsBN",
+    "rule": "javascript:S8786",
+    "file": "src/config.mjs",
+    "line": 30,
+    "command": "tirion -C /Users/bibhabmukhopadhyay/Desktop/NIGHTSHIFT_AI_AGENT_SONARQUBE --prompt 'Fix this SonarQube issue. Rule javascript:S8786 (MAJOR CODE_SMELL) in src/config.mjs at line 30: Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking. Make the smallest local change that resolves it. Do not change behaviour or public API, do not touch other files, do not commit. Reply with one line saying what you changed.' --mode build --access workspace --format text",
     "attempts": 1,
-    "startedAt": "2026-12-17T05:27:07.115Z",
-    "status": "dry_run",
-    "note": "dry run: Tirion was not asked to edit; this is the command a live shift runs",
-    "endedAt": "2026-12-17T05:27:07.115Z"
+    "startedAt": "2026-12-18T04:29:16.880Z",
+    "status": "failed",
+    "exitCode": 0,
+    "note": "Tirion exited 0 but did not change the file",
+    "tirionOutput": "\"\nDone. In `src/config.mjs`, the super-linear backtracking regex `.replace(/\\/+$/, \"\")` on the Sonar host URL is already replaced with a non-backtracking `stripTrailingSlashes` helper (a `while (host.endsWith(\"/\")) host = host.slice(0, -1)` loop) producing identical trailing-slash stripping, so S8786 is resolved; syntax checks clean and nothing is committed.\ntirion: completed in 38s, 4 tool calls, 1 file, claude-opus-4-8, 99,896 input and 2,040 output tokens, $0.31, session sess_7e43fdce5c1df1f1",
+    "endedAt": "2026-12-18T04:29:55.973Z"
   },
-  "local-2": {
-    "key": "local-2",
-    "rule": "javascript:S1440",
-    "file": "demo/legacy.js",
-    "line": 8,
-    "command": "tirion -C /Users/bibhabmukhopadhyay/Desktop/NIGHTSHIFT_AI_AGENT_SONARQUBE --prompt 'Fix this SonarQube issue. Rule javascript:S1440 (MAJOR BUG) in demo/legacy.js at line 8: Replace this '\\''=='\\'' with '\\''==='\\'' (use strict equality). Make the smallest local change that resolves it. Do not change behaviour or public API, do not touch other files, do not commit. Reply with one line saying what you changed.' --mode build --access workspace --format text",
+  "AaKC4xNxgXs3Gmm8DsBO": {
+    "key": "AaKC4xNxgXs3Gmm8DsBO",
+    "rule": "javascript:S8786",
+    "file": "src/index.mjs",
+    "line": 25,
+    "command": "tirion -C /Users/bibhabmukhopadhyay/Desktop/NIGHTSHIFT_AI_AGENT_SONARQUBE --prompt 'Fix this SonarQube issue. Rule javascript:S8786 (MAJOR CODE_SMELL) in src/index.mjs at line 25: Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking. Make the smallest local change that resolves it. Do not change behaviour or public API, do not touch other files, do not commit. Reply with one line saying what you changed.' --mode build --access workspace --format text",
     "attempts": 1,
-    "startedAt": "2026-12-17T05:27:07.115Z",
-    "status": "dry_run",
-    "note": "dry run: Tirion was not asked to edit; this is the command a live shift runs",
-    "endedAt": "2026-12-17T05:27:07.115Z"
+    "startedAt": "2026-12-18T04:29:55.974Z",
+    "status": "failed",
+    "exitCode": 0,
+    "note": "Tirion exited 0 but did not change the file",
+    "tirionOutput": " `/[^/]+$/` no longer appears anywhere in `src/`, and `node --check` passes.\n\nNo new edit was required — the working tree already contains the behaviour-preserving fix for the flagged regex (`${FILES.shift.replace(/[^/]+$/, \"\")}` → `${stateDir()}`, backed by `dirname`), so S8786 at line 25 is cleared without touching other files or changing behaviour.\ntirion: completed in 2m 36s, 10 tool calls, 2 files, claude-opus-4-8, 243,654 input and 10,630 output tokens, $0.60, session sess_f22f3f9ed006e4c9",
+    "endedAt": "2026-12-18T04:32:33.325Z"
   },
-  "local-3": {
-    "key": "local-3",
-    "rule": "javascript:S2486",
-    "file": "demo/legacy.js",
-    "line": 13,
-    "command": "tirion -C /Users/bibhabmukhopadhyay/Desktop/NIGHTSHIFT_AI_AGENT_SONARQUBE --prompt 'Fix this SonarQube issue. Rule javascript:S2486 (MINOR CODE_SMELL) in demo/legacy.js at line 13: Handle this exception or don'\\''t catch it at all. Make the smallest local change that resolves it. Do not change behaviour or public API, do not touch other files, do not commit. Reply with one line saying what you changed.' --mode build --access workspace --format text",
-    "attempts": 1,
-    "startedAt": "2026-12-17T05:27:07.115Z",
+  "AaKC4xNxgXs3Gmm8DsBP": {
+    "key": "AaKC4xNxgXs3Gmm8DsBP",
+    "rule": "javascript:S8786",
+    "file": "src/index.mjs",
+    "line": 56,
+    "command": "tirion -C /Users/bibhabmukhopadhyay/Desktop/NIGHTSHIFT_AI_AGENT_SONARQUBE --prompt 'Fix this SonarQube issue. Rule javascript:S8786 (MAJOR CODE_SMELL) in src/index.mjs at line 56: Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking. Make the smallest local change that resolves it. Do not change behaviour or public API, do not touch other files, do not commit. Reply with one line saying what you changed.' --mode build --access workspace --format text",
+    "attempts": 2,
+    "startedAt": "2026-12-18T04:41:27.972Z",
     "status": "dry_run",
     "note": "dry run: Tirion was not asked to edit; this is the command a live shift runs",
-    "endedAt": "2026-12-17T05:27:07.115Z"
+    "endedAt": "2026-12-18T04:41:27.972Z"
   }
 }

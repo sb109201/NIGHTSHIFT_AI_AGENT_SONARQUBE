@@ -1,16 +1,30 @@
 {
-  "runId": "2026-12-17T05-27-07-067Z",
+  "runId": "2026-12-18T04-29-15-875Z",
   "status": "finished",
-  "live": false,
-  "startedAt": "2026-12-17T05:27:07.068Z",
+  "live": true,
+  "startedAt": "2026-12-18T04:29:15.875Z",
   "starts": [
     {
-      "at": "2026-12-17T05:27:07.068Z",
-      "pid": 52769,
+      "at": "2026-12-18T04:29:15.875Z",
+      "pid": 99559,
       "mode": "fresh"
+    },
+    {
+      "at": "2026-12-18T04:41:27.924Z",
+      "pid": 9106,
+      "mode": "resume",
+      "nextSteps": [
+        "fix"
+      ]
     }
   ],
-  "signals": [],
+  "signals": [
+    {
+      "at": "2026-12-18T04:36:32.634Z",
+      "signal": "SIGTERM",
+      "step": "fix"
+    }
+  ],
   "completedSteps": [
     "input",
     "scan",
@@ -19,6 +33,6 @@
     "report",
     "final"
   ],
-  "endedAt": "2026-12-17T05:27:07.119Z",
+  "endedAt": "2026-12-18T04:41:27.977Z",
   "lastStatus": "succeeded"
 }

@@ -1,6 +1,6 @@
-// Stays on duty for NIGHTSHIFT_FOR_MS (default 6 hours).
-// Runs one dry shift if none has finished, then checks in on an interval.
-// A finished shift is not started again and state/ is not deleted.
+// Stays on duty for NIGHTSHIFT_FOR_MS (default 6 hours). Can run any time of day.
+// Runs one shift if none has finished (or resumes a shift left "running"), then checks in on an interval.
+// Omega checkpoints mean a killed or restarted process continues; this script does not keep a sleeping Mac awake.
 import { spawn } from "node:child_process";
 import { appendFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -15,6 +15,7 @@ const reportPath = join(root, "reports", "morning-report.md");
 const entry = join(codeRoot, "src", "index.mjs");
 const forMs = Number(process.env.NIGHTSHIFT_FOR_MS) || 21_600_000;
 const intervalMs = Number(process.env.NIGHTSHIFT_INTERVAL_MS) || 600_000;
+const live = process.env.NIGHTSHIFT_LIVE === "1" ? "1" : "0";
 
 mkdirSync(runsDir, { recursive: true });
 
@@ -38,7 +39,7 @@ function shiftStatus() {
 function runShift() {
   return new Promise((resolve) => {
     const child = spawn(process.execPath, [entry], {
-      env: { ...process.env, NIGHTSHIFT_LIVE: "0", NIGHTSHIFT_ROOT: root },
+      env: { ...process.env, NIGHTSHIFT_LIVE: live, NIGHTSHIFT_ROOT: root },
       stdio: "inherit"
     });
     child.once("exit", (code) => resolve(code ?? 1));
@@ -50,21 +51,21 @@ for (const signal of ["SIGTERM", "SIGINT"]) {
   process.on(signal, () => {
     if (stopping) return;
     stopping = true;
-    line(`${signal} received; leaving state/ as it is`);
+    line(`${signal} received; leaving state/ as it is (Omega checkpoint is on disk; run again to resume)`);
     process.exit(signal === "SIGINT" ? 130 : 143);
   });
 }
 
-line(`overnight started for ${forMs}ms, check every ${intervalMs}ms`);
+line(`duty window started for ${forMs}ms, check every ${intervalMs}ms, live=${live}`);
 line(`log: ${logPath}`);
 const deadline = Date.now() + forMs;
 
 while (!stopping && Date.now() < deadline) {
   const status = shiftStatus();
   if (status === "finished") {
-    line(`still on duty; no new issues; report ${reportPath}`);
+    line(`still on duty; shift finished; report ${reportPath}`);
   } else {
-    line(status === "running" ? "resuming unfinished shift" : "starting first shift");
+    line(status === "running" ? "resuming unfinished shift from Omega checkpoint" : "starting shift");
     const code = await runShift();
     line(`shift exited ${code}`);
   }
@@ -73,4 +74,4 @@ while (!stopping && Date.now() < deadline) {
   await sleep(wait);
 }
 
-if (!stopping) line("overnight window ended");
+if (!stopping) line("duty window ended");
