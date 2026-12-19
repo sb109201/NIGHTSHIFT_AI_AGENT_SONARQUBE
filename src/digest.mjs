@@ -2,7 +2,7 @@
 // (first line is the subject). It is emailed only when RESEND_API_KEY, DIGEST_EMAIL_TO and DIGEST_EMAIL_FROM are all
 // set, and delivery is claimed only after the API answers 2xx. The API key and the address are never written anywhere.
 import { execFileSync } from "node:child_process";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { pathToFileURL } from "node:url";
 import { DIRS, FILES, ROOT } from "./config.mjs";
@@ -11,9 +11,15 @@ import { STATUS_LABEL } from "./report-data.mjs";
 const SEND_TIMEOUT_MS = 10_000;
 const EDITED = new Set(["fixed", "edited_pending_gate"]);
 
+// Resolve git to an absolute path from a fixed set of standard, root-owned directories so command
+// execution never relies on an attacker-influenced PATH (SonarQube S4036 / CWE-426, CWE-427).
+const GIT_BIN =
+  ["/usr/bin/git", "/usr/local/bin/git", "/opt/homebrew/bin/git", "/bin/git"].find((p) => existsSync(p)) ??
+  "/usr/bin/git";
+
 function git(...args) {
   try {
-    return execFileSync("git", args, { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+    return execFileSync(GIT_BIN, args, { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
   } catch {
     return ""; // not a git checkout: the digest simply has no GitHub links
   }
