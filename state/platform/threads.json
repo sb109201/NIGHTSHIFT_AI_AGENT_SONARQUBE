@@ -1,0 +1,55 @@
+{
+  "thread-VTI": {
+    "id": "thread-VTI",
+    "topic": "VTI developments",
+    "createdAt": "2026-12-19T12:39:22.189Z",
+    "entries": [
+      {
+        "id": "n-vti-1",
+        "at": "2026-12-19T12:39:22.189Z",
+        "publishedAt": "2026-12-18T12:39:22.189Z",
+        "sentiment": "neutral",
+        "summary": "DEMO: Broad-market fund flows steady",
+        "connected": []
+      }
+    ],
+    "updatedAt": "2026-12-19T12:39:22.189Z"
+  },
+  "thread-AAPL": {
+    "id": "thread-AAPL",
+    "topic": "AAPL developments",
+    "createdAt": "2026-12-19T12:39:22.189Z",
+    "entries": [
+      {
+        "id": "n-aapl-1",
+        "at": "2026-12-19T12:39:22.189Z",
+        "publishedAt": "2026-12-16T12:39:22.189Z",
+        "sentiment": "negative",
+        "summary": "DEMO: AAPL supplier reports shipment delay",
+        "connected": []
+      },
+      {
+        "id": "n-aapl-2",
+        "at": "2026-12-19T12:39:22.189Z",
+        "publishedAt": "2026-12-17T12:39:22.189Z",
+        "sentiment": "negative",
+        "summary": "DEMO: Regulator opens review of AAPL app-store terms",
+        "connected": [
+          "n-aapl-1"
+        ]
+      },
+      {
+        "id": "n-aapl-3",
+        "at": "2026-12-19T12:39:22.189Z",
+        "publishedAt": "2026-12-19T12:39:22.189Z",
+        "sentiment": "negative",
+        "summary": "DEMO: Analyst trims AAPL outlook",
+        "connected": [
+          "n-aapl-1",
+          "n-aapl-2"
+        ]
+      }
+    ],
+    "updatedAt": "2026-12-19T12:39:22.189Z"
+  }
+}

@@ -1,0 +1,6 @@
+Night Shift 2026-12-19T12-41-06-175Z (dry run); source: sonarqube:https://sonarcloud.io
+Found 1, picked 0, fixed (gate OK) 0, failed 0, pending gate 0, needs a human 1, dry-run only 0.
+Merge-ready: no. Nothing is auto-merged.
+First problem: Needs a human: `AaKON7RvZGT9RyziurIe` javascript:S4036 at src/digest.mjs:16: security issue: a human decides the fix
+Stops: 0, resumes: 0.
+Details: reports/morning-dashboard.html on the machine that ran the shift.

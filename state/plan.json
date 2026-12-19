@@ -1,45 +1,11 @@
 {
-  "plannedAt": "2026-12-18T04:29:16.823Z",
-  "picked": [
+  "plannedAt": "2026-12-19T12:41:06.940Z",
+  "picked": [],
+  "skipped": [
     {
-      "key": "AaKC4xMdgXs3Gmm8DsBN",
-      "rule": "javascript:S8786",
-      "severity": "MAJOR",
-      "type": "CODE_SMELL",
-      "file": "src/config.mjs",
-      "line": 30,
-      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
-      "tags": [
-        "performance",
-        "regex"
-      ]
-    },
-    {
-      "key": "AaKC4xNxgXs3Gmm8DsBO",
-      "rule": "javascript:S8786",
-      "severity": "MAJOR",
-      "type": "CODE_SMELL",
-      "file": "src/index.mjs",
-      "line": 25,
-      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
-      "tags": [
-        "performance",
-        "regex"
-      ]
-    },
-    {
-      "key": "AaKC4xNxgXs3Gmm8DsBP",
-      "rule": "javascript:S8786",
-      "severity": "MAJOR",
-      "type": "CODE_SMELL",
-      "file": "src/index.mjs",
-      "line": 56,
-      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
-      "tags": [
-        "performance",
-        "regex"
-      ]
+      "key": "AaKON7RvZGT9RyziurIe",
+      "rule": "javascript:S4036",
+      "reason": "security issue: a human decides the fix"
     }
-  ],
-  "skipped": []
+  ]
 }
