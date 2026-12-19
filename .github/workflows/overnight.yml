@@ -21,12 +21,36 @@ jobs:
           cache: npm
 
       - name: Install dependencies
-        run: npm ci
+        run: npm ci --ignore-scripts
 
       - name: Install Tirion CLI
+        env:
+          # Pin the Linux x86_64 CLI. Bump the version, archive, and SHA-256 together.
+          TIRION_VERSION: "0.5.0.983"
+          TIRION_ARCHIVE: tirion-x86_64-unknown-linux-musl.tar.gz
+          TIRION_SHA256: 1f6485f557e6669a2d766d57c0500490cc8fe2ecbd40a606ba7b7773d5b0529e
+          TIRION_KEY_FINGERPRINT: 679F1EE92B19609DE816FDE81DB198F93525EC1A
         run: |
-          curl -fsSL https://raw.githubusercontent.com/tirioncode/tirion/main/install.sh | sh -s -- --no-app --no-shell-update
+          set -euo pipefail
+          test "$(uname -m)" = "x86_64"
+          dest="$RUNNER_TEMP/tirion"
+          mkdir -p "$dest"
+          base="https://github.com/tirioncode/tirion/releases/download/v${TIRION_VERSION}"
+          curl -fsSL --proto '=https' --tlsv1.2 -o "$dest/$TIRION_ARCHIVE" "$base/$TIRION_ARCHIVE"
+          curl -fsSL --proto '=https' --tlsv1.2 -o "$dest/$TIRION_ARCHIVE.asc" "$base/$TIRION_ARCHIVE.asc"
+          echo "${TIRION_SHA256}  $dest/${TIRION_ARCHIVE}" | sha256sum --check --strict
+          GNUPGHOME="$dest/gnupg"
+          mkdir -m 700 "$GNUPGHOME"
+          export GNUPGHOME
+          gpg --batch --import .github/tirion/sonarsource-public.key
+          actual="$(gpg --batch --with-colons --fingerprint "$TIRION_KEY_FINGERPRINT" | awk -F: '/^fpr:/ { print $10; exit }')"
+          test "$actual" = "$TIRION_KEY_FINGERPRINT"
+          gpg --batch --verify "$dest/$TIRION_ARCHIVE.asc" "$dest/$TIRION_ARCHIVE"
+          tar -xzf "$dest/$TIRION_ARCHIVE" -C "$dest"
+          mkdir -p "$HOME/.local/bin"
+          install -m 0755 "$dest/tirion" "$HOME/.local/bin/tirion"
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          "$HOME/.local/bin/tirion" --version
 
       - name: Run the six-hour night shift
         env:
