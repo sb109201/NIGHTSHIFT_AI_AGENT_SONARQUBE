@@ -1,0 +1,5 @@
+Scanner here. I found 3 issues.
+Fixer here. I picked 3. 0 fixed with the quality gate OK. The mode is dry run, but the state shows Tirion already ran. Check git diff.
+Reporter here. Trouble first: 2 failed.
+Merge ready: no. Nothing is auto merged. The shift had 1 stop and 1 resume.
+Full details are in the morning dashboard.

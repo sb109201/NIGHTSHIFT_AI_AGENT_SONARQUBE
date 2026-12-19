@@ -1,0 +1,24 @@
+Subject: Night Shift dry run: 0 fixed (gate OK), 2 failed, 0 need a human
+
+Shift 2026-12-18T04-29-15-875Z. Source: sonarqube:https://sonarcloud.io.
+Merge-ready: no. Nothing is auto-merged.
+
+Went wrong or needs a human:
+- Failed: `AaKC4xMdgXs3Gmm8DsBN` javascript:S8786 at src/config.mjs:30: Tirion exited 0 but did not change the file
+- Failed: `AaKC4xNxgXs3Gmm8DsBO` javascript:S8786 at src/index.mjs:25: Tirion exited 0 but did not change the file
+- The current mode is dry run, but the state shows Tirion was already run on some issues, so this report does not claim nothing was edited. Check `git diff`.
+
+Changes Tirion made (check git diff before merging):
+- none: no edit is recorded in the state files
+
+Issues with no change:
+- javascript:S8786 at src/config.mjs:30 [failed]
+  file: https://github.com/sb109201/NIGHTSHIFT_AI_AGENT_SONARQUBE/blob/main/src/config.mjs#L30
+- javascript:S8786 at src/index.mjs:25 [failed]
+  file: https://github.com/sb109201/NIGHTSHIFT_AI_AGENT_SONARQUBE/blob/main/src/index.mjs#L25
+- javascript:S8786 at src/index.mjs:56 [dry run only]
+  file: https://github.com/sb109201/NIGHTSHIFT_AI_AGENT_SONARQUBE/blob/main/src/index.mjs#L56
+
+Fixes are not committed. GitHub links show the file on main, not the uncommitted change.
+Dashboard: file:///Users/shreyabhattacharya/Desktop/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-dashboard.html (on the machine that ran the shift)
+Logs: file:///Users/shreyabhattacharya/Desktop/NIGHTSHIFT_AI_AGENT_SONARQUBE/runs

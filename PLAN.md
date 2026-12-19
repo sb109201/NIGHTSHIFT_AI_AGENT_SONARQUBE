@@ -28,7 +28,7 @@ Every step event and every Tirion command is a timestamped line in `runs/shift-<
 | `src/index.mjs` | one shift, resume, signal handling |
 | `scripts/overnight.mjs` | scheduler |
 | `scripts/pull-the-plug.mjs` | kill and resume test (`npm test`) |
-| `.env.example` | all settings, no secrets |
+| `.env` | all settings (gitignored) |
 | `README.md` | setup and run steps |
 
 ## Constraints
@@ -42,5 +42,5 @@ Every step event and every Tirion command is a timestamped line in `runs/shift-<
 1. [x] Write PLAN.md.
 2. [ ] Review `src/` and `scripts/` against this plan; make the report a plain step, not an agent.
 3. [ ] Run `npm test` (pull-the-plug, SIGTERM and SIGKILL) and a dry-run shift.
-4. [ ] Update README (two agents, setup steps) and check `.env.example`.
+4. [ ] Update README (two agents, setup steps) and check `.env`.
 5. [ ] Check the logs under `runs/` are timestamped for every step.

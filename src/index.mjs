@@ -19,7 +19,7 @@ if (!shift || shift.status !== "running") {
 }
 const saved = readJson(FILES.checkpoint);
 const resuming = Boolean(saved?.checkpoint);
-shift.starts.push({ at: now(), pid: process.pid, mode: resuming ? "resume" : shift.starts.length ? "restart" : "fresh", nextSteps: saved?.checkpoint?.nextNodeIds });
+shift.starts.push({ at: now(), pid: process.pid, mode: resuming ? "resume" : shift.starts.length ? "restart" : "fresh", live: config.live, nextSteps: saved?.checkpoint?.nextNodeIds });
 writeJson(FILES.shift, shift);
 const logFile = openLog(shift.runId);
 log("shift", resuming
@@ -56,4 +56,4 @@ if (result.status !== "succeeded") {
   console.error(`shift did not finish (${result.status}); run it again to retry from the last saved step`);
   process.exit(1);
 }
-console.log(`\nreport: ${FILES.report}\nstate:  ${stateDir()}\nlog:    ${logFile}`);
+console.log(`\nreport: ${FILES.report}\ndashboard: ${FILES.dashboard}\nstate:  ${stateDir()}\nlog:    ${logFile}`);
