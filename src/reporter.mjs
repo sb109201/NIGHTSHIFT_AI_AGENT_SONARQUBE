@@ -1,73 +1,68 @@
-// Reporter: writes reports/morning-report.md from what is on disk. It states only what the state files show.
+// Reporter: writes reports/morning-report.md, reports/morning-dashboard.html and (only when a webhook env var is
+// already set) reports/morning-message.txt, which is then posted to that webhook. All come from the state files.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { FILES } from "./config.mjs";
-import { log, readJson } from "./store.mjs";
+import { renderDashboard } from "./dashboard.mjs";
+import { writeComic } from "./comic.mjs";
+import { deliverDigest } from "./digest.mjs";
+import { deliverMessage } from "./message.mjs";
+import { deliverVoice } from "./voice.mjs";
+import { STATUS_LABEL, collectReport } from "./report-data.mjs";
+import { log } from "./store.mjs";
 
-const bullet = (items, empty = "- none") => (items.length ? items.join("\n") : empty);
-const fix = (f) => `- \`${f.key}\` ${f.rule} at ${f.file}:${f.line}: ${f.note}`;
+const bullet = (items, empty = "- none") => (items.length ? items.map((i) => `- ${i}`).join("\n") : empty);
+const row = (a) => `\`${a.key}\` ${a.rule} at ${a.where} [${STATUS_LABEL[a.status]}]: ${a.note}`;
 
-export function runReporter(config) {
-  const shift = readJson(FILES.shift, {});
-  const scan = readJson(FILES.issues, { issues: [], source: "none" });
-  const plan = readJson(FILES.plan, { picked: [], skipped: [] });
-  const fixes = Object.values(readJson(FILES.fixes, {}));
-  const by = (status) => fixes.filter((f) => f.status === status);
-  const issueByKey = new Map(scan.issues.map((i) => [i.key, i]));
+function attemptSection(model, title, status) {
+  const rows = model.attempts.filter((a) => a.status === status).map((a) => (status === "dry_run" ? `${row(a)}\n  - command: \`${a.command}\`` : row(a)));
+  return [`## ${title}`, bullet(rows), ""];
+}
 
-  const needsHuman = [
-    ...plan.skipped.map((s) => {
-      const i = issueByKey.get(s.key);
-      return `- \`${s.key}\` ${s.rule}${i ? ` at ${i.file}:${i.line}` : ""}: ${s.reason}`;
-    }),
-    ...by("needs_human").map(fix)
-  ];
-  const resumes = (shift.starts ?? []).filter((s) => s.mode === "resume");
-  const stopped = (shift.signals ?? []).map((s) => `- ${s.at}: received ${s.signal} while ${s.step ? `running step \`${s.step}\`` : "between steps"}; progress was already on disk`);
-  const started = (shift.starts ?? []).map((s) => `- ${s.at}: ${s.mode === "resume" ? `resumed (next steps: ${(s.nextSteps ?? []).join(", ") || "unknown"})` : "started fresh"} (pid ${s.pid})`);
-
-  const lines = [
-    `# Morning report: shift ${shift.runId ?? "unknown"}`,
+function renderMarkdown(model) {
+  const c = model.counts;
+  const merge = model.merge.known
+    ? `- ready: **${model.merge.ready ? "yes" : "no"}** (gate: ${model.merge.gate ?? "n/a"}). ${model.merge.note}`
+    : `- ready: **no**. ${model.merge.note}`;
+  return [
+    `# Morning report: shift ${model.shift.id}`,
     "",
-    `Mode: **${config.live ? "live" : "dry run"}**. Issue source: **${scan.source}**. ${scan.note ?? ""}`,
+    `Mode: **${model.mode.label}**. Issue source: **${model.source}**. ${model.sourceNote}`,
     "",
-    `Issues found: ${scan.issues.length}. Picked for auto-fix: ${plan.picked.length}. Fixed (gate OK): ${by("fixed").length}. Failed: ${by("failed").length}. Pending gate: ${by("edited_pending_gate").length}. Needs a human: ${needsHuman.length}. Dry-run only: ${by("dry_run").length}.`,
+    `Issues found: ${c.found}. Picked for auto-fix: ${c.picked}. Fixed (gate OK): ${c.fixed}. Failed: ${c.failed}. Pending gate: ${c.pending}. Needs a human: ${c.needsHuman}. Dry-run only: ${c.dryRun}.`,
     "",
-    "## Fixed (Tirion + SonarQube quality gate OK)",
-    bullet(by("fixed").map(fix)),
+    "## What went wrong or needs a human (failed, interrupted, pending gate, needs a human)",
+    bullet(model.problems),
     "",
-    "## Failed",
-    bullet(by("failed").map((f) => `${fix(f)}${f.tirionOutput ? ` (Tirion said: ${f.tirionOutput.split("\n").pop()})` : ""}`)),
-    "",
-    "## Waiting on SonarQube gate",
-    bullet(by("edited_pending_gate").map(fix), "- none"),
-    "",
-    "## Dry run: not attempted",
-    config.live ? "- none (live shift)" : bullet(by("dry_run").map((f) => `${fix(f)}\n  - command: \`${f.command}\``)),
-    "",
+    ...attemptSection(model, "Dry run: not attempted", "dry_run"),
+    ...attemptSection(model, "Fixed (Tirion + SonarQube quality gate OK)", "fixed"),
     "## Merge readiness",
-    (() => {
-      const merge = readJson(FILES.mergeReady, null);
-      if (!merge) return "- no gate check ran this shift";
-      return `- ready: **${merge.ready ? "yes" : "no"}** (gate: ${merge.gate ?? "n/a"}). ${merge.note}`;
-    })(),
+    merge,
     "",
     "## Stopped and resumed",
-    bullet(started),
-    resumes.length || stopped.length ? bullet(stopped, "- no signal was recorded for the stop (killed hard, or the process crashed)") : "- this shift was not interrupted",
-    "",
-    "## Needs a human",
-    bullet(needsHuman),
+    bullet(model.timeline.map((t) => `${t.at}: ${t.text}`)),
     "",
     "## Honest notes",
-    "- A fix is merge-ready only when Tirion edited the file, the SonarQube quality gate is OK, and the issue is no longer open.",
-    "- Nothing is auto-merged. Merge only what `state/merge-ready.json` marks ready.",
-    ...(config.live ? [] : ["- Dry run: nothing in this repository was edited. Run `npm run shift:live` for Tirion to apply fixes."]),
-    ...(scan.source === "local" ? ["- The issues came from the built-in local list, not from a real SonarQube project."] : []),
+    bullet(model.notes),
     ""
-  ];
+  ].join("\n");
+}
+
+export async function runReporter(config) {
+  const model = collectReport(config);
+  const chat = await deliverMessage(model);
+  const email = await deliverDigest(model, config);
+  const sent = [chat.line, email.line].filter(Boolean);
+  const line = sent.length ? `${sent.join(" ")} Nothing else was sent.` : "Written to disk only: nothing was sent to Slack, email or voice.";
+  const delivery = { line, file: [chat.file, email.file].filter(Boolean).join(" and ") };
+  const voice = await deliverVoice(model);
+  model.delivery = line;
+  const comic = writeComic(model);
+  model.notes.push(line, voice.line, comic.line);
+  for (const failed of [chat, email]) if (failed.failed) model.problems.push(failed.line);
   mkdirSync(dirname(FILES.report), { recursive: true });
-  writeFileSync(FILES.report, lines.join("\n"));
-  log("reporter", `wrote ${FILES.report}`);
-  return { report: FILES.report, fixed: by("fixed").length, failed: by("failed").length, needsHuman: needsHuman.length };
+  writeFileSync(FILES.report, renderMarkdown(model));
+  writeFileSync(FILES.dashboard, renderDashboard(model));
+  log("reporter", `wrote ${FILES.report} and ${FILES.dashboard} and ${delivery.file}; ${delivery.line}`);
+  return { report: FILES.report, dashboard: FILES.dashboard, fixed: model.counts.fixed, failed: model.counts.failed, needsHuman: model.counts.needsHuman };
 }

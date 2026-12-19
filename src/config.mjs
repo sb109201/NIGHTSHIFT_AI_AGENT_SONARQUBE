@@ -16,7 +16,13 @@ export const FILES = {
   plan: join(DIRS.state, "plan.json"), // Planner's picks and the reason for each skip
   fixes: join(DIRS.state, "fixes.json"), // per-issue fix progress, written around every Tirion call
   mergeReady: join(DIRS.state, "merge-ready.json"), // only true when SonarQube quality gate OK after Tirion
-  report: join(DIRS.reports, "morning-report.md")
+  report: join(DIRS.reports, "morning-report.md"),
+  dashboard: join(DIRS.reports, "morning-dashboard.html"), // one-page view of the same state
+  digest: join(DIRS.reports, "morning-digest.txt"), // email digest, always written; emailed only when configured
+  comic: join(DIRS.reports, "morning-comic.html"), // four-panel recap, always written, never sent
+  voiceScript: join(DIRS.reports, "morning-voice.txt"), // what the agents read out
+  voice: join(DIRS.reports, "morning-voice.m4a"), // audio, only where the macOS say command exists
+  message: join(DIRS.reports, "morning-message.txt") // only written when a webhook env var is already set
 };
 
 const int = (name, fallback) => {

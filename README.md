@@ -8,7 +8,7 @@ Two agents that work through your SonarQube issues overnight, plus a closing rep
 | --- | --- |
 | **Scanner** | Reads open issues from SonarQube (`SONAR_TOKEN`, `SONAR_ORGANIZATION`, `SONAR_PROJECT_KEY`, `SONAR_HOST_URL`, default `https://sonarcloud.io`). With those unset it uses a fixed local list against `demo/legacy.js` and writes `state/issues.json`, so the shift can always run and be demoed. |
 | **Fixer** | Picks issues that are safe to auto-fix: a known local rule, a file and line, not a security issue, not a blocker, not a refactor. Hands each one to Tirion headlessly. If Tirion is missing it records a no-op checkpoint and marks the issue **needs human**; it does not crash. |
-| Report step (not an agent) | Writes `reports/morning-report.md`: fixed, failed, stopped and resumed, needs a human. It only states what the state files show. |
+| Report step (not an agent) | Writes `reports/morning-report.md` and `reports/morning-dashboard.html`: what went wrong and what needs a human first, then counts, each attempted issue, stops and resumes, and honest notes. It only states what the state files show. |
 
 The exact command the Fixer runs for each issue (also printed in the log and the report):
 
@@ -26,7 +26,7 @@ Needs Node 22 or newer and, for live fixes, Tirion signed in on the machine.
 
 ```sh
 npm install
-cp .env.example .env   # optional: add SonarQube credentials
+# put SonarQube credentials in .env (file is gitignored)
 ```
 
 SonarQube Cloud is connected as organization `sb109201`, project `sb109201_NIGHTSHIFT_AI_AGENT_SONARQUBE`, at `https://sonarcloud.io`. Those values are in `sonar-project.properties`. Put `SONAR_TOKEN` in `.env`, and the same organization and project key if you need to override them.
@@ -40,7 +40,7 @@ npm run shift:live   # same, but Tirion edits files to fix the picked issues
 
 A dry run is the default because a live run spends model time and changes files. Live fixes land in the working tree and are never auto-committed. A fix counts as merge-ready only when Tirion exited 0, the file changed, the SonarQube quality gate is **OK**, and the issue is closed. Check `state/merge-ready.json` and `git diff` before you merge anything.
 
-Settings (all in `.env.example`): `NIGHTSHIFT_LIVE`, `NIGHTSHIFT_MAX_FIXES` (default 5), `NIGHTSHIFT_FIX_TIMEOUT_MS`, `NIGHTSHIFT_STEP_DELAY_MS`, `TIRION_BIN`, `NIGHTSHIFT_ROOT`.
+Settings (all in `.env`): `NIGHTSHIFT_LIVE`, `NIGHTSHIFT_MAX_FIXES` (default 5), `NIGHTSHIFT_FIX_TIMEOUT_MS`, `NIGHTSHIFT_STEP_DELAY_MS`, `TIRION_BIN`, `NIGHTSHIFT_ROOT`.
 
 ## Six-hour run (any time of day)
 
@@ -54,11 +54,34 @@ It stays up for `NIGHTSHIFT_FOR_MS` (default 6 hours). If a shift is unfinished,
 
 Omega saves progress so a crash or a restart continues. It does not keep a sleeping laptop running. For one continuous 6-hour log, the process needs a machine that stays up (plugged in, or a small always-on host). Closing the lid stops the process; open it later and run `npm run overnight` again to resume from the last checkpoint.
 
+## Morning dashboard
+
+After a shift, open the dashboard straight from disk; no server is needed:
+
+```sh
+open reports/morning-dashboard.html     # macOS; on Linux use xdg-open, or double-click the file
+```
+
+It is one static page built from `state/*.json` only. It leads with what went wrong and what needs a human, then shows the counts (found, picked, fixed with gate OK, failed, pending gate, needs a human, dry-run only), merge-ready yes/no from `state/merge-ready.json`, every attempted issue with its status and note, stops and resumes (including SIGTERM), and honest notes. Failures are never hidden: Tirion exiting 0 without changing the file is a failure, a quality gate that is not OK is not fixed, a dry run says nothing was edited (unless the state shows Tirion already ran), and local demo issues are labelled as not a real SonarQube scan. The report step rewrites the page every time it runs, so it matches the latest state. `SONAR_TOKEN` is never written into a report.
+
+Optional chat message: put `SLACK_WEBHOOK_URL` and/or `DISCORD_WEBHOOK_URL` in `.env` (create the webhook under Slack Incoming Webhooks, or Discord Edit Channel, Integrations, Webhooks). The report step then writes a six-line `reports/morning-message.txt` and posts it to each webhook that is set (10 second timeout). The reports claim delivery only after the webhook answers 2xx; a failed send is listed under what went wrong and never fails the shift. The webhook URL is never written to a file or log. With neither variable set the step skips it silently and says the report was written to disk only. Voice is never sent anywhere.
+
+Comic recap: the report step always writes `reports/morning-comic.html`, a four-panel strip (Scanner, Fixer, Omega, Reporter) with one line each. The lines are fixed sentences filled with counts from the state files, with no issue text, URLs or tokens. A panel looks worried when anything failed, was interrupted or needs a look, and local demo issues and dry runs are labelled as such. Open it with `open reports/morning-comic.html`. It is a static page and is never sent anywhere.
+
+Voice note: the report step always writes `reports/morning-voice.txt`, a short script where the Scanner, Fixer and Reporter each read one line (counts, trouble first, merge-ready, stops and resumes; no issue text, URLs or tokens). Where the macOS `say` command exists it also renders `reports/morning-voice.m4a`; open it with `open reports/morning-voice.m4a`. Nothing is played aloud or sent anywhere, and the report says whether audio was made. Elsewhere only the script is written.
+
+Email digest: the report step always writes `reports/morning-digest.txt`: a subject line, what went wrong, then one entry per attempted issue with a GitHub link to the file and line, and a SonarQube issue link when the issues came from SonarQube. It is emailed through [Resend](https://resend.com) only when `RESEND_API_KEY`, `DIGEST_EMAIL_TO` (comma-separated) and `DIGEST_EMAIL_FROM` are all set in `.env`; the reports say it was sent only after Resend answers 2xx, and a failed send never fails the shift. Fixes are never committed, so GitHub links point at the file on the current branch, not at the uncommitted change; use `git diff` or push a branch first. The dashboard and log links are `file://` paths on the machine that ran the shift. If a shift is killed after the send but before it is checkpointed, the resumed shift sends again.
+
 ## Where things live
 
 - `state/` saved progress: `shift.json` (run id, starts, signals), `checkpoint.json` (Omega checkpoint), `issues.json`, `plan.json`, `fixes.json`.
 - `runs/shift-<id>.log` a timestamped line for every step and every Tirion command.
-- `reports/morning-report.md` the morning report.
+- `reports/morning-report.md` the morning report (markdown).
+- `reports/morning-dashboard.html` the one-page morning dashboard.
+- `reports/morning-message.txt` optional six-line chat message (see above).
+- `reports/morning-digest.txt` the email digest, with links to every attempted issue.
+- `reports/morning-comic.html` the four-panel comic recap.
+- `reports/morning-voice.txt` the voice note script, and `reports/morning-voice.m4a` its audio (macOS only; not committed).
 
 `runs/`, `state/`, and `reports/` are committed so the latest shift is visible on GitHub. The next run rewrites them.
 
@@ -80,6 +103,19 @@ Or run the automated version. It uses a scratch folder and checks that the scann
 npm test                                # SIGTERM
 node scripts/pull-the-plug.mjs --hard   # SIGKILL, no handler runs
 ```
+
+## Platform layer: agents, workflows, approvals
+
+Beside the SonarQube crew there is a multi-agent layer in `src/platform/`: finance, research, subscriptions, engineering, customer and monitoring agents, run by an orchestrator that validates every result. Agents only suggest or draft; a person approves, and nothing here moves money, cancels or sends on its own. Finance, market, support and system data are **fictional demo data** (labelled as such); GitHub is read live only when `GITHUB_TOKEN` and `GITHUB_REPO` are set.
+
+```sh
+npm run platform:demo -- --full     # demo run, writes reports/morning-intelligence.{md,html,txt}
+npm run platform -- build "Every night, analyze my spending and identify unnecessary subscriptions"
+npm run platform -- approvals       # drafted actions waiting for a decision
+npm run test:platform               # platform tests (npm test runs these too)
+```
+
+Design, diagrams, safety model, demo scenario and limits: [docs/PLATFORM.md](docs/PLATFORM.md). Not affiliated with Flip.
 
 ## Limits
 
