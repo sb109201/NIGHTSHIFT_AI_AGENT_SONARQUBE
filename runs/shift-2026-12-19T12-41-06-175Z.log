@@ -1,0 +1,27 @@
+2026-12-19T12:41:06.175Z [shift] starting shift 2026-12-19T12-41-06-175Z (dry run)
+2026-12-19T12:41:06.176Z [shift] state: /Users/shreyabhattacharya/Desktop/NIGHTSHIFT_AI_AGENT_SONARQUBE/state/ log: /Users/shreyabhattacharya/Desktop/NIGHTSHIFT_AI_AGENT_SONARQUBE/runs/shift-2026-12-19T12-41-06-175Z.log
+2026-12-19T12:41:06.181Z [workflow] step input started
+2026-12-19T12:41:06.182Z [workflow] step input finished
+2026-12-19T12:41:06.183Z [workflow] checkpoint saved: superstep 0, next [scan]
+2026-12-19T12:41:06.183Z [workflow] step scan started
+2026-12-19T12:41:06.937Z [scanner] 1 issues from sonarqube:https://sonarcloud.io. read open issues for sb109201_NIGHTSHIFT_AI_AGENT_SONARQUBE
+2026-12-19T12:41:06.937Z [workflow] step scan finished
+2026-12-19T12:41:06.939Z [workflow] checkpoint saved: superstep 1, next [plan]
+2026-12-19T12:41:06.939Z [workflow] step plan started
+2026-12-19T12:41:06.941Z [planner] picked 0 of 1 issues; skipped 1
+2026-12-19T12:41:06.941Z [planner]   skip AaKON7RvZGT9RyziurIe (javascript:S4036): security issue: a human decides the fix
+2026-12-19T12:41:06.941Z [workflow] step plan finished
+2026-12-19T12:41:06.943Z [workflow] checkpoint saved: superstep 2, next [fix]
+2026-12-19T12:41:06.943Z [workflow] step fix started
+2026-12-19T12:41:07.027Z [planner] tirion: available (tirion 0.5.0.983+a793bae22837); mode: dry run (Tirion is not asked to edit)
+2026-12-19T12:41:07.027Z [workflow] step fix finished
+2026-12-19T12:41:07.028Z [workflow] checkpoint saved: superstep 3, next [report]
+2026-12-19T12:41:07.028Z [workflow] step report started
+2026-12-19T12:41:11.413Z [reporter] wrote /Users/shreyabhattacharya/Desktop/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-report.md and /Users/shreyabhattacharya/Desktop/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-dashboard.html and /Users/shreyabhattacharya/Desktop/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-message.txt and /Users/shreyabhattacharya/Desktop/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-digest.txt; Chat message sent to Slack (HTTP 200); sent to Discord (HTTP 204). Nothing else was sent.
+2026-12-19T12:41:11.413Z [workflow] step report finished
+2026-12-19T12:41:11.414Z [workflow] checkpoint saved: superstep 4, next [final]
+2026-12-19T12:41:11.414Z [workflow] step final started
+2026-12-19T12:41:11.414Z [workflow] step final finished
+2026-12-19T12:41:11.414Z [workflow] checkpoint saved: superstep 5, next []
+2026-12-19T12:41:11.415Z [workflow] checkpoint saved: superstep 5, next []
+2026-12-19T12:41:11.416Z [shift] workflow succeeded

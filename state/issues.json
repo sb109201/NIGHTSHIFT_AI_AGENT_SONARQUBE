@@ -1,45 +1,19 @@
 {
-  "scannedAt": "2026-12-18T04:29:16.815Z",
+  "scannedAt": "2026-12-19T12:41:06.936Z",
   "source": "sonarqube:https://sonarcloud.io",
   "note": "read open issues for sb109201_NIGHTSHIFT_AI_AGENT_SONARQUBE",
   "issues": [
     {
-      "key": "AaKC4xMdgXs3Gmm8DsBN",
-      "rule": "javascript:S8786",
-      "severity": "MAJOR",
-      "type": "CODE_SMELL",
-      "file": "src/config.mjs",
-      "line": 30,
-      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "key": "AaKON7RvZGT9RyziurIe",
+      "rule": "javascript:S4036",
+      "severity": "MINOR",
+      "type": "VULNERABILITY",
+      "file": "src/digest.mjs",
+      "line": 16,
+      "message": "Make sure the \"PATH\" variable only contains fixed, unwriteable directories.",
       "tags": [
-        "performance",
-        "regex"
-      ]
-    },
-    {
-      "key": "AaKC4xNxgXs3Gmm8DsBO",
-      "rule": "javascript:S8786",
-      "severity": "MAJOR",
-      "type": "CODE_SMELL",
-      "file": "src/index.mjs",
-      "line": 25,
-      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
-      "tags": [
-        "performance",
-        "regex"
-      ]
-    },
-    {
-      "key": "AaKC4xNxgXs3Gmm8DsBP",
-      "rule": "javascript:S8786",
-      "severity": "MAJOR",
-      "type": "CODE_SMELL",
-      "file": "src/index.mjs",
-      "line": 56,
-      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
-      "tags": [
-        "performance",
-        "regex"
+        "cwe",
+        "former-hotspot"
       ]
     }
   ]
