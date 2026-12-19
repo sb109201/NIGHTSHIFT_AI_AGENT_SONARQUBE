@@ -54,6 +54,8 @@ It stays up for `NIGHTSHIFT_FOR_MS` (default 6 hours). If a shift is unfinished,
 
 Omega saves progress so a crash or a restart continues. It does not keep a sleeping laptop running. For one continuous 6-hour log, the process needs a machine that stays up (plugged in, or a small always-on host). Closing the lid stops the process; open it later and run `npm run overnight` again to resume from the last checkpoint.
 
+A free GitHub Actions workflow (`.github/workflows/overnight.yml`) starts every day at **02:00 IST** and runs `npm run overnight` for just under six hours, then exits. That run does not depend on this laptop. Add `SONAR_TOKEN` as a repository Actions secret. The job installs dependencies with lifecycle scripts off, then installs a pinned Tirion CLI archive after checking its SHA-256. The hosted run is a dry run (`NIGHTSHIFT_LIVE=0`) until Tirion is signed in on the runner. Scheduled runs start only after this workflow is on `main`. You can also start it by hand from the Actions tab (`workflow_dispatch`).
+
 ## Morning dashboard
 
 After a shift, open the dashboard straight from disk; no server is needed:
