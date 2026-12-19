@@ -54,6 +54,8 @@ It stays up for `NIGHTSHIFT_FOR_MS` (default 6 hours). If a shift is unfinished,
 
 Omega saves progress so a crash or a restart continues. It does not keep a sleeping laptop running. For one continuous 6-hour log, the process needs a machine that stays up (plugged in, or a small always-on host). Closing the lid stops the process; open it later and run `npm run overnight` again to resume from the last checkpoint.
 
+On Render, `render.yaml` defines a cron job `nightshift-overnight` that starts every day at **20:30 UTC (02:00 IST)** and runs `npm run overnight` for six hours, then exits. That run does not depend on this laptop. Put `SONAR_TOKEN` on the cron job in the Render Dashboard (`sync: false`). The hosted run is a dry run (`NIGHTSHIFT_LIVE=0`) until Tirion is signed in on that host.
+
 ## Morning dashboard
 
 After a shift, open the dashboard straight from disk; no server is needed:
