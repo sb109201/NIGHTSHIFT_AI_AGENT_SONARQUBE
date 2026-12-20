@@ -7,7 +7,7 @@ import { dirname, join } from "node:path";
 
 const root = mkdtempSync(join(tmpdir(), "nightshift-platform-"));
 process.env.NIGHTSHIFT_ROOT = root;
-for (const name of ["SLACK_WEBHOOK_URL", "DISCORD_WEBHOOK_URL", "RESEND_API_KEY", "GITHUB_TOKEN", "GITHUB_REPO", "GITHUB_API_URL", "SONAR_TOKEN"]) delete process.env[name];
+for (const name of ["SLACK_WEBHOOK_URL", "DISCORD_WEBHOOK_URL", "GOOGLE_CHAT_WEBHOOK_URL", "RESEND_API_KEY", "GITHUB_TOKEN", "GITHUB_REPO", "GITHUB_API_URL", "SONAR_TOKEN"]) delete process.env[name];
 process.env.GITHUB_REPO = "owner/repo"; // a repo name alone keeps the GitHub adapter on demo data (no token)
 
 const { PF } = await import("../src/platform/paths.mjs");

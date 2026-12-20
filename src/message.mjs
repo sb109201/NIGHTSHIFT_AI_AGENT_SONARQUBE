@@ -1,4 +1,4 @@
-// Optional six-line chat message. Written and sent only when SLACK_WEBHOOK_URL or DISCORD_WEBHOOK_URL is already set.
+// Optional six-line chat message. Written and sent only when SLACK_WEBHOOK_URL, DISCORD_WEBHOOK_URL or GOOGLE_CHAT_WEBHOOK_URL is already set.
 // Delivery is claimed only after the webhook answers 2xx. A failed send is reported and never fails the shift.
 // The webhook URL is a secret: it is never written to a file, a log line or an error message.
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
@@ -11,7 +11,9 @@ const escapeSlack = (text) => text.replaceAll("&", "&amp;").replaceAll("<", "&lt
 const CHANNELS = [
   { name: "Slack", env: "SLACK_WEBHOOK_URL", body: (text) => ({ text: escapeSlack(text) }) },
   // Discord caps a message at 2000 characters; allowed_mentions stops issue text from pinging anyone.
-  { name: "Discord", env: "DISCORD_WEBHOOK_URL", body: (text) => ({ content: text.slice(0, 1900), allowed_mentions: { parse: [] } }) }
+  { name: "Discord", env: "DISCORD_WEBHOOK_URL", body: (text) => ({ content: text.slice(0, 1900), allowed_mentions: { parse: [] } }) },
+  // Google Chat incoming webhook (Google Workspace, or a free Chat space); it notifies on desktop and phone.
+  { name: "Google Chat", env: "GOOGLE_CHAT_WEBHOOK_URL", body: (text) => ({ text: text.slice(0, 3900) }) }
 ];
 
 export function buildMessage(model) {

@@ -1,6 +1,6 @@
 // Redaction and output policy shared by the validator, the audit log and every report.
 const SECRET_ENV = [
-  "SONAR_TOKEN", "RESEND_API_KEY", "SLACK_WEBHOOK_URL", "DISCORD_WEBHOOK_URL", "GITHUB_TOKEN",
+  "SONAR_TOKEN", "RESEND_API_KEY", "SLACK_WEBHOOK_URL", "DISCORD_WEBHOOK_URL", "GOOGLE_CHAT_WEBHOOK_URL", "GITHUB_TOKEN",
   "FLIP_MCP_TOKEN", "FINANCE_API_KEY", "MARKET_API_KEY", "DATABASE_URL", "REDIS_URL"
 ];
 const SPECULATION = /\b(guaranteed|will definitely|certain to|sure thing|cannot lose)\b|\byou should (buy|sell)\b|\b(buy|sell) (it )?(now|immediately)\b/i;
