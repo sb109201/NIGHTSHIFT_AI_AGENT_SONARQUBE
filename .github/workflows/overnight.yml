@@ -1,0 +1,71 @@
+# Free daily 6-hour duty window. GitHub-hosted jobs on a public repo do not need a paid Render cron.
+# Scheduled runs only start after this file is on the default branch (main).
+name: overnight
+
+on:
+  schedule:
+    - cron: "0 2 * * *"
+      timezone: "Asia/Kolkata"
+  workflow_dispatch:
+
+jobs:
+  duty:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Install Tirion CLI
+        env:
+          # Pin the Linux x86_64 CLI. Bump the version, archive, and SHA-256 together.
+          TIRION_VERSION: "0.5.0.983"
+          TIRION_ARCHIVE: tirion-x86_64-unknown-linux-musl.tar.gz
+          TIRION_SHA256: 1f6485f557e6669a2d766d57c0500490cc8fe2ecbd40a606ba7b7773d5b0529e
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = "x86_64"
+          dest="$RUNNER_TEMP/tirion"
+          mkdir -p "$dest"
+          base="https://github.com/tirioncode/tirion/releases/download/v${TIRION_VERSION}"
+          curl -fsSL --proto '=https' --tlsv1.2 -o "$dest/$TIRION_ARCHIVE" "$base/$TIRION_ARCHIVE"
+          echo "${TIRION_SHA256}  $dest/${TIRION_ARCHIVE}" | sha256sum --check --strict
+          tar -xzf "$dest/$TIRION_ARCHIVE" -C "$dest"
+          mkdir -p "$HOME/.local/bin"
+          install -m 0755 "$dest/tirion" "$HOME/.local/bin/tirion"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          "$HOME/.local/bin/tirion" --version
+
+      - name: Run the six-hour night shift
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_ORGANIZATION: sb109201
+          SONAR_PROJECT_KEY: sb109201_NIGHTSHIFT_AI_AGENT_SONARQUBE
+          SONAR_HOST_URL: https://sonarcloud.io
+          NIGHTSHIFT_LIVE: "0"
+          NIGHTSHIFT_MAX_FIXES: "5"
+          NIGHTSHIFT_FIX_TIMEOUT_MS: "600000"
+          NIGHTSHIFT_STEP_DELAY_MS: "0"
+          TIRION_BIN: tirion
+          # Stay under GitHub's 6-hour job cap (360 minutes).
+          NIGHTSHIFT_FOR_MS: "21000000"
+          NIGHTSHIFT_INTERVAL_MS: "600000"
+        run: npm run overnight
+
+      - name: Upload shift outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nightshift-${{ github.run_id }}
+          path: |
+            reports/
+            runs/overnight.log
+            state/
+          if-no-files-found: warn
