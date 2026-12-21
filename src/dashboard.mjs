@@ -1,10 +1,9 @@
 // Morning dashboard: one HTML file with a page for each part of the last shift. Inline CSS and script, no network.
 // Counts and issue rows come from the report model and state/*.json. Nothing here re-scans SonarQube.
-import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { FILES, ROOT } from "./config.mjs";
-import { githubBase } from "./digest.mjs";
+import { gitBranch, githubBase } from "./digest.mjs";
 import { STATUS_LABEL, clean } from "./report-data.mjs";
 import { readJson } from "./store.mjs";
 
@@ -201,22 +200,29 @@ function headline(model) {
   return "The night is on record";
 }
 
+function property(text, name) {
+  const prefix = `${name}=`;
+  for (const raw of text.split("\n")) {
+    const line = raw.endsWith("\r") ? raw.slice(0, -1) : raw;
+    if (line.startsWith(prefix)) return line.slice(prefix.length).trim();
+  }
+  return "";
+}
+
+function stripTrailingSlashes(value) {
+  let end = value.length;
+  while (end > 0 && value[end - 1] === "/") end -= 1;
+  return value.slice(0, end);
+}
+
 function sonarProject() {
   try {
     const text = readFileSync(join(ROOT, "sonar-project.properties"), "utf8");
-    const key = text.match(/^sonar\.projectKey=(.+)$/m)?.[1]?.trim();
-    const host = (text.match(/^sonar\.host\.url=(.+)$/m)?.[1]?.trim() || "https://sonarcloud.io").replace(/\/+$/, "");
+    const key = property(text, "sonar.projectKey");
+    const host = stripTrailingSlashes(property(text, "sonar.host.url") || "https://sonarcloud.io");
     return key ? { key, host } : null;
   } catch {
     return null;
-  }
-}
-
-function gitBranch() {
-  try {
-    return execFileSync("git", ["rev-parse", "--abbrev-ref", "HEAD"], { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim() || "main";
-  } catch {
-    return "";
   }
 }
 

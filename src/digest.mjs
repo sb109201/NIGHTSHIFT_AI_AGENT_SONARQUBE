@@ -1,9 +1,8 @@
 // Short email digest with a link for every issue the shift touched. It is always written to reports/morning-digest.txt
 // (first line is the subject). It is emailed only when RESEND_API_KEY, DIGEST_EMAIL_TO and DIGEST_EMAIL_FROM are all
 // set, and delivery is claimed only after the API answers 2xx. The API key and the address are never written anywhere.
-import { execFileSync } from "node:child_process";
-import { mkdirSync, writeFileSync } from "node:fs";
-import { dirname } from "node:path";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { DIRS, FILES, ROOT } from "./config.mjs";
 import { STATUS_LABEL } from "./report-data.mjs";
@@ -11,17 +10,44 @@ import { STATUS_LABEL } from "./report-data.mjs";
 const SEND_TIMEOUT_MS = 10_000;
 const EDITED = new Set(["fixed", "edited_pending_gate"]);
 
-function git(...args) {
+// Read repo metadata from .git instead of running git, so nothing looks up a command on PATH
+// (javascript:S4036). A missing checkout simply has no GitHub links.
+function readGitFile(name) {
   try {
-    return execFileSync("git", args, { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+    return readFileSync(join(ROOT, ".git", name), "utf8");
   } catch {
-    return ""; // not a git checkout: the digest simply has no GitHub links
+    return "";
   }
+}
+
+/** The branch recorded in .git/HEAD, or "" when detached or not a checkout. */
+export function gitBranch() {
+  const head = readGitFile("HEAD").trim();
+  const prefix = "ref: refs/heads/";
+  if (!head.startsWith(prefix)) return "";
+  const branch = head.slice(prefix.length).trim();
+  return branch && !branch.includes(" ") && !branch.includes("\t") ? branch : "";
+}
+
+/** The origin remote URL from .git/config, or "" when it is absent. */
+function gitOriginUrl() {
+  let inOrigin = false;
+  for (const raw of readGitFile("config").split("\n")) {
+    const line = (raw.endsWith("\r") ? raw.slice(0, -1) : raw).trim();
+    if (line.startsWith("[") && line.endsWith("]")) {
+      inOrigin = line === '[remote "origin"]';
+      continue;
+    }
+    if (!inOrigin || !line.startsWith("url")) continue;
+    const eq = line.indexOf("=");
+    if (eq > 0 && line.slice(0, eq).trim() === "url") return line.slice(eq + 1).trim();
+  }
+  return "";
 }
 
 /** https://github.com/owner/repo from any GitHub remote; credentials in the remote URL are dropped. */
 export function githubBase() {
-  const remote = git("remote", "get-url", "origin");
+  const remote = gitOriginUrl();
   const at = remote.indexOf("github.com");
   if (at < 0) return undefined;
   let path = remote.slice(at + "github.com".length + 1); // skips ":" or "/"
@@ -31,7 +57,7 @@ export function githubBase() {
 
 function linkers(model, config) {
   const base = githubBase();
-  const branch = git("rev-parse", "--abbrev-ref", "HEAD") || "main";
+  const branch = gitBranch() || "main";
   const sonar = model.source.startsWith("sonarqube") && config.sonar.projectKey ? config.sonar.host : undefined;
   return {
     file: (where) => {
