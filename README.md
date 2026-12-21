@@ -78,7 +78,7 @@ Solved alerts: when a fix is truly solved (Tirion edited the file, the quality g
 
 Optional chat message: put `SLACK_WEBHOOK_URL`, `DISCORD_WEBHOOK_URL` and/or `GOOGLE_CHAT_WEBHOOK_URL` in `.env` (create the webhook under Slack Incoming Webhooks, or Discord Edit Channel, Integrations, Webhooks). The report step then writes a six-line `reports/morning-message.txt` and posts it to each webhook that is set (10 second timeout). The reports claim delivery only after the webhook answers 2xx; a failed send is listed under what went wrong and never fails the shift. The webhook URL is never written to a file or log. With neither variable set the step skips it silently and says the report was written to disk only. Voice is never sent anywhere.
 
-Comic recap: the report step always writes `reports/morning-comic.html`, a comic-strip story of the night in the tap-through style of Spotify Wrapped, YouTube Recap and Rapido's year wrap. Tap, swipe or use the arrow keys through the panels: cover, Scanner, Fixer, trouble first, the night, merge-ready, then a closing poster. The lines are fixed sentences filled with counts from the state files, with no issue text, URLs or tokens. The title and colours follow the numbers (a night with trouble is never called a win), and local demo issues and dry runs are labelled as such. Open it with `open reports/morning-comic.html`. It is a static page and is never sent anywhere.
+Night recap: the report step always writes `reports/morning-comic.html`, a tap-through morning story. Tap, swipe, or use the arrow keys. Hold to pause. Chapters opens the story index. The story leads with what needs you, then the Scanner, the Fixer, open notes, a tappable timeline, earlier nights from `runs/shift-*.log`, badges, merge-ready, and a closing poster whose counts jump back to the matching card. Earlier-night lines come only from those logs. An unfixed issue note appears only after a tap. There are no URLs, prompts, or tokens. The title and colours follow the numbers, a night with trouble is never called a win, and local demo issues and dry runs are labelled as such. Open it with `open reports/morning-comic.html`. It is a static page and is never sent anywhere.
 
 Voice note: the report step always writes `reports/morning-voice.txt`, a short script where the Scanner, Fixer and Reporter each read one line (counts, trouble first, merge-ready, stops and resumes; no issue text, URLs or tokens). Where the macOS `say` command exists it also renders `reports/morning-voice.m4a`; open it with `open reports/morning-voice.m4a`. Nothing is played aloud or sent anywhere, and the report says whether audio was made. Elsewhere only the script is written.
 
@@ -92,7 +92,7 @@ Email digest: the report step always writes `reports/morning-digest.txt`: a subj
 - `reports/morning-dashboard.html` the one-page morning dashboard.
 - `reports/morning-message.txt` optional six-line chat message (see above).
 - `reports/morning-digest.txt` the email digest, with links to every attempted issue.
-- `reports/morning-comic.html` the comic-strip night recap.
+- `reports/morning-comic.html` the tap-through night recap.
 - `reports/morning-voice.txt` the voice note script, and `reports/morning-voice.m4a` its audio (macOS only; not committed).
 
 `runs/`, `state/`, and `reports/` are committed so the latest shift is visible on GitHub. The next run rewrites them.
