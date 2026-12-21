@@ -12,8 +12,12 @@ jobs:
   duty:
     runs-on: ubuntu-latest
     timeout-minutes: 360
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
 
       - uses: actions/setup-node@v4
         with:
@@ -65,6 +69,8 @@ jobs:
           SONAR_PROJECT_KEY: sb109201_NIGHTSHIFT_AI_AGENT_SONARQUBE
           SONAR_HOST_URL: https://sonarcloud.io
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           NIGHTSHIFT_LIVE: "1"
           NIGHTSHIFT_MAX_FIXES: "5"
           NIGHTSHIFT_FIX_TIMEOUT_MS: "600000"
@@ -82,6 +88,36 @@ jobs:
           mkdir -p runs
           git diff > runs/tirion-fixes.patch
           git status --short > runs/tirion-fixes.status
+
+      - name: Publish morning reports
+        if: always()
+        run: |
+          set -euo pipefail
+          # Commit only the shift outputs. Tirion source edits stay uncommitted.
+          git add -- reports state runs
+          if git diff --cached --quiet; then
+            echo "No morning report changes to publish."
+            exit 0
+          fi
+          unexpected="$(git diff --cached --name-only | grep -Ev '^(reports|state|runs)/' || true)"
+          if [ -n "$unexpected" ]; then
+            echo "Refusing to publish files outside reports/, state/, and runs/."
+            printf '%s\n' "$unexpected"
+            exit 1
+          fi
+          if git grep --cached -I -E 'hooks\.slack\.com/services/|discord(app)?\.com/api/webhooks/|ghp_[A-Za-z0-9]|github_pat_' -- reports state runs; then
+            echo "Refusing to publish reports that contain a secret."
+            exit 1
+          fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Publish the overnight morning reports."
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            git pull --rebase --autostash origin main
+          done
+          echo "Could not push the morning reports to main."
+          exit 1
 
       - name: Upload shift outputs
         if: always()
