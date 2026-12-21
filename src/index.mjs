@@ -39,7 +39,10 @@ for (const signal of ["SIGTERM", "SIGINT"]) {
     killActiveChild();
     const current = readJson(FILES.shift, shift);
     current.signals = [...(current.signals ?? []), { at: now(), signal, step: currentStep }];
-    saveProgress(FILES.shift, current).finally(() => process.exit(signal === "SIGINT" ? 130 : 143));
+    const code = signal === "SIGINT" ? 130 : 143;
+    void saveProgress(FILES.shift, current)
+      .catch((error) => log("shift", `could not save progress after ${signal}: ${error.message}`))
+      .finally(() => process.exit(code));
   });
 }
 
