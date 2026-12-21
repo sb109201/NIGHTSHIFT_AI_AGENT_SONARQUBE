@@ -1,16 +1,270 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Night Shift comic 2026-12-19T12-41-06-175Z</title><style>
-body{font:16px/1.4 "Comic Sans MS","Marker Felt",system-ui,sans-serif;margin:0;background:#f5f6f8;color:#1c2024}
-main{max-width:960px;margin:0 auto;padding:20px}h1{font-size:22px;margin:0 0 12px}
-.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
-.panel{background:#fff;border:3px solid #1c2024;border-radius:4px;padding:10px;display:flex;flex-direction:column;gap:8px}
-.bubble{border:2px solid #1c2024;border-radius:12px;padding:8px;background:#fffbe6;min-height:90px}
-.who{font-weight:bold;text-align:center}.meta{color:#555;font-size:13px}
-svg{width:72px;height:72px;align-self:center}
+<title>Night Shift Recap 2026-12-19T12-41-06-175Z</title><style>
+:root{--ink:#f7f4ee;--muted:#c8c2b6;--line:#ffffff2e}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#050507;color:var(--ink);font:16px/1.4 "Avenir Next","Segoe UI",ui-sans-serif,system-ui,sans-serif}
+body{display:flex;align-items:center;justify-content:center}
+.stage{position:relative;width:min(430px,100vw);height:min(860px,100dvh);overflow:hidden;background:#09090d;container-type:size;isolation:isolate}
+.slide{position:absolute;inset:0;padding:clamp(58px,10cqh,78px) 22px 88px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateY(16px) scale(.985);transition:opacity .45s ease,transform .45s ease,visibility .45s;overflow:hidden}
+.slide.show{opacity:1;visibility:visible;transform:none;z-index:4;pointer-events:none}
+.slide::before,.slide::after{content:"";position:absolute;border-radius:50%;filter:blur(40px);pointer-events:none;z-index:0}
+.slide>*{position:relative;z-index:1}
+.intro{background:radial-gradient(120% 80% at 10% 0%,#3a2a86 0%,#120c28 46%,#07070c 100%)}
+.intro::before{width:220px;height:220px;left:-40px;top:80px;background:#7b5cff88}
+.intro::after{width:180px;height:180px;right:-30px;bottom:120px;background:#ff4d8d55}
+.scan{background:radial-gradient(120% 80% at 90% 0%,#0e6f78 0%,#08262c 50%,#061014 100%)}
+.scan::before{width:240px;height:240px;right:-50px;top:40px;background:#2ee0c688}
+.ok{background:radial-gradient(120% 80% at 0% 100%,#0d6b45 0%,#082016 52%,#050806 100%)}
+.ok::before{width:220px;height:220px;left:-40px;bottom:40px;background:#3dffa855}
+.warn{background:radial-gradient(120% 80% at 100% 0%,#8a5a08 0%,#2a1c08 50%,#100c06 100%)}
+.warn::before{width:220px;height:220px;right:-40px;top:70px;background:#ffc85766}
+.bad{background:radial-gradient(120% 80% at 0% 0%,#8d2233 0%,#2a0c12 50%,#0c0608 100%)}
+.bad::before{width:240px;height:240px;left:-50px;top:60px;background:#ff5a6a66}
+.poster{background:radial-gradient(90% 70% at 50% 0%,#2a2458 0%,#0c0b14 48%,#050507 100%)}
+.poster::after{width:260px;height:260px;left:20%;bottom:-40px;background:#6d5cff44}
+.bars{position:absolute;top:12px;left:14px;right:14px;display:flex;gap:4px;z-index:6}
+.bars i{flex:1;height:3px;border-radius:99px;background:linear-gradient(90deg,#fff var(--p,0%),#ffffff3d var(--p,0%));cursor:pointer}
+.top{position:absolute;top:24px;left:16px;right:16px;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{margin:0;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#ffffffc7}
+.tools{display:flex;gap:6px}
+.play,.chapters{border:1px solid #ffffff40;border-radius:999px;background:#ffffff14;color:#fff;font-family:inherit;font-size:11px;font-weight:650;line-height:1;letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;cursor:pointer}
+.kicker{margin:8px 0 0;letter-spacing:.18em;text-transform:uppercase;font-size:12px;font-weight:700;color:var(--muted)}
+.hero{margin-top:auto;padding-bottom:4px}
+.slide.dense .hero{margin-top:clamp(14px,4cqh,36px)}
+.slide.dense .big{font-size:clamp(44px,11cqh,76px)}
+.slide.dense .big.long{font-size:clamp(28px,6cqh,42px)}
+.big{margin:0;font-size:clamp(64px,18cqh,112px);line-height:.86;font-weight:760;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+.big.long{font-size:clamp(34px,7.2cqh,52px);line-height:.98;letter-spacing:-.045em}
+.unit{margin-top:10px;font-size:clamp(18px,3cqh,24px);font-weight:650;letter-spacing:-.02em}
+.line{margin:12px 0 0;max-width:32ch;color:var(--muted);font-size:clamp(14px,2.3cqh,16px)}
+.poster .hero{margin-top:12px}
+.poster .big{font-size:clamp(28px,6cqh,44px)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.stat{pointer-events:auto;background:#ffffff10;border:1px solid var(--line);border-radius:16px;padding:8px;text-align:left;color:inherit;font-family:inherit;font-size:inherit;font-weight:inherit;font-style:inherit;line-height:inherit;cursor:pointer}
+.stat b{display:block;font-size:clamp(22px,4.2cqh,30px);letter-spacing:-.04em;font-weight:740}
+.stat span{display:block;margin-top:2px;color:var(--muted);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.nav{position:absolute;inset:0;display:flex;z-index:3}
+.nav button{border:0;background:transparent;cursor:pointer}
+.nav .prev{flex:0 0 32%}.nav .next{flex:1}
+.hint{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-size:11px;letter-spacing:.08em;text-transform:uppercase;z-index:6;color:#ffffffb0;pointer-events:none}
+html:not(.story) .stage{height:auto;overflow:visible}
+html:not(.story) .slide{position:relative;min-height:100dvh;opacity:1;visibility:visible;transform:none;padding-bottom:28px;pointer-events:auto}
+html:not(.story) .nav,html:not(.story) .bars,html:not(.story) .hint,html:not(.story) .play,html:not(.story) .top,html:not(.story) .sheet{display:none}
+.list{list-style:none;margin:12px 0 0;padding:0;max-height:28cqh;overflow:auto}
+.slide[data-card="archive"] .list,.slide[data-card="timeline"] .list{max-height:42cqh}
+.list li{margin:8px 0}
+.list,.item,.copy,.replay,.more,.chapters,.sheet,.night,.event{pointer-events:auto}
+.item,.copy,.replay,.night,.event{position:relative;z-index:7;font-family:inherit;font-size:13px;font-weight:650;line-height:1.3}
+.item,.night,.event{width:100%;text-align:left;background:#ffffff12;color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:10px 12px;cursor:pointer}
+.event{display:flex;gap:10px;align-items:baseline}
+.event b{min-width:42px;color:#fff}
+.more{position:relative;z-index:7;margin-top:6px;background:#00000066;border-radius:12px;padding:10px 12px;color:#f3efe6;font-size:13px}
+.badges{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.badge{background:#ffffff12;border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:13px}
+.actions{display:flex;gap:8px;margin-top:12px}
+.copy,.replay{border:0;border-radius:999px;padding:11px 16px;cursor:pointer}
+.copy{background:#fff;color:#111}
+.replay{background:#ffffff16;color:#fff;border:1px solid var(--line)}
+.copied{position:relative;z-index:7;min-height:1.3em;margin-top:8px;color:var(--muted);font-size:12px}
+.sheet{position:absolute;inset:auto 12px 48px;z-index:8;max-height:58%;overflow:auto;background:#0c0c12f2;border:1px solid var(--line);border-radius:18px;padding:12px}
+.sheet[hidden]{display:none}
+.sheet button{display:block;width:100%;margin:4px 0;text-align:left;background:transparent;color:var(--ink);border:0;border-radius:10px;padding:8px 10px;font-family:inherit;font-size:13px;font-weight:650;cursor:pointer}
+.sheet button[aria-current="true"]{background:#ffffff18}
+.slide.show .kicker{animation:rise .55s ease both}
+.slide.show .hero{animation:rise .6s .08s ease both}
+.slide.show .list,.slide.show .badges,.slide.show .stats{animation:rise .6s .16s ease both}
+@keyframes rise{from{transform:translateY(18px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){
+  .slide,.slide.show .kicker,.slide.show .hero,.slide.show .list,.slide.show .badges,.slide.show .stats{animation:none;transition:none}
+}
+@media (max-height:700px){
+  .slide{padding-bottom:78px}
+  .big{font-size:clamp(52px,16cqh,84px)}
+  .slide.dense .big{font-size:clamp(36px,9cqh,58px)}
+  .line{margin-top:8px}
+  .list{max-height:24cqh}
+}
 </style></head>
-<body><main>
-<h1>The night in four panels</h1>
-<div class="strip"><div class="panel"><div class="bubble">I found 1 issue.</div><svg viewBox="0 0 72 72" role="img" aria-label="calm face"><circle cx="36" cy="36" r="30" fill="#cdeccf" stroke="#1c2024" stroke-width="3"/><circle cx="26" cy="30" r="3.5"/><circle cx="46" cy="30" r="3.5"/><path d="M24 46 Q36 58 48 46" fill="none" stroke="#1c2024" stroke-width="3" stroke-linecap="round"/></svg><div class="who">Scanner</div></div><div class="panel"><div class="bubble">I picked nothing to fix tonight.</div><svg viewBox="0 0 72 72" role="img" aria-label="calm face"><circle cx="36" cy="36" r="30" fill="#cdeccf" stroke="#1c2024" stroke-width="3"/><circle cx="26" cy="30" r="3.5"/><circle cx="46" cy="30" r="3.5"/><path d="M24 46 Q36 58 48 46" fill="none" stroke="#1c2024" stroke-width="3" stroke-linecap="round"/></svg><div class="who">Fixer</div></div><div class="panel"><div class="bubble">No stop was recorded. The shift ran straight through.</div><svg viewBox="0 0 72 72" role="img" aria-label="calm face"><circle cx="36" cy="36" r="30" fill="#cdeccf" stroke="#1c2024" stroke-width="3"/><circle cx="26" cy="30" r="3.5"/><circle cx="46" cy="30" r="3.5"/><path d="M24 46 Q36 58 48 46" fill="none" stroke="#1c2024" stroke-width="3" stroke-linecap="round"/></svg><div class="who">Night</div></div><div class="panel"><div class="bubble">Merge-ready: no. 1 item need a look. Nothing is auto-merged.</div><svg viewBox="0 0 72 72" role="img" aria-label="worried face"><circle cx="36" cy="36" r="30" fill="#f6c1c1" stroke="#1c2024" stroke-width="3"/><circle cx="26" cy="30" r="3.5"/><circle cx="46" cy="30" r="3.5"/><path d="M24 52 Q36 42 48 52" fill="none" stroke="#1c2024" stroke-width="3" stroke-linecap="round"/></svg><div class="who">Reporter</div></div></div>
-<p class="meta">Shift 2026-12-19T12-41-06-175Z (dry run). Drawn from the same state files as the dashboard; the numbers are real, the faces are just faces.</p>
-</main></body></html>
+<body>
+<main class="stage">
+<div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="top"><p class="brand">Night Shift · dry run</p><div class="tools"><button class="chapters" type="button">Chapters</button><button class="play" type="button" aria-pressed="true">Pause</button></div></div>
+<section class="slide intro" data-card="cover">
+<p class="kicker">Night Shift Recap</p>
+<div class="hero"><div class="big long">The Stubborn Night</div><div class="unit">dry run · 5s</div><p class="line">Source: SonarQube scan. Tap through the night.</p></div>
+</section><section class="slide bad" data-card="trouble">
+<p class="kicker">Needs you</p>
+<div class="hero"><div class="big" data-n="1">1</div><div class="unit">item needs a look</div><p class="line">1 needs a human</p></div>
+</section><section class="slide scan" data-card="scanner">
+<p class="kicker">The Scanner</p>
+<div class="hero"><div class="big" data-n="1">1</div><div class="unit">issue found</div><p class="line">The Scanner found 1 issue.</p></div>
+</section><section class="slide warn" data-card="fixer">
+<p class="kicker">The Fixer</p>
+<div class="hero"><div class="big" data-n="0">0</div><div class="unit">issues picked</div><p class="line">Nothing was safe to auto-fix. A human still has to decide.</p></div>
+</section><section class="slide bad dense" data-card="notes">
+<p class="kicker">Open the note</p>
+<div class="hero"><div class="big" data-n="1">1</div><div class="unit">issue to look at</div><p class="line">Tap a problem to read the saved note.</p><ul class="list"><li><button class="item" type="button" aria-expanded="false">javascript:S4036 · src/digest.mjs:16 · needs a human</button><div class="more" hidden>security issue: a human decides the fix</div></li></ul></div>
+</section><section class="slide scan dense" data-card="timeline">
+<p class="kicker">The timeline</p>
+<div class="hero"><div class="big" data-n="4">4</div><div class="unit">recorded moments</div><p class="line">Tap a moment. These lines come from this shift&#39;s log and state.</p><ul class="list"><li><button class="event" type="button" aria-expanded="false"><b>12:41</b><span>fresh</span></button><div class="more" hidden>started fresh (pid 74728)</div></li><li><button class="event" type="button" aria-expanded="false"><b>12:41</b><span>scan</span></button><div class="more" hidden>Scanner recorded 1 issue.</div></li><li><button class="event" type="button" aria-expanded="false"><b>12:41</b><span>plan</span></button><div class="more" hidden>picked 0 of 1 issues; skipped 1</div></li><li><button class="event" type="button" aria-expanded="false"><b>12:41</b><span>done</span></button><div class="more" hidden>The workflow finished.</div></li></ul></div>
+</section><section class="slide ok" data-card="night">
+<p class="kicker">The night</p>
+<div class="hero"><div class="big" data-n="1">1</div><div class="unit">straight run</div><p class="line">No stop was recorded. The shift ran straight through.</p></div>
+</section><section class="slide intro dense" data-card="archive">
+<p class="kicker">Earlier nights</p>
+<div class="hero"><div class="big" data-n="9">9</div><div class="unit">shift logs on disk</div><p class="line">Tap a night. Each line is taken from that shift&#39;s log, not from memory.</p><ul class="list"><li><button class="night" type="button" aria-expanded="false">2026-12-18T04-29-15-875Z · live · 3 found · 3 picked · 2 failed · stopped and resumed</button><div class="more" hidden>SonarQube scan · 12m 12s · workflow succeeded · Failed: Tirion exited 0 but did not change the file · SIGTERM stopped the shift. Progress was saved. · The next start resumed from the checkpoint. · Dry run: Tirion was not asked to edit.</div></li><li><button class="night" type="button" aria-expanded="false">2026-12-18T04-24-33-753Z · dry run · 3 found · 3 picked</button><div class="more" hidden>SonarQube scan · 1s · workflow succeeded · Dry run: Tirion was not asked to edit.</div></li><li><button class="night" type="button" aria-expanded="false">2026-12-18T04-24-10-925Z · live · 3 found · 3 picked · 3 failed</button><div class="more" hidden>SonarQube scan · under a second · workflow succeeded · Failed: Tirion exited 2</div></li><li><button class="night" type="button" aria-expanded="false">2026-12-18T04-00-59-033Z · dry run · 3 found · 0 picked</button><div class="more" hidden>SonarQube scan · 1s · workflow succeeded · javascript:S8786 skipped: rule is not on the safe-to-auto-fix list</div></li><li><button class="night" type="button" aria-expanded="false">2026-12-17T05-27-07-067Z · dry run · 6 found · 3 picked</button><div class="more" hidden>local demo list · under a second · workflow succeeded · javascript:S2068 skipped: security issue: a human decides the fix · javascript:S5332 skipped: security issue: a human decides the fix · javascript:S3776 skipped: refactor, not a local fix · Dry run: Tirion was not asked to edit.</div></li><li><button class="night" type="button" aria-expanded="false">2026-12-17T05-26-13-889Z · dry run · 6 found · 3 picked</button><div class="more" hidden>local demo list · under a second · workflow succeeded · javascript:S2068 skipped: security issue: a human decides the fix · javascript:S5332 skipped: security issue: a human decides the fix · javascript:S3776 skipped: refactor, not a local fix · Dry run: Tirion was not asked to edit.</div></li><li><button class="night" type="button" aria-expanded="false">2026-12-17T05-21-19-115Z · dry run · 6 found · 3 picked</button><div class="more" hidden>local demo list · under a second · workflow succeeded · javascript:S2068 skipped: security issue: a human decides the fix · javascript:S5332 skipped: security issue: a human decides the fix · javascript:S3776 skipped: refactor, not a local fix · Dry run: Tirion was not asked to edit.</div></li><li><button class="night" type="button" aria-expanded="false">2026-12-17T05-03-10-319Z · dry run · 6 found · 3 picked</button><div class="more" hidden>local demo list · under a second · workflow succeeded · javascript:S2068 skipped: security issue: a human decides the fix · javascript:S5332 skipped: security issue: a human decides the fix · javascript:S3776 skipped: refactor, not a local fix · Dry run: Tirion was not asked to edit.</div></li><li><button class="night" type="button" aria-expanded="false">2026-12-17T04-58-33-677Z · dry run · 6 found · 3 picked</button><div class="more" hidden>local demo list · under a second · workflow succeeded · javascript:S2068 skipped: security issue: a human decides the fix · javascript:S5332 skipped: security issue: a human decides the fix · javascript:S3776 skipped: refactor, not a local fix · Dry run: Tirion was not asked to edit.</div></li></ul></div>
+</section><section class="slide intro dense" data-card="badges">
+<p class="kicker">From the files</p>
+<div class="hero"><div class="big" data-n="2">2</div><div class="unit">badges</div><p class="line">Each one is true of tonight&#39;s state files.</p><div class="badges"><div class="badge">Dry-run discipline: nothing was edited</div><div class="badge">Honest report: 1 problem listed first</div></div></div>
+</section><section class="slide bad" data-card="merge">
+<p class="kicker">Merge desk</p>
+<div class="hero"><div class="big">No</div><div class="unit">merge-ready</div><p class="line">no gate check ran this shift. Nothing is auto-merged.</p></div>
+</section><section class="slide poster dense" data-card="poster">
+<p class="kicker">That&#39;s the night</p>
+<div class="hero"><div class="big long">The Stubborn Night</div><div class="unit">Dry run · honest recap</div><p class="line">Same numbers as the dashboard. Tap a count to jump.</p><div class="stats"><button class="stat" type="button" data-jump="scanner"><b data-n="1">1</b><span>found</span></button><button class="stat" type="button" data-jump="fixer"><b data-n="0">0</b><span>picked</span></button><button class="stat" type="button" data-jump="fixer"><b data-n="0">0</b><span>fixed</span></button><button class="stat" type="button" data-jump="trouble"><b data-n="0">0</b><span>failed</span></button><button class="stat" type="button" data-jump="notes"><b data-n="1">1</b><span>human</span></button><button class="stat" type="button" data-jump="merge"><b>No</b><span>merge</span></button></div><div class="actions"><button class="copy" type="button" data-summary="Night Shift 2026-12-19T12-41-06-175Z (dry run): The Stubborn Night
+Found 1, picked 0, fixed (gate OK) 0, failed 0, needs a human 1.
+Stops 0, resumes 0. Merge-ready: no. Nothing is auto-merged.">Copy summary</button><button class="replay" type="button">Replay</button></div><div class="copied" role="status"></div></div>
+</section>
+<div class="sheet" hidden><button type="button" data-go="0">Night Shift Recap</button><button type="button" data-go="1">Needs you</button><button type="button" data-go="2">The Scanner</button><button type="button" data-go="3">The Fixer</button><button type="button" data-go="4">Open the note</button><button type="button" data-go="5">The timeline</button><button type="button" data-go="6">The night</button><button type="button" data-go="7">Earlier nights</button><button type="button" data-go="8">From the files</button><button type="button" data-go="9">Merge desk</button><button type="button" data-go="10">That&#39;s the night</button></div>
+<div class="nav"><button class="prev" type="button" aria-label="Previous panel"></button><button class="next" type="button" aria-label="Next panel"></button></div>
+<div class="hint">Hold to pause. Tap to continue.</div>
+</main>
+<script>
+document.documentElement.classList.add("story");
+const slides=[...document.querySelectorAll(".slide")];
+const bars=[...document.querySelectorAll(".bars i")];
+const hint=document.querySelector(".hint");
+const playBtn=document.querySelector(".play");
+const sheet=document.querySelector(".sheet");
+const DURATION=6500,TICK=80;
+let i=0,elapsed=0,heldAt=0,wasPaused=false,frame=0;
+let paused=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const label=()=>{playBtn.textContent=paused?"Play":"Pause";playBtn.setAttribute("aria-pressed",String(!paused))};
+function countUp(slide){
+  cancelAnimationFrame(frame);
+  const nodes=[...slide.querySelectorAll("[data-n]")];
+  if(!nodes.length||matchMedia("(prefers-reduced-motion: reduce)").matches){
+    nodes.forEach((el)=>{el.textContent=el.dataset.n});
+    return;
+  }
+  const t0=performance.now();
+  const tick=(now)=>{
+    const t=Math.min(1,(now-t0)/780);
+    const eased=1-Math.pow(1-t,3);
+    nodes.forEach((el)=>{el.textContent=String(Math.round(Number(el.dataset.n)*eased))});
+    if(t<1) frame=requestAnimationFrame(tick);
+  };
+  nodes.forEach((el)=>{el.textContent="0"});
+  frame=requestAnimationFrame(tick);
+}
+function markSheet(){
+  [...sheet.querySelectorAll("button")].forEach((btn,idx)=>btn.setAttribute("aria-current",String(idx===i)));
+}
+function show(n){
+  i=Math.max(0,Math.min(slides.length-1,n));
+  elapsed=0;
+  slides.forEach((s,idx)=>s.classList.toggle("show",idx===i));
+  bars.forEach((b,idx)=>b.style.setProperty("--p",idx<i?"100%":"0%"));
+  hint.textContent=i===slides.length-1?"End of the recap. Replay, or tap left.":"Hold to pause. Tap to continue.";
+  markSheet();
+  countUp(slides[i]);
+}
+function jump(id){
+  const idx=slides.findIndex((s)=>s.dataset.card===id);
+  if(idx>=0) show(idx);
+}
+function step(){
+  if(paused||document.hidden||!sheet.hidden) return;
+  elapsed+=TICK;
+  bars[i].style.setProperty("--p",Math.min(100,elapsed*100/DURATION)+"%");
+  if(elapsed>=DURATION&&i<slides.length-1) show(i+1);
+}
+function interactive(target){return target.closest(".item,.copy,.replay,.play,.bars,.more,.chapters,.sheet,.night,.event,.stat")}
+function press(e){
+  if(interactive(e.target)) return;
+  heldAt=Date.now();
+  wasPaused=paused;
+  paused=true;
+  label();
+}
+function release(delta,cancelled){
+  if(!heldAt) return;
+  const quick=Date.now()-heldAt<220;
+  heldAt=0;
+  paused=wasPaused;
+  label();
+  if(quick&&!cancelled) show(i+delta);
+}
+for(const [sel,delta] of [[".prev",-1],[".next",1]]){
+  const btn=document.querySelector(sel);
+  btn.addEventListener("pointerdown",press);
+  btn.addEventListener("pointerup",()=>release(delta,false));
+  btn.addEventListener("pointerleave",()=>{if(heldAt) release(delta,true)});
+  btn.addEventListener("click",(e)=>{if(e.detail===0) show(i+delta)});
+}
+bars.forEach((b,idx)=>b.addEventListener("click",()=>show(idx)));
+playBtn.addEventListener("click",()=>{paused=!paused;label()});
+document.querySelector(".chapters").addEventListener("click",()=>{
+  sheet.hidden=!sheet.hidden;
+  paused=true;label();
+});
+function copySummary(btn){
+  const out=btn.closest(".slide").querySelector(".copied");
+  const failed="Could not copy here. Use the dashboard text instead.";
+  const done=()=>{out.textContent="Copied. Nothing was sent."};
+  const fallback=()=>{
+    const area=document.createElement("textarea");
+    area.value=btn.dataset.summary;
+    area.setAttribute("readonly","");
+    area.style.position="fixed";
+    area.style.left="-9999px";
+    document.body.appendChild(area);
+    area.select();
+    const ok=document.execCommand("copy");
+    area.remove();
+    out.textContent=ok?"Copied. Nothing was sent.":failed;
+  };
+  if(!navigator.clipboard){fallback();return}
+  navigator.clipboard.writeText(btn.dataset.summary).then(done,fallback);
+}
+function toggle(btn){
+  const more=btn.nextElementSibling;
+  more.hidden=!more.hidden;
+  btn.setAttribute("aria-expanded",String(!more.hidden));
+  paused=true;label();
+}
+document.querySelector(".stage").addEventListener("click",(e)=>{
+  const item=e.target.closest(".item,.night,.event");
+  if(item){toggle(item);return}
+  const go=e.target.closest("[data-go]");
+  if(go){sheet.hidden=true;show(Number(go.dataset.go));return}
+  const jumpBtn=e.target.closest("[data-jump]");
+  if(jumpBtn){jump(jumpBtn.dataset.jump);return}
+  if(e.target.closest(".copy")) copySummary(e.target.closest(".copy"));
+  else if(e.target.closest(".replay")){paused=false;label();show(0)}
+});
+document.addEventListener("keydown",(e)=>{
+  if(e.key==="ArrowRight"||e.key===" "){e.preventDefault();show(i+1)}
+  if(e.key==="ArrowLeft") show(i-1);
+  if(e.key==="Home") show(0);
+  if(e.key==="End") show(slides.length-1);
+  if(e.key==="c"||e.key==="C"){sheet.hidden=!sheet.hidden;paused=true;label()}
+  if(e.key==="Escape") sheet.hidden=true;
+  if(e.key==="p"||e.key==="P"){paused=!paused;label()}
+});
+let x0=null;
+document.addEventListener("touchstart",(e)=>{x0=e.changedTouches[0].clientX},{passive:true});
+document.addEventListener("touchend",(e)=>{
+  if(x0==null) return;
+  const dx=e.changedTouches[0].clientX-x0;
+  if(dx<-40) show(i+1);
+  if(dx>40) show(i-1);
+  x0=null;
+},{passive:true});
+document.addEventListener("visibilitychange",()=>{if(document.hidden){paused=true;label()}});
+label();
+show(0);
+setInterval(step,TICK);
+</script>
+</body></html>
