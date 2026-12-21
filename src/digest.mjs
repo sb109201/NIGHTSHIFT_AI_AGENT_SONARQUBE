@@ -1,9 +1,8 @@
 // Short email digest with a link for every issue the shift touched. It is always written to reports/morning-digest.txt
 // (first line is the subject). It is emailed only when RESEND_API_KEY, DIGEST_EMAIL_TO and DIGEST_EMAIL_FROM are all
 // set, and delivery is claimed only after the API answers 2xx. The API key and the address are never written anywhere.
-import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, writeFileSync } from "node:fs";
-import { dirname } from "node:path";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { DIRS, FILES, ROOT } from "./config.mjs";
 import { STATUS_LABEL } from "./report-data.mjs";
@@ -11,23 +10,36 @@ import { STATUS_LABEL } from "./report-data.mjs";
 const SEND_TIMEOUT_MS = 10_000;
 const EDITED = new Set(["fixed", "edited_pending_gate"]);
 
-// Resolve git to an absolute path from a fixed set of standard, root-owned directories so command
-// execution never relies on an attacker-influenced PATH (SonarQube S4036 / CWE-426, CWE-427).
-const GIT_BIN =
-  ["/usr/bin/git", "/usr/local/bin/git", "/opt/homebrew/bin/git", "/bin/git"].find((p) => existsSync(p)) ??
-  "/usr/bin/git";
-
-function git(...args) {
+// Repo metadata is read straight from the .git directory rather than by shelling out to the git
+// binary, so the digest never executes an OS command (no PATH-hijacking; SonarQube S4036 / CWE-426,
+// CWE-427). A missing or unreadable file degrades gracefully to "no GitHub links".
+function readGitFile(name) {
   try {
-    return execFileSync(GIT_BIN, args, { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+    return readFileSync(join(ROOT, ".git", name), "utf8");
   } catch {
-    return ""; // not a git checkout: the digest simply has no GitHub links
+    return ""; // not a git checkout, or unreadable
   }
+}
+
+/** The branch recorded in .git/HEAD, or "" when detached or not a checkout. */
+function gitBranch() {
+  const head = readGitFile("HEAD").trim();
+  const ref = /^ref:\s*refs\/heads\/(.+)$/.exec(head);
+  return ref ? ref[1].trim() : "";
+}
+
+/** The "origin" remote URL from .git/config, or "" when absent. */
+function gitOriginUrl() {
+  const config = readGitFile("config");
+  const section = /\[remote "origin"\]([\s\S]*?)(?:\n\[|$)/.exec(config);
+  if (!section) return "";
+  const url = /^\s*url\s*=\s*(.+)$/m.exec(section[1]);
+  return url ? url[1].trim() : "";
 }
 
 /** https://github.com/owner/repo from any GitHub remote; credentials in the remote URL are dropped. */
 export function githubBase() {
-  const remote = git("remote", "get-url", "origin");
+  const remote = gitOriginUrl();
   const at = remote.indexOf("github.com");
   if (at < 0) return undefined;
   let path = remote.slice(at + "github.com".length + 1); // skips ":" or "/"
@@ -37,7 +49,7 @@ export function githubBase() {
 
 function linkers(model, config) {
   const base = githubBase();
-  const branch = git("rev-parse", "--abbrev-ref", "HEAD") || "main";
+  const branch = gitBranch() || "main";
   const sonar = model.source.startsWith("sonarqube") && config.sonar.projectKey ? config.sonar.host : undefined;
   return {
     file: (where) => {

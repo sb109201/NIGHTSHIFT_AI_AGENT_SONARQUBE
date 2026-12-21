@@ -27,15 +27,6 @@ const line = (message) => {
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-function shiftStatus() {
-  if (!existsSync(shiftPath)) return null;
-  try {
-    return JSON.parse(readFileSync(shiftPath, "utf8")).status ?? null;
-  } catch {
-    return null;
-  }
-}
-
 function runShift() {
   return new Promise((resolve) => {
     const child = spawn(process.execPath, [entry], {
@@ -59,10 +50,29 @@ for (const signal of ["SIGTERM", "SIGINT"]) {
 line(`duty window started for ${forMs}ms, check every ${intervalMs}ms, live=${live}`);
 line(`log: ${logPath}`);
 const deadline = Date.now() + forMs;
+const dutyStartedAt = Date.now();
+
+function readShift() {
+  if (!existsSync(shiftPath)) return null;
+  try {
+    return JSON.parse(readFileSync(shiftPath, "utf8"));
+  } catch {
+    return null;
+  }
+}
+
+// A finished shift from an earlier duty window must not block tonight's run.
+// The hosted job checks out the last committed state, which is usually already finished.
+function finishedBeforeThisDuty(shift) {
+  if (!shift || shift.status !== "finished") return false;
+  const ended = Date.parse(shift.endedAt ?? "");
+  return !Number.isFinite(ended) || ended < dutyStartedAt;
+}
 
 while (!stopping && Date.now() < deadline) {
-  const status = shiftStatus();
-  if (status === "finished") {
+  const shift = readShift();
+  const status = shift?.status ?? null;
+  if (status === "finished" && !finishedBeforeThisDuty(shift)) {
     line(`still on duty; shift finished; report ${reportPath}`);
   } else {
     line(status === "running" ? "resuming unfinished shift from Omega checkpoint" : "starting shift");
