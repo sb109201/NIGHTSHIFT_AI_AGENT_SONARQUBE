@@ -1,0 +1,29 @@
+{
+  "grants": {
+    "finance": {
+      "access": "read",
+      "by": "shreyabhattacharya",
+      "at": "2026-12-19T12:39:22.156Z"
+    },
+    "market": {
+      "access": "read",
+      "by": "shreyabhattacharya",
+      "at": "2026-12-19T12:39:22.157Z"
+    },
+    "github": {
+      "access": "read",
+      "by": "shreyabhattacharya",
+      "at": "2026-12-19T12:39:22.157Z"
+    },
+    "support": {
+      "access": "read",
+      "by": "shreyabhattacharya",
+      "at": "2026-12-19T12:39:22.157Z"
+    },
+    "system": {
+      "access": "read",
+      "by": "shreyabhattacharya",
+      "at": "2026-12-19T12:39:22.157Z"
+    }
+  }
+}

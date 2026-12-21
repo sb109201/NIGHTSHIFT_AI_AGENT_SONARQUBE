@@ -1,0 +1,10 @@
+Night Shift intelligence: 6/6 tasks done, 0 failed, 7 approvals waiting (demo data).
+Needs attention:
+- [critical] Escalate to a human: legal request in c-8 (customer)
+- [high] CloudNotes free trial ends in 3 days, then $9.99/month (subscriptions)
+- [high] AAPL: 3 negative developments in 7 days (research)
+- [high] Critical issue #42: CSV export returns 500 for large workspaces (engineering)
+- [high] CI failed on main: CI (engineering)
+- [high] 3 customers report CSV export failing (customer)
+Full report: reports/morning-intelligence.html (on the machine that ran it). Nothing was executed without your approval.
+Chat message NOT delivered to Slack (request failed); NOT delivered to Discord (request failed).

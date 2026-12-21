@@ -1,0 +1,99 @@
+{
+  "ap-9400122b": {
+    "id": "ap-9400122b",
+    "class": "drafted",
+    "status": "pending",
+    "agent": "customer",
+    "kind": "send_customer_reply",
+    "summary": "Reply to 3 customers about CSV export failures",
+    "detail": {
+      "tickets": [
+        "c-1",
+        "c-2",
+        "c-3"
+      ],
+      "message": "Thanks for reporting this. We know CSV export is failing for some workspaces, we are working on a fix, and we will tell you when it ships."
+    },
+    "draftedAt": "2026-12-19T12:39:22.189Z"
+  },
+  "ap-e78ca8fe": {
+    "id": "ap-e78ca8fe",
+    "class": "drafted",
+    "status": "pending",
+    "agent": "customer",
+    "kind": "send_customer_reply",
+    "summary": "Reply to c-4 about a possible double charge",
+    "detail": {
+      "ticket": "c-4",
+      "message": "Thanks for flagging this. We are checking your billing records and will follow up."
+    },
+    "draftedAt": "2026-12-19T12:39:22.189Z"
+  },
+  "ap-b3410287": {
+    "id": "ap-b3410287",
+    "class": "drafted",
+    "status": "pending",
+    "agent": "finance",
+    "kind": "transfer",
+    "summary": "Move $5,500 from Checking to Savings",
+    "detail": {
+      "from": "Checking",
+      "to": "Savings",
+      "amount": 5500
+    },
+    "draftedAt": "2026-12-19T12:39:22.189Z"
+  },
+  "ap-9485704b": {
+    "id": "ap-9485704b",
+    "class": "drafted",
+    "status": "pending",
+    "agent": "engineering",
+    "kind": "open_pull_request",
+    "summary": "Open a draft pull request for #42: CSV export returns 500 for large workspaces",
+    "detail": {
+      "issue": 42,
+      "title": "Fix: CSV export returns 500 for large workspaces (#42)",
+      "body": "Draft only. No code has been written. Investigate #42, reproduce, fix, add a regression test, then request review."
+    },
+    "draftedAt": "2026-12-19T12:39:22.189Z"
+  },
+  "ap-595a1c3b": {
+    "id": "ap-595a1c3b",
+    "class": "drafted",
+    "status": "pending",
+    "agent": "subscriptions",
+    "kind": "cancel_subscription",
+    "summary": "Cancel Disney Plus ($13.99/month)",
+    "detail": {
+      "merchant": "Disney Plus",
+      "message": "Hello, please cancel my Disney Plus subscription effective at the end of the current billing period. Reason: not used for 75 days. Please confirm by reply."
+    },
+    "draftedAt": "2026-12-19T12:39:22.189Z"
+  },
+  "ap-ebae14a0": {
+    "id": "ap-ebae14a0",
+    "class": "drafted",
+    "status": "pending",
+    "agent": "subscriptions",
+    "kind": "cancel_subscription",
+    "summary": "Cancel Peak Gym ($49/month)",
+    "detail": {
+      "merchant": "Peak Gym",
+      "message": "Hello, please cancel my Peak Gym subscription effective at the end of the current billing period. Reason: not used for 140 days. Please confirm by reply."
+    },
+    "draftedAt": "2026-12-19T12:39:22.189Z"
+  },
+  "ap-b91611db": {
+    "id": "ap-b91611db",
+    "class": "drafted",
+    "status": "pending",
+    "agent": "subscriptions",
+    "kind": "cancel_subscription",
+    "summary": "Cancel CloudNotes ($9.99/month)",
+    "detail": {
+      "merchant": "CloudNotes",
+      "message": "Hello, please cancel my CloudNotes subscription effective at the end of the current billing period. Reason: free trial not wanted. Please confirm by reply."
+    },
+    "draftedAt": "2026-12-19T12:39:22.189Z"
+  }
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "runId": "wf-66a9cf0e-2026-12-19-mxuem6od",
+    "workflowId": "wf-66a9cf0e",
+    "objective": "While I sleep, analyze my finances, monitor my selected investments, identify unnecessary subscriptions, check my GitHub repository for critical issues and prepare a report for tomorrow morning. Also monitor customer complaints and API health.",
+    "trigger": "demo",
+    "startedAt": "2026-12-19T12:39:22.189Z",
+    "endedAt": "2026-12-19T12:39:22.227Z",
+    "status": "completed",
+    "tasks": {
+      "subscriptions": "completed",
+      "finance": "completed",
+      "research": "completed",
+      "engineering": "completed",
+      "customer": "completed",
+      "monitoring": "completed"
+    },
+    "findings": 29
+  }
+]

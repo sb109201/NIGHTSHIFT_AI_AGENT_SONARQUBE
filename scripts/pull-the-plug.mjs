@@ -12,7 +12,7 @@ const signal = process.argv.includes("--hard") ? "SIGKILL" : "SIGTERM";
 const entry = join(dirname(fileURLToPath(import.meta.url)), "..", "src", "index.mjs");
 const root = mkdtempSync(join(tmpdir(), "nightshift-plug-"));
 const env = { ...process.env, NIGHTSHIFT_ROOT: root, NIGHTSHIFT_STEP_DELAY_MS: "1500", NIGHTSHIFT_LIVE: "0" };
-for (const name of ["SONAR_TOKEN", "SONAR_ORGANIZATION", "SONAR_PROJECT_KEY", "SLACK_WEBHOOK_URL", "DISCORD_WEBHOOK_URL", "RESEND_API_KEY"]) delete env[name]; // keep the test local and deterministic
+for (const name of ["SONAR_TOKEN", "SONAR_ORGANIZATION", "SONAR_PROJECT_KEY", "SLACK_WEBHOOK_URL", "DISCORD_WEBHOOK_URL", "GOOGLE_CHAT_WEBHOOK_URL", "RESEND_API_KEY"]) delete env[name]; // keep the test local and deterministic
 const json = (file) => JSON.parse(readFileSync(join(root, "state", file), "utf8"));
 const check = (ok, message) => {
   console.log(`${ok ? "PASS" : "FAIL"} ${message}`);

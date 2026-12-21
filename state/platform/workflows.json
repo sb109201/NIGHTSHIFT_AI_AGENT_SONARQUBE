@@ -1,0 +1,48 @@
+{
+  "wf-66a9cf0e": {
+    "id": "wf-66a9cf0e",
+    "objective": "While I sleep, analyze my finances, monitor my selected investments, identify unnecessary subscriptions, check my GitHub repository for critical issues and prepare a report for tomorrow morning. Also monitor customer complaints and API health.",
+    "createdAt": "2026-12-19T12:39:22.188Z",
+    "agents": [
+      "subscriptions",
+      "finance",
+      "research",
+      "engineering",
+      "customer",
+      "monitoring"
+    ],
+    "params": {
+      "tickers": [],
+      "repo": "demo/sample-repo"
+    },
+    "schedule": {
+      "kind": "once"
+    },
+    "delivery": {
+      "by": "07:00",
+      "channels": [
+        "file"
+      ]
+    },
+    "assumptions": [
+      "no repeating schedule was given: it runs once, when activated and ticked",
+      "'morning' is read as 07:00",
+      "the report is written when the run finishes; it is not held back until the delivery time"
+    ],
+    "warnings": [],
+    "status": "active",
+    "questions": [],
+    "permissions": {
+      "required": [
+        "system",
+        "finance",
+        "market",
+        "github",
+        "support"
+      ],
+      "missing": []
+    },
+    "activatedBy": "shreyabhattacharya",
+    "activatedAt": "2026-12-19T12:39:22.189Z"
+  }
+}

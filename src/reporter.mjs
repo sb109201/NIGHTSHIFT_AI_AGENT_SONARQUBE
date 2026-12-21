@@ -7,6 +7,7 @@ import { renderDashboard } from "./dashboard.mjs";
 import { writeComic } from "./comic.mjs";
 import { deliverDigest } from "./digest.mjs";
 import { deliverMessage } from "./message.mjs";
+import { notifySolved } from "./solved.mjs";
 import { deliverVoice } from "./voice.mjs";
 import { STATUS_LABEL, collectReport } from "./report-data.mjs";
 import { log } from "./store.mjs";
@@ -52,7 +53,8 @@ export async function runReporter(config) {
   const model = collectReport(config);
   const chat = await deliverMessage(model);
   const email = await deliverDigest(model, config);
-  const sent = [chat.line, email.line].filter(Boolean);
+  const solved = await notifySolved();
+  const sent = [chat.line, email.line, solved].filter(Boolean);
   const line = sent.length ? `${sent.join(" ")} Nothing else was sent.` : "Written to disk only: nothing was sent to Slack, email or voice.";
   const delivery = { line, file: [chat.file, email.file].filter(Boolean).join(" and ") };
   const voice = await deliverVoice(model);
@@ -60,6 +62,7 @@ export async function runReporter(config) {
   const comic = writeComic(model);
   model.notes.push(line, voice.line, comic.line);
   for (const failed of [chat, email]) if (failed.failed) model.problems.push(failed.line);
+  if (solved.includes("NOT delivered")) model.problems.push(solved);
   mkdirSync(dirname(FILES.report), { recursive: true });
   writeFileSync(FILES.report, renderMarkdown(model));
   writeFileSync(FILES.dashboard, renderDashboard(model));

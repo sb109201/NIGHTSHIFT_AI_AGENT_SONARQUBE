@@ -15,7 +15,7 @@
     "platform": "node --env-file-if-exists=.env scripts/platform.mjs",
     "platform:demo": "node --env-file-if-exists=.env scripts/platform.mjs demo",
     "test:platform": "node scripts/platform-test.mjs",
-    "test": "node scripts/pull-the-plug.mjs && node scripts/platform-test.mjs"
+    "test": "node scripts/pull-the-plug.mjs && node scripts/platform-test.mjs && node scripts/solved-test.mjs"
   },
   "dependencies": {
     "@future-agi/omega-core": "1.4.2",
