@@ -1,7 +1,12 @@
 # Night Shift: a tech-debt night crew
 
 Two agents that work through your SonarQube issues overnight, plus a closing report step. Built for the WeMakeDevs Night Shift hackathon (Sonar and Future AGI). **Built with Tirion and runs on [Omega](https://github.com/future-agi/omega)** (`@future-agi/omega-core`, `@future-agi/omega-sdk`, `@future-agi/omega-memory`, all 1.4.2).
+## Built with
 
+- [Tirion](https://www.sonarsource.com/) — Sonar’s coding agent, used to write and fix code
+- [Omega](https://github.com/future-agi/omega) — Future AGI’s agent framework that runs the overnight crew
+- [SonarQube Cloud](https://sonarcloud.io/summary/new_code?id=sb109201_NIGHTSHIFT_AI_AGENT_SONARQUBE) — scans the repo and decides whether a fix is merge-ready
+- 
 ## What the agents do
 
 | Agent | Job |
@@ -36,7 +41,10 @@ SonarQube Cloud is connected as organization `sb109201`, project `sb109201_NIGHT
 ```sh
 npm start            # one night shift, dry run: walks every step, Tirion is checked but not asked to edit
 npm run shift:live   # same, but Tirion edits files to fix the picked issues
+npm run serve        # serve reports/ on http://localhost:8080 (this is what Render runs)
 ```
+
+On Render, `RENDER=true` is set, so `npm start` serves the committed morning reports and stays listening on `0.0.0.0:$PORT`. It does not run a night shift, so a restart cannot re-post Slack or Discord. Local `npm start` still runs one shift.
 
 A dry run is the default because a live run spends model time and changes files. Live fixes land in the working tree and are never auto-committed. A fix counts as merge-ready only when Tirion exited 0, the file changed, the SonarQube quality gate is **OK**, and the issue is closed. Check `state/merge-ready.json` and `git diff` before you merge anything.
 
@@ -53,6 +61,8 @@ npm run overnight
 It stays up for `NIGHTSHIFT_FOR_MS` (default 6 hours). If a shift is unfinished, Omega resumes from `state/checkpoint.json`. If none has finished, it starts one (live or dry from `NIGHTSHIFT_LIVE`). After that it checks in every `NIGHTSHIFT_INTERVAL_MS` (default 10 minutes) and writes `runs/overnight.log`.
 
 Omega saves progress so a crash or a restart continues. It does not keep a sleeping laptop running. For one continuous 6-hour log, the process needs a machine that stays up (plugged in, or a small always-on host). Closing the lid stops the process; open it later and run `npm run overnight` again to resume from the last checkpoint.
+
+A free GitHub Actions workflow (`.github/workflows/overnight.yml`) starts every day at **02:00 IST** and runs `npm run overnight` for just under six hours, then exits. That run does not depend on this laptop. Add `SONAR_TOKEN` and `GEMINI_API_KEY` as repository Actions secrets. The Gemini key comes from Google AI Studio and can use the free tier. The job installs dependencies with lifecycle scripts off, then installs a pinned Tirion CLI archive after checking its SHA-256. Tirion on the runner reads the Gemini key from `GEMINI_API_KEY` through `.github/tirion-ci-settings.toml` and uses `gemini-4-hydrogen`. The hosted run is live (`NIGHTSHIFT_LIVE=1`): Tirion edits safe issues in the runner checkout, and the job uploads the report, state, and `runs/tirion-fixes.patch`. Fixes are not committed or merged. A finished shift left in the checkout from an earlier night does not block the new run. Scheduled runs start only after this workflow is on `main`. You can also start it by hand from the Actions tab (`workflow_dispatch`).
 
 ## Morning dashboard
 
