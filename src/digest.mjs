@@ -10,31 +10,39 @@ import { STATUS_LABEL } from "./report-data.mjs";
 const SEND_TIMEOUT_MS = 10_000;
 const EDITED = new Set(["fixed", "edited_pending_gate"]);
 
-// Repo metadata is read straight from the .git directory rather than by shelling out to the git
-// binary, so the digest never executes an OS command (no PATH-hijacking; SonarQube S4036 / CWE-426,
-// CWE-427). A missing or unreadable file degrades gracefully to "no GitHub links".
+// Read repo metadata from .git instead of running git, so nothing looks up a command on PATH
+// (javascript:S4036). A missing checkout simply has no GitHub links.
 function readGitFile(name) {
   try {
     return readFileSync(join(ROOT, ".git", name), "utf8");
   } catch {
-    return ""; // not a git checkout, or unreadable
+    return "";
   }
 }
 
 /** The branch recorded in .git/HEAD, or "" when detached or not a checkout. */
-function gitBranch() {
+export function gitBranch() {
   const head = readGitFile("HEAD").trim();
-  const ref = /^ref:\s*refs\/heads\/(.+)$/.exec(head);
-  return ref ? ref[1].trim() : "";
+  const prefix = "ref: refs/heads/";
+  if (!head.startsWith(prefix)) return "";
+  const branch = head.slice(prefix.length).trim();
+  return branch && !branch.includes(" ") && !branch.includes("\t") ? branch : "";
 }
 
-/** The "origin" remote URL from .git/config, or "" when absent. */
+/** The origin remote URL from .git/config, or "" when it is absent. */
 function gitOriginUrl() {
-  const config = readGitFile("config");
-  const section = /\[remote "origin"\]([\s\S]*?)(?:\n\[|$)/.exec(config);
-  if (!section) return "";
-  const url = /^\s*url\s*=\s*(.+)$/m.exec(section[1]);
-  return url ? url[1].trim() : "";
+  let inOrigin = false;
+  for (const raw of readGitFile("config").split("\n")) {
+    const line = (raw.endsWith("\r") ? raw.slice(0, -1) : raw).trim();
+    if (line.startsWith("[") && line.endsWith("]")) {
+      inOrigin = line === '[remote "origin"]';
+      continue;
+    }
+    if (!inOrigin || !line.startsWith("url")) continue;
+    const eq = line.indexOf("=");
+    if (eq > 0 && line.slice(0, eq).trim() === "url") return line.slice(eq + 1).trim();
+  }
+  return "";
 }
 
 /** https://github.com/owner/repo from any GitHub remote; credentials in the remote URL are dropped. */
