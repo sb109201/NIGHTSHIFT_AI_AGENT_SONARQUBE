@@ -40,7 +40,7 @@ process.env.SLACK_WEBHOOK_URL = `${base}/slack`;
 process.env.DISCORD_WEBHOOK_URL = `${base}/discord`;
 process.env.GOOGLE_CHAT_WEBHOOK_URL = `${base}/gchat`;
 const line = await notifySolved();
-check(posts.map((p) => p.url).sort().join() === "/discord,/gchat,/slack", "one alert each to Slack, Discord and Google Chat");
+check(posts.map((p) => p.url).sort((a, b) => a.localeCompare(b)).join() === "/discord,/gchat,/slack", "one alert each to Slack, Discord and Google Chat");
 check(posts.every((p) => /Solved: js:S1 at src\/a\.js:3/.test(p.body) && !/src\/[bcd]\.js/.test(p.body)), "the alerts name only the fixed issue, not failed, pending or dry-run ones");
 check(/sent to Slack, Discord, Google Chat/.test(line) && Boolean(fixesFile().a.notifiedAt) && !fixesFile().b.notifiedAt, "the report line says where it went, and only the fixed issue is marked notified");
 

@@ -1,104 +1,98 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Night Shift dashboard 2026-12-19T12-41-06-175Z</title><style>
-:root{--ink:#f4f0e8;--muted:#a9a296;--line:#ffffff1f;--card:#12141b;--bg:#08090d;--rail:#0d0f14;--bad:#ff7a86;--warn:#ffc857;--ok:#5ee0a8;--accent:#8ea2ff}
+:root{--ink:#f3f1ea;--muted:#b7b3c7;--line:#ffffff18;--gold:#e0b84a;--cyan:#5ee7ff;--ok:#3dcc7a;--warn:#f0c14a;--bad:#ff7a86;--night:#07060d}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink)}
-body{font-family:"Avenir Next","Segoe UI",ui-sans-serif,system-ui,sans-serif;font-size:15px;line-height:1.45}
+html,body{margin:0;min-height:100%;background:var(--night);color:var(--ink)}
+body{font-family:"Avenir Next","Segoe UI",ui-sans-serif,system-ui,sans-serif;font-size:16px;line-height:1.45;background-image:radial-gradient(1px 1px at 12% 18%,#fff8 0,transparent 100%),radial-gradient(1px 1px at 78% 12%,#fff6 0,transparent 100%),radial-gradient(1px 1px at 64% 72%,#fff5 0,transparent 100%),radial-gradient(1.5px 1.5px at 30% 80%,#fff4 0,transparent 100%),radial-gradient(1px 1px at 88% 46%,#fff7 0,transparent 100%),linear-gradient(180deg,#12081c,#07060d 42%,#05040a)}
 a{color:inherit}
 button,input{font-family:inherit;font-size:inherit}
-.app{display:grid;grid-template-columns:220px 1fr;min-height:100vh}
-.rail{background:var(--rail);border-right:1px solid var(--line);padding:22px 14px;position:sticky;top:0;height:100vh}
-.brand{display:block;margin:0 8px 18px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700;text-decoration:none}
-.rail a{display:block;color:var(--ink);text-decoration:none;padding:9px 10px;border-radius:10px;margin:2px 0}
-.rail a:hover,.rail a:focus,.rail a[aria-current="page"]{background:#ffffff10}
-.rail a[aria-current="page"]{outline:1px solid #8ea2ff66}
-.rail .links{margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
-.rail .links a{color:var(--muted);font-size:13px}
-.main{padding:22px 24px 40px;min-width:0}
+.app{max-width:760px;margin:0 auto;padding:22px 16px 48px}
+.nav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.nav a{font:650 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em;text-decoration:none;color:#d9d4ea;border:1px solid #ffffff22;border-radius:999px;padding:7px 10px;background:#ffffff08}
+.nav a:hover,.nav a:focus,.nav a[aria-current="page"]{border-color:#e0b84a88;color:#fff}
 .page{display:none}
 .page.on{display:block}
-.top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}
-.eyebrow{margin:0;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;font-size:11px;font-weight:700}
-h1{margin:6px 0 0;font-size:clamp(28px,4vw,40px);letter-spacing:-.04em;line-height:1}
-.lead{margin:10px 0 0;color:var(--muted);max-width:62ch}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.chip{border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:12px;background:#ffffff0a;text-decoration:none}
-.chip:hover,.chip:focus{border-color:#8ea2ff88}
-.chip.warn{border-color:#ffc85755;color:#ffe3a3}
-.chip.bad{border-color:#ff7a8655;color:#ffd0d4}
-.chip.ok{border-color:#5ee0a855;color:#c9ffe6}
-.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
-.kpi{display:block;text-align:left;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;color:var(--ink)}
-.kpi:hover,.kpi:focus{border-color:#8ea2ff88}
-.kpi b{display:block;font-size:30px;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
-.kpi span{display:block;margin-top:8px;color:var(--muted);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
-.kpi.hot{border-color:#ffc85766}
-.kpi.hot b{color:var(--warn)}
-.split{display:grid;grid-template-columns:1.4fr .8fr;gap:12px;margin-top:12px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
-.panel h2,section>h2{margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-a.panel{display:block;text-decoration:none;color:inherit}
-a.panel:hover,a.panel:focus{border-color:#8ea2ff88}
-section{margin-top:18px}
-.alert{border-color:#ff7a8640}
-.issue{display:block;padding:12px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit}
-.issue:first-of-type{border-top:0;padding-top:0}
-.issue:hover .rule,.issue:focus .rule{color:var(--accent)}
+.window{border:1px solid #d46bff;border-radius:10px;background:#05060c;box-shadow:0 0 0 1px #d46bff33,0 18px 50px #0008;overflow:hidden;margin:0 0 16px}
+.window.report{border-color:#c9a227;box-shadow:0 0 0 1px #c9a22733,0 18px 50px #0008;background:#100e0c}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-bottom:1px solid #ffffff14}
+.window.report .bar{background:#1a1408;border-bottom-color:#c9a22744}
+.who{display:flex;align-items:center;gap:8px;min-width:0;font:700 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:#d7d2ea}
+.window.report .who{color:var(--gold)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px #3dcc7a}
+.when{font:700 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--gold);white-space:nowrap}
+.log{margin:0;padding:8px 0;list-style:none;font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace}
+.log a,.log span.row{display:grid;grid-template-columns:52px 78px 1fr;gap:10px;padding:7px 14px;text-decoration:none;color:#d5d2e4}
+.log a:hover,.log a:focus{background:#ffffff0a}
+.log time{color:#9b97ab}
+.log b{color:var(--cyan);font-weight:650}
+.prompt{display:flex;align-items:center;gap:8px;padding:12px 14px;border-top:1px solid #ffffff14;font:15px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:#eceaf4}
+.prompt .cash{color:var(--gold)}
+.cursor{width:8px;height:16px;background:#f0d24a;display:inline-block;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hello{margin:0;padding:18px 16px 6px;font-size:22px;letter-spacing:-.03em}
+.bullets{margin:0;padding:8px 16px 6px;list-style:none}
+.bullets li{margin:0}
+.bullets a,.bullets span.row{display:grid;grid-template-columns:12px 1fr;gap:10px;padding:7px 0;text-decoration:none;color:#d9d6cf}
+.bullets a:hover,.bullets a:focus{color:#fff}
+.mark{width:8px;height:8px;margin-top:7px;background:#8d8898}
+.gate-line,.need-line{display:grid;grid-template-columns:12px 1fr;gap:10px;margin:4px 16px;padding:8px 0;text-decoration:none;font-weight:700}
+.gate-line .mark,.need-line .mark{margin-top:7px}
+.gate-line.ok{color:var(--ok)} .gate-line.ok .mark{background:var(--ok)}
+.gate-line.warn{color:var(--warn)} .gate-line.warn .mark{background:var(--warn)}
+.gate-line.bad{color:var(--bad)} .gate-line.bad .mark{background:var(--bad)}
+.need-line{color:var(--warn);margin-bottom:12px} .need-line .mark{background:var(--warn)}
+.need-line.quiet{color:var(--muted);font-weight:500} .need-line.quiet .mark{background:#8d8898}
+.lead,h1,.eyebrow{margin:0}
+.eyebrow{color:var(--gold);letter-spacing:.14em;text-transform:uppercase;font-size:11px;font-weight:700}
+h1{margin-top:6px;font-size:clamp(26px,4vw,36px);letter-spacing:-.04em;line-height:1.05}
+.lead{margin-top:10px;color:var(--muted);max-width:62ch}
+.panel{padding:4px 2px 8px}
+.panel h2,section>h2{margin:16px 0 10px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.quiet,.note,.where{margin:4px 0 0;color:var(--muted)}
+.where{color:var(--ink)}
+.issue,.card,.step,.event,.notes a,.notes span.note-line,.actions a{display:block;text-decoration:none;color:inherit;border:1px solid #ffffff18;border-radius:10px;padding:10px 12px;background:#ffffff08;margin-top:8px}
+.issue:hover,.card:hover,.step:hover,.event:hover,.notes a:hover,.actions a:hover,.issue:focus,.card:focus,.step:focus,.event:focus,.notes a:focus,.actions a:focus{border-color:#e0b84a88}
 .kicker{margin:0;color:var(--warn);font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
 .rule{margin:4px 0 0;font-size:18px;letter-spacing:-.03em}
-.where,.note,.quiet{margin:2px 0 0;color:var(--muted)}
-.where{color:var(--ink)}
-.gate strong{display:block;font-size:34px;letter-spacing:-.04em;margin-top:8px}
-.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-.toolbar input{flex:1;min-width:180px;background:#0c0e13;border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:8px 10px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.toolbar input{flex:1;min-width:180px;background:#05060c;border:1px solid #ffffff22;border-radius:10px;color:var(--ink);padding:8px 10px}
 .filters{display:flex;gap:6px;flex-wrap:wrap}
-.filters a{background:#ffffff0a;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:6px 10px;text-decoration:none}
-.filters a[aria-current="page"]{background:#8ea2ff22;border-color:#8ea2ff88}
-.cards{display:grid;gap:8px}
-.card{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:14px;padding:12px;background:#0c0e13}
-.card:hover,.card:focus{border-color:#8ea2ff88}
+.filters a{border:1px solid #ffffff22;border-radius:999px;padding:6px 10px;text-decoration:none;font-size:13px}
+.filters a[aria-current="page"]{border-color:#e0b84a;color:var(--gold)}
 .card .meta{margin:6px 0 0;color:var(--muted);font-size:13px}
 .status{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
 .status.needs_human,.status.edited_pending_gate,.status.picked{color:var(--warn)}
 .status.failed,.status.started{color:var(--bad)}
 .status.fixed{color:var(--ok)}
-.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
-.step{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:12px;padding:10px;background:#0c0e13}
-.step:hover,.step:focus{border-color:#8ea2ff88}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.step{margin:0}
 .step b{display:block;text-transform:capitalize}
 .step span{color:var(--muted);font-size:12px}
-.step.done{border-color:#5ee0a855}
-ol{margin:0;padding:0;list-style:none;display:grid;gap:8px}
-.event{display:grid;grid-template-columns:64px 1fr;gap:10px;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:12px;padding:10px}
-.event:hover,.event:focus{border-color:#8ea2ff88}
+.step.done{border-color:#3dcc7a66}
+ol,.notes{margin:12px 0 0;padding:0;list-style:none}
+.event{display:grid;grid-template-columns:64px 1fr;gap:10px}
 .event time{color:var(--muted);font-variant-numeric:tabular-nums}
-.notes{margin:0;padding:0;list-style:none;display:grid;gap:8px}
-.notes a,.notes span.note-line{display:block;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
-.notes a:hover,.notes a:focus{border-color:#8ea2ff88;color:var(--ink)}
 .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.actions a{border:1px solid var(--line);border-radius:999px;padding:7px 12px;text-decoration:none;background:#ffffff0a}
-.actions a:hover,.actions a:focus{border-color:#8ea2ff88}
-.facts{margin:0;display:grid;gap:8px}
+.actions a{margin:0;border-radius:999px}
+.facts{margin:14px 0 0;display:grid;gap:8px}
 .facts div{display:grid;grid-template-columns:140px 1fr;gap:10px}
 .facts dt{color:var(--muted)}
 .facts dd{margin:0}
-.foot{margin-top:18px;color:#8b857b;font-size:12px}
+.foot{margin-top:16px;color:#8f8aa0;font-size:12px}
 .hidden{display:none}
-@media (max-width:900px){
-  .app{grid-template-columns:1fr}
-  .rail{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);display:flex;gap:6px;overflow:auto;padding:12px}
-  .brand{display:none}
-  .rail .links{display:flex;gap:6px;margin:0;padding:0;border:0}
-  .rail a{white-space:nowrap;background:#ffffff0a}
-  .kpis,.split,.steps{grid-template-columns:1fr 1fr}
-  .facts div{grid-template-columns:1fr}
-  .main{padding:16px}
+.gate strong{display:block;font-size:28px;margin-top:8px}
+@media (max-width:700px){
+  .log a,.log span.row{grid-template-columns:48px 1fr;gap:4px 8px}
+  .log b{grid-column:2}
+  .log span.msg,.log a span.msg{grid-column:1/-1}
+  .steps,.facts div{grid-template-columns:1fr}
+  .hello{font-size:20px}
 }
+@media (prefers-reduced-motion:reduce){.cursor{animation:none}}
 </style></head>
 <body><div class="app">
-<nav class="rail" aria-label="Dashboard">
-<a class="brand" href="#overview">Night Shift</a>
+<nav class="nav" aria-label="Dashboard">
 <a href="#overview">Overview</a>
 <a href="#attention">Attention</a>
 <a href="#issues">Issues</a>
@@ -106,60 +100,35 @@ ol{margin:0;padding:0;list-style:none;display:grid;gap:8px}
 <a href="#pipeline">Pipeline</a>
 <a href="#timeline">Timeline</a>
 <a href="#notes">Notes</a>
-<div class="links"><a href="morning-comic.html">Night recap</a><a href="morning-report.md">Markdown report</a><a href="morning-digest.txt">Digest</a><a href="morning-voice.txt">Voice script</a><a href="morning-message.txt">Chat message</a><a href="morning-voice.m4a">Voice audio</a></div>
+<a href="morning-comic.html">Night recap</a><a href="morning-report.md">Markdown report</a><a href="morning-digest.txt">Digest</a><a href="morning-voice.txt">Voice script</a><a href="morning-message.txt">Chat message</a><a href="morning-voice.m4a">Voice audio</a>
 </nav>
-<main class="main">
-<section class="page" id="overview">
-<div class="top"><div>
-<p class="eyebrow">Morning dashboard · last shift snapshot</p>
-<h1>1 issue needs a person</h1>
-<p class="lead">Dry run: nothing in this repository was edited. This page does not re-scan SonarQube. Nothing is auto-merged.</p>
-<div class="chips">
-<a class="chip warn" href="#notes">dry run</a>
-<a class="chip " href="https://sonarcloud.io/project/issues?id=sb109201_NIGHTSHIFT_AI_AGENT_SONARQUBE">SonarQube Cloud</a>
-<a class="chip" href="#timeline">2026-12-19 12:41 UTC</a>
-<a class="chip" href="#pipeline">5s</a>
-<a class="chip bad" href="#gate">Not merge-ready</a>
-</div></div></div>
-<div class="kpis"><a class="kpi" href="#issues"><b>1</b><span>Found</span></a><a class="kpi" href="#issues/picked"><b>0</b><span>Picked</span></a><a class="kpi" href="#issues/fixed"><b>0</b><span>Fixed, gate OK</span></a><a class="kpi" href="#issues/failed"><b>0</b><span>Failed</span></a><a class="kpi hot" href="#attention"><b>1</b><span>Needs a person</span></a><a class="kpi" href="#issues/edited_pending_gate"><b>0</b><span>Pending gate</span></a><a class="kpi" href="#issues/dry_run"><b>0</b><span>Dry-run only</span></a><a class="kpi" href="#issues/started"><b>0</b><span>Interrupted</span></a></div>
-<div class="split">
-<section class="panel alert"><h2>Attention</h2><a class="issue" href="#issue/AaKON7RvZGT9RyziurIe"><p class="kicker">needs a human</p><p class="rule">javascript:S4036</p><p class="where">src/digest.mjs:16</p><p class="note">security issue: a human decides the fix</p></a></section>
-<a class="panel gate" href="#gate"><h2>Quality gate</h2><p class="quiet">n/a</p><strong>Not ready</strong><p class="note">no gate check ran this shift</p></a>
-</div>
+<section class="page on" id="overview">
+<article class="window">
+<div class="bar"><span class="who"><i class="dot" aria-hidden="true"></i> runs/night-shift.log</span><span class="when">12:41 UTC</span></div>
+<ol class="log"><li><a href="#pipeline/fix"><time>12:41</time><b>shift</b><span class="msg">starting shift 2026-12-19T12-41-06-175Z (dry run)</span></a></li><li><a href="#pipeline"><time>12:41</time><b>workflow</b><span class="msg">step input started</span></a></li><li><a href="#pipeline"><time>12:41</time><b>workflow</b><span class="msg">step input finished</span></a></li><li><a href="#pipeline"><time>12:41</time><b>workflow</b><span class="msg">step scan started</span></a></li><li><a href="#issues"><time>12:41</time><b>scanner</b><span class="msg">1 issues from sonarqube:https://sonarcloud.io. read open issues for sb109201_NIGHTSHIFT_AI_AGENT_SONARQUBE</span></a></li><li><a href="#pipeline"><time>12:41</time><b>workflow</b><span class="msg">step scan finished</span></a></li><li><a href="#pipeline"><time>12:41</time><b>workflow</b><span class="msg">step plan started</span></a></li><li><a href="#pipeline/fix"><time>12:41</time><b>planner</b><span class="msg">picked 0 of 1 issues; skipped 1</span></a></li><li><a href="#attention"><time>12:41</time><b>planner</b><span class="msg">skip AaKON7RvZGT9RyziurIe (javascript:S4036): security issue: a human decides the fix</span></a></li><li><a href="#pipeline"><time>12:41</time><b>workflow</b><span class="msg">step plan finished</span></a></li><li><a href="#pipeline"><time>12:41</time><b>workflow</b><span class="msg">step fix started</span></a></li><li><a href="#pipeline/fix"><time>12:41</time><b>planner</b><span class="msg">tirion: available (tirion 0.5.0.983+a793bae22837); mode: dry run (Tirion is not asked to edit)</span></a></li><li><a href="#pipeline"><time>12:41</time><b>workflow</b><span class="msg">step fix finished</span></a></li><li><a href="#pipeline"><time>12:41</time><b>workflow</b><span class="msg">step report started</span></a></li><li><a href="#pipeline"><time>12:41</time><b>workflow</b><span class="msg">step report finished</span></a></li><li><a href="#pipeline"><time>12:41</time><b>workflow</b><span class="msg">step final started</span></a></li><li><a href="#pipeline"><time>12:41</time><b>workflow</b><span class="msg">step final finished</span></a></li><li><a href="#pipeline"><time>12:41</time><b>shift</b><span class="msg">workflow succeeded</span></a></li></ol>
+<div class="prompt"><span class="cash">$</span><span>dry run · finished · 5s</span><i class="cursor" aria-hidden="true"></i></div>
+</article>
+<article class="window report">
+<div class="bar"><span class="who">☀ Morning report</span><span class="when">12:41 UTC</span></div>
+<p class="hello">Good morning. Here is what the last shift recorded.</p>
+<ul class="bullets"><li><a href="#issues"><i class="mark" aria-hidden="true"></i><span>1 issue found. 0 picked for auto-fix.</span></a></li><li><a href="#attention"><i class="mark" aria-hidden="true"></i><span>1 issue left for a person.</span></a></li><li><a href="#pipeline/fix"><i class="mark" aria-hidden="true"></i><span>Dry run: nothing was edited. Tirion was not asked to change files.</span></a></li><li><a href="#gate"><i class="mark" aria-hidden="true"></i><span>No fix passed the quality gate.</span></a></li></ul>
+<a class="gate-line warn" href="#gate"><i class="mark" aria-hidden="true"></i><span>SonarQube quality gate: no gate check ran this shift</span></a>
+<a class="need-line" href="#attention"><i class="mark" aria-hidden="true"></i><span>Needs you: 1 issue needs a person</span></a>
+</article>
+<p class="lead">This page is a snapshot of the last shift. It does not re-scan SonarQube. Dry run: nothing in this repository was edited. Nothing is auto-merged.</p>
 </section>
-<section class="page" id="attention">
-<p class="eyebrow">Attention</p><h1>What needs a decision</h1>
-<section class="panel alert"><h2>Attention</h2><a class="issue" href="#issue/AaKON7RvZGT9RyziurIe"><p class="kicker">needs a human</p><p class="rule">javascript:S4036</p><p class="where">src/digest.mjs:16</p><p class="note">security issue: a human decides the fix</p></a></section>
-</section>
-<section class="page panel" id="issues">
-<p class="eyebrow">Issues</p><h1>Saved scan</h1>
-<div class="toolbar"><input id="issue-search" type="search" placeholder="Search rule, file, or note" aria-label="Search issues"><div class="filters"><a href="#issues">All</a><a href="#issues/attention">Attention</a><a href="#issues/needs_human">Needs a person</a><a href="#issues/failed">Failed</a><a href="#issues/fixed">Fixed</a><a href="#issues/picked">Picked</a><a href="#issues/edited_pending_gate">Pending gate</a><a href="#issues/dry_run">Dry-run only</a><a href="#issues/started">Interrupted</a></div></div><div class="cards"><a class="card" href="#issue/AaKON7RvZGT9RyziurIe" data-status="needs_human" data-attention="1" data-search="javascript:s4036 src/digest.mjs:16 aakon7rvzgt9ryziurie minor vulnerability security issue: a human decides the fix needs a human"><span class="status needs_human">needs a human</span><p class="rule">javascript:S4036</p><p class="meta">MINOR · src/digest.mjs:16</p><p class="note">security issue: a human decides the fix</p></a></div><p class="quiet hidden" id="issue-empty">No issues match this filter.</p>
-</section>
-<section class="page panel" id="issue-AaKON7RvZGT9RyziurIe"><p class="eyebrow">Issue</p><h1>javascript:S4036</h1><p class="lead">needs a human. This page shows the saved note. It does not re-scan SonarQube.</p><dl class="facts"><div><dt>Status</dt><dd>needs a human</dd></div><div><dt>File</dt><dd>src/digest.mjs:16</dd></div><div><dt>Severity</dt><dd>MINOR</dd></div><div><dt>Type</dt><dd>VULNERABILITY</dd></div><div><dt>Rule message</dt><dd>Make sure the &quot;PATH&quot; variable only contains fixed, unwriteable directories.</dd></div><div><dt>Saved note</dt><dd>security issue: a human decides the fix</dd></div><div><dt>Issue key</dt><dd>AaKON7RvZGT9RyziurIe</dd></div></dl><div class="actions"><a href="https://sonarcloud.io/project/issues?id=sb109201_NIGHTSHIFT_AI_AGENT_SONARQUBE&amp;open=AaKON7RvZGT9RyziurIe">Open in SonarQube</a><a href="https://github.com/sb109201/NIGHTSHIFT_AI_AGENT_SONARQUBE/blob/morning-outputs-and-platform/src/digest.mjs#L16">Open the file on GitHub</a><a href="#issues">Back to issues</a><a href="#attention">Back to attention</a></div></section>
-<section class="page" id="gate">
-<p class="eyebrow">Quality gate</p><h1>Not merge-ready</h1>
-<section class="panel gate"><h2>Recorded result</h2><p class="quiet">n/a</p><strong>Not ready</strong><p class="note">no gate check ran this shift</p></section>
-<p class="lead">A fix is merge-ready only when Tirion edited the file, the SonarQube quality gate is OK, and the issue is no longer open. This page does not re-scan SonarQube. Nothing is auto-merged.</p>
-<div class="actions"><a href="https://sonarcloud.io/project/issues?id=sb109201_NIGHTSHIFT_AI_AGENT_SONARQUBE">Open the project on SonarQube</a><a href="#notes">Open the notes</a><a href="#overview">Back to overview</a></div>
-</section>
-<section class="page panel" id="pipeline">
-<p class="eyebrow">Pipeline</p><h1>Workflow steps</h1>
-<div class="steps"><a class="step done" href="#pipeline/input"><b>input</b><span>completed</span></a><a class="step done" href="#pipeline/scan"><b>scan</b><span>completed</span></a><a class="step done" href="#pipeline/plan"><b>plan</b><span>completed</span></a><a class="step done" href="#pipeline/fix"><b>fix</b><span>completed</span></a><a class="step done" href="#pipeline/report"><b>report</b><span>completed</span></a><a class="step done" href="#pipeline/final"><b>final</b><span>completed</span></a></div><p class="quiet">Shift status: finished. Last result: succeeded.</p>
-</section>
-<section class="page panel" id="step-input"><p class="eyebrow">Pipeline</p><h1>input</h1><p class="lead">completed. These lines come from the saved state files.</p><ul class="notes"><li><span class="note-line">Shift 2026-12-19T12-41-06-175Z.</span></li><li><span class="note-line">Started 2026-12-19 12:41 UTC.</span></li><li><span class="note-line">Mode recorded as dry run.</span></li></ul><div class="actions"><a href="#timeline">Open the timeline</a><a href="#overview">Back to overview</a></div></section><section class="page panel" id="step-scan"><p class="eyebrow">Pipeline</p><h1>scan</h1><p class="lead">completed. These lines come from the saved state files.</p><ul class="notes"><li><span class="note-line">1 issue recorded.</span></li><li><span class="note-line">Source: SonarQube Cloud.</span></li><li><span class="note-line">read open issues for sb109201_NIGHTSHIFT_AI_AGENT_SONARQUBE</span></li></ul><div class="actions"><a href="#issues">Open the issues</a><a href="#pipeline">Back to pipeline</a></div></section><section class="page panel" id="step-plan"><p class="eyebrow">Pipeline</p><h1>plan</h1><p class="lead">completed. These lines come from the saved state files.</p><ul class="notes"><li><span class="note-line">Picked 0. Skipped 1.</span></li><li><span class="note-line">javascript:S4036: security issue: a human decides the fix</span></li></ul><div class="actions"><a href="#attention">Open attention</a><a href="#issues">Open the issues</a><a href="#pipeline">Back to pipeline</a></div></section><section class="page panel" id="step-fix"><p class="eyebrow">Pipeline</p><h1>fix</h1><p class="lead">completed. These lines come from the saved state files.</p><ul class="notes"><li><span class="note-line">Dry run: nothing in this repository was edited.</span></li><li><span class="note-line">No fix attempt is recorded in the state files.</span></li></ul><div class="actions"><a href="#issues">Open the issues</a><a href="#gate">Open the quality gate</a><a href="#pipeline">Back to pipeline</a></div></section><section class="page panel" id="step-report"><p class="eyebrow">Pipeline</p><h1>report</h1><p class="lead">completed. These lines come from the saved state files.</p><ul class="notes"><li><span class="note-line">The report step writes the morning files from the saved state.</span></li><li><span class="note-line">Chat message sent to Slack (HTTP 200); sent to Discord (HTTP 204). Nothing else was sent.</span></li></ul><div class="actions"><a href="morning-report.md">Markdown report</a><a href="morning-digest.txt">Digest</a><a href="morning-comic.html">Night recap</a><a href="#notes">Open the notes</a><a href="#pipeline">Back to pipeline</a></div></section><section class="page panel" id="step-final"><p class="eyebrow">Pipeline</p><h1>final</h1><p class="lead">completed. These lines come from the saved state files.</p><ul class="notes"><li><span class="note-line">Shift status: finished.</span></li><li><span class="note-line">Last result: succeeded.</span></li><li><span class="note-line">Ended 2026-12-19 12:41 UTC.</span></li></ul><div class="actions"><a href="#overview">Back to overview</a><a href="#pipeline">Back to pipeline</a></div></section>
-<section class="page panel" id="timeline">
-<p class="eyebrow">Timeline</p><h1>Stops and resumes</h1>
-<ol><li><a class="event" href="#timeline/0"><time>12:41</time><span>started fresh (pid 74728)</span></a></li></ol>
-</section>
-<section class="page panel" id="moment-0"><p class="eyebrow">Timeline</p><h1>12:41</h1><p class="lead">started fresh (pid 74728)</p><p class="quiet">2026-12-19T12:41:06.175Z</p><div class="actions"><a href="#timeline">Back to timeline</a></div></section>
-<section class="page panel" id="notes">
-<p class="eyebrow">Notes</p><h1>How to read this</h1>
-<ul class="notes"><li><a href="#gate">A fix is merge-ready only when Tirion edited the file, the SonarQube quality gate is OK, and the issue is no longer open.</a></li><li><a href="#gate">Tirion exiting 0 without changing the file is a failure. A quality gate that is not OK means not fixed.</a></li><li><a href="#gate">Nothing is auto-merged. Merge only what `state/merge-ready.json` marks ready.</a></li><li><a href="#overview">This report only states what the state files show.</a></li><li><a href="#pipeline/fix">Dry run: nothing in this repository was edited. Run `npm run shift:live` for Tirion to apply fixes.</a></li><li><a href="morning-message.txt">Chat message sent to Slack (HTTP 200); sent to Discord (HTTP 204). Nothing else was sent.</a></li><li><a href="morning-voice.m4a">Voice note audio was written to disk; it was not played or sent.</a></li><li><a href="morning-comic.html">Comic recap was written to disk; it was not sent anywhere.</a></li></ul>
-<div class="actions"><a href="morning-comic.html">Night recap</a><a href="morning-report.md">Markdown report</a><a href="morning-digest.txt">Digest</a><a href="morning-voice.txt">Voice script</a><a href="morning-message.txt">Chat message</a><a href="morning-voice.m4a">Voice audio</a></div>
-</section>
-<section class="page panel" id="missing"><h1>Page not recorded</h1><p class="quiet">That dashboard page is not in this snapshot.</p><div class="actions"><a href="#overview">Back to overview</a></div></section>
+<section class="page window report" id="attention"><div class="bar"><span class="who">Attention</span><span class="when">Last shift</span></div><div class="panel" style="padding:16px"><h1>What needs a decision</h1><section><h2>Attention</h2><a class="issue" href="#issue/AaKON7RvZGT9RyziurIe"><p class="kicker">needs a human</p><p class="rule">javascript:S4036</p><p class="where">src/digest.mjs:16</p><p class="note">security issue: a human decides the fix</p></a></section></div></section>
+<section class="page window report" id="issues"><div class="bar"><span class="who">Issues</span><span class="when">Last shift</span></div><div class="panel" style="padding:16px"><h1>Saved scan</h1><div class="toolbar"><input id="issue-search" type="search" placeholder="Search rule, file, or note" aria-label="Search issues"><div class="filters"><a href="#issues">All</a><a href="#issues/attention">Attention</a><a href="#issues/needs_human">Needs a person</a><a href="#issues/failed">Failed</a><a href="#issues/fixed">Fixed</a><a href="#issues/picked">Picked</a><a href="#issues/edited_pending_gate">Pending gate</a><a href="#issues/dry_run">Dry-run only</a><a href="#issues/started">Interrupted</a></div></div><div class="cards"><a class="card" href="#issue/AaKON7RvZGT9RyziurIe" data-status="needs_human" data-attention="1" data-search="javascript:s4036 src/digest.mjs:16 aakon7rvzgt9ryziurie minor vulnerability security issue: a human decides the fix needs a human"><span class="status needs_human">needs a human</span><p class="rule">javascript:S4036</p><p class="meta">MINOR · src/digest.mjs:16</p><p class="note">security issue: a human decides the fix</p></a></div><p class="quiet hidden" id="issue-empty">No issues match this filter.</p></div></section>
+<section class="page window report" id="issue-AaKON7RvZGT9RyziurIe"><div class="bar"><span class="who">Issue</span><span class="when">needs a human</span></div><div class="panel" style="padding:16px"><h1>javascript:S4036</h1><p class="lead">This page shows the saved note. It does not re-scan SonarQube.</p><dl class="facts"><div><dt>Status</dt><dd>needs a human</dd></div><div><dt>File</dt><dd>src/digest.mjs:16</dd></div><div><dt>Severity</dt><dd>MINOR</dd></div><div><dt>Type</dt><dd>VULNERABILITY</dd></div><div><dt>Rule message</dt><dd>Make sure the &quot;PATH&quot; variable only contains fixed, unwriteable directories.</dd></div><div><dt>Saved note</dt><dd>security issue: a human decides the fix</dd></div><div><dt>Issue key</dt><dd>AaKON7RvZGT9RyziurIe</dd></div></dl><div class="actions"><a href="https://sonarcloud.io/project/issues?id=sb109201_NIGHTSHIFT_AI_AGENT_SONARQUBE&amp;open=AaKON7RvZGT9RyziurIe">Open in SonarQube</a><a href="https://github.com/sb109201/NIGHTSHIFT_AI_AGENT_SONARQUBE/blob/morning-outputs-and-platform/src/digest.mjs#L16">Open the file on GitHub</a><a href="#issues">Back to issues</a><a href="#attention">Back to attention</a></div></div></section>
+<section class="page window report" id="gate"><div class="bar"><span class="who">Quality gate</span><span class="when">Last shift</span></div><div class="panel" style="padding:16px"><h1>Not merge-ready</h1><p class="quiet">n/a</p><strong>Not ready</strong><p class="note">no gate check ran this shift</p><p class="lead">A fix is merge-ready only when Tirion edited the file, the SonarQube quality gate is OK, and the issue is no longer open. This page does not re-scan SonarQube. Nothing is auto-merged.</p><div class="actions"><a href="https://sonarcloud.io/project/issues?id=sb109201_NIGHTSHIFT_AI_AGENT_SONARQUBE">Open the project on SonarQube</a><a href="#notes">Open the notes</a><a href="#overview">Back to overview</a></div></div></section>
+<section class="page window report" id="pipeline"><div class="bar"><span class="who">Pipeline</span><span class="when">Last shift</span></div><div class="panel" style="padding:16px"><h1>Workflow steps</h1><div class="steps"><a class="step done" href="#pipeline/input"><b>input</b><span>completed</span></a><a class="step done" href="#pipeline/scan"><b>scan</b><span>completed</span></a><a class="step done" href="#pipeline/plan"><b>plan</b><span>completed</span></a><a class="step done" href="#pipeline/fix"><b>fix</b><span>completed</span></a><a class="step done" href="#pipeline/report"><b>report</b><span>completed</span></a><a class="step done" href="#pipeline/final"><b>final</b><span>completed</span></a></div><p class="quiet">Shift status: finished. Last result: succeeded.</p></div></section>
+<section class="page window report" id="step-input"><div class="bar"><span class="who">Pipeline</span><span class="when">input</span></div><div class="panel" style="padding:16px"><h1>input</h1><p class="lead">completed. These lines come from the saved state files.</p><ul class="notes"><li><span class="note-line">Shift 2026-12-19T12-41-06-175Z.</span></li><li><span class="note-line">Started 2026-12-19 12:41 UTC.</span></li><li><span class="note-line">Mode recorded as dry run.</span></li></ul><div class="actions"><a href="#timeline">Open the timeline</a><a href="#overview">Back to overview</a></div></div></section><section class="page window report" id="step-scan"><div class="bar"><span class="who">Pipeline</span><span class="when">scan</span></div><div class="panel" style="padding:16px"><h1>scan</h1><p class="lead">completed. These lines come from the saved state files.</p><ul class="notes"><li><span class="note-line">1 issue recorded.</span></li><li><span class="note-line">Source: SonarQube Cloud.</span></li><li><span class="note-line">read open issues for sb109201_NIGHTSHIFT_AI_AGENT_SONARQUBE</span></li></ul><div class="actions"><a href="#issues">Open the issues</a><a href="#pipeline">Back to pipeline</a></div></div></section><section class="page window report" id="step-plan"><div class="bar"><span class="who">Pipeline</span><span class="when">plan</span></div><div class="panel" style="padding:16px"><h1>plan</h1><p class="lead">completed. These lines come from the saved state files.</p><ul class="notes"><li><span class="note-line">Picked 0. Skipped 1.</span></li><li><span class="note-line">javascript:S4036: security issue: a human decides the fix</span></li></ul><div class="actions"><a href="#attention">Open attention</a><a href="#issues">Open the issues</a><a href="#pipeline">Back to pipeline</a></div></div></section><section class="page window report" id="step-fix"><div class="bar"><span class="who">Pipeline</span><span class="when">fix</span></div><div class="panel" style="padding:16px"><h1>fix</h1><p class="lead">completed. These lines come from the saved state files.</p><ul class="notes"><li><span class="note-line">Dry run: nothing in this repository was edited.</span></li><li><span class="note-line">No fix attempt is recorded in the state files.</span></li></ul><div class="actions"><a href="#issues">Open the issues</a><a href="#gate">Open the quality gate</a><a href="#pipeline">Back to pipeline</a></div></div></section><section class="page window report" id="step-report"><div class="bar"><span class="who">Pipeline</span><span class="when">report</span></div><div class="panel" style="padding:16px"><h1>report</h1><p class="lead">completed. These lines come from the saved state files.</p><ul class="notes"><li><span class="note-line">The report step writes the morning files from the saved state.</span></li><li><span class="note-line">Chat message sent to Slack (HTTP 200); sent to Discord (HTTP 204). Nothing else was sent.</span></li></ul><div class="actions"><a href="morning-report.md">Markdown report</a><a href="morning-digest.txt">Digest</a><a href="morning-comic.html">Night recap</a><a href="#notes">Open the notes</a><a href="#pipeline">Back to pipeline</a></div></div></section><section class="page window report" id="step-final"><div class="bar"><span class="who">Pipeline</span><span class="when">final</span></div><div class="panel" style="padding:16px"><h1>final</h1><p class="lead">completed. These lines come from the saved state files.</p><ul class="notes"><li><span class="note-line">Shift status: finished.</span></li><li><span class="note-line">Last result: succeeded.</span></li><li><span class="note-line">Ended 2026-12-19 12:41 UTC.</span></li></ul><div class="actions"><a href="#overview">Back to overview</a><a href="#pipeline">Back to pipeline</a></div></div></section>
+<section class="page window report" id="timeline"><div class="bar"><span class="who">Timeline</span><span class="when">Last shift</span></div><div class="panel" style="padding:16px"><h1>Stops and resumes</h1><ol><li><a class="event" href="#timeline/0"><time>12:41</time><span>started fresh (pid 74728)</span></a></li></ol></div></section>
+<section class="page window report" id="moment-0"><div class="bar"><span class="who">Timeline</span><span class="when">Last shift</span></div><div class="panel" style="padding:16px"><h1>12:41</h1><p class="lead">started fresh (pid 74728)</p><p class="quiet">2026-12-19T12:41:06.175Z</p><div class="actions"><a href="#timeline">Back to timeline</a></div></div></section>
+<section class="page window report" id="notes"><div class="bar"><span class="who">Notes</span><span class="when">Last shift</span></div><div class="panel" style="padding:16px"><h1>How to read this</h1><ul class="notes"><li><a href="#gate">A fix is merge-ready only when Tirion edited the file, the SonarQube quality gate is OK, and the issue is no longer open.</a></li><li><a href="#gate">Tirion exiting 0 without changing the file is a failure. A quality gate that is not OK means not fixed.</a></li><li><a href="#gate">Nothing is auto-merged. Merge only what `state/merge-ready.json` marks ready.</a></li><li><a href="#overview">This report only states what the state files show.</a></li><li><a href="#pipeline/fix">Dry run: nothing in this repository was edited. Run `npm run shift:live` for Tirion to apply fixes.</a></li><li><a href="morning-message.txt">Chat message sent to Slack (HTTP 200); sent to Discord (HTTP 204). Nothing else was sent.</a></li><li><a href="morning-voice.m4a">Voice note audio was written to disk; it was not played or sent.</a></li><li><a href="morning-comic.html">Comic recap was written to disk; it was not sent anywhere.</a></li></ul><div class="actions"><a href="morning-comic.html">Night recap</a><a href="morning-report.md">Markdown report</a><a href="morning-digest.txt">Digest</a><a href="morning-voice.txt">Voice script</a><a href="morning-message.txt">Chat message</a><a href="morning-voice.m4a">Voice audio</a></div></div></section>
+<section class="page window report" id="missing"><div class="bar"><span class="who">Missing</span><span class="when">Last shift</span></div><div class="panel" style="padding:16px"><h1>Page not recorded</h1><p class="quiet">That dashboard page is not in this snapshot.</p><div class="actions"><a href="#overview">Back to overview</a></div></div></section>
 <p class="foot">Built from the last shift state files only. Chat message sent to Slack (HTTP 200); sent to Discord (HTTP 204). Nothing else was sent.</p>
-</main></div>
+</div>
 <script>
 const pages = [...document.querySelectorAll(".page")];
 const search = document.querySelector("#issue-search");
@@ -197,7 +166,7 @@ function route() {
   const target = document.getElementById(id) || document.getElementById("missing");
   for (const item of pages) item.classList.toggle("on", item === target);
   const nav = page === "issue" ? "issues" : page === "pipeline" ? "pipeline" : page === "timeline" ? "timeline" : page;
-  for (const link of document.querySelectorAll(".rail > a")) {
+  for (const link of document.querySelectorAll(".nav a")) {
     const href = (link.getAttribute("href") || "").slice(1);
     if (href === nav) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
