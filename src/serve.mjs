@@ -63,7 +63,7 @@ function safeFile(urlPath) {
 }
 
 const server = createServer((req, res) => {
-  const path = new URL(req.url ?? "/", "http://nightshift.local").pathname;
+  const path = new URL(req.url ?? "/", "https://nightshift.local").pathname;
   if (path === "/health") {
     res.writeHead(200, { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" });
     res.end("ok");
