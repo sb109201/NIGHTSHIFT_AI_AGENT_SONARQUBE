@@ -1,16 +1,188 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Night Shift comic 2026-12-19T12-41-06-175Z</title><style>
-body{font:16px/1.4 "Comic Sans MS","Marker Felt",system-ui,sans-serif;margin:0;background:#f5f6f8;color:#1c2024}
-main{max-width:960px;margin:0 auto;padding:20px}h1{font-size:22px;margin:0 0 12px}
-.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
-.panel{background:#fff;border:3px solid #1c2024;border-radius:4px;padding:10px;display:flex;flex-direction:column;gap:8px}
-.bubble{border:2px solid #1c2024;border-radius:12px;padding:8px;background:#fffbe6;min-height:90px}
-.who{font-weight:bold;text-align:center}.meta{color:#555;font-size:13px}
-svg{width:72px;height:72px;align-self:center}
+<title>Night Shift Recap 2026-12-19T12-41-06-175Z</title><style>
+:root{--ink:#1a1208;--paper:#fff6d8}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#0b0a12;color:var(--ink);font:16px/1.35 "Trebuchet MS",ui-sans-serif,system-ui,sans-serif}
+body{display:flex;align-items:center;justify-content:center}
+.stage{position:relative;width:min(430px,100vw);height:min(880px,100vh);overflow:hidden;background:#111;box-shadow:0 0 0 3px #1a1208;container-type:size}
+.slide{position:absolute;inset:0;padding:clamp(28px,8cqh,52px) 18px 44px;display:flex;flex-direction:column;gap:clamp(6px,1.4cqh,10px);overflow:hidden;background:
+  radial-gradient(circle at 20% 20%,#ffffff55 0 2px,transparent 3px) 0 0/14px 14px,
+  linear-gradient(160deg,var(--a),var(--b))}
+html.story .slide{display:none}html.story .slide.show{display:flex}
+.intro{--a:#6d4aff;--b:#ff4d8d;color:#fff}.scan{--a:#0b6e8a;--b:#19c3b1;color:#06242c}
+.ok{--a:#0f7a4f;--b:#3ddc97;color:#062116}.warn{--a:#c98400;--b:#ffd166;color:#2a1c00}
+.bad{--a:#9b1d2c;--b:#ff7a45;color:#2a0808}.poster{--a:#14121f;--b:#2b2450;color:#f6f3ea}
+.bars{position:absolute;top:12px;left:12px;right:12px;display:flex;gap:4px;z-index:4}
+.bars i{flex:1;height:4px;border-radius:99px;background:linear-gradient(90deg,#fff var(--p,0%),#ffffff55 var(--p,0%));border:1px solid #1a120833}
+.meta{position:absolute;top:24px;left:16px;right:80px;z-index:4;font-size:11px;letter-spacing:.04em;opacity:.8}
+.kicker{margin-top:clamp(8px,2.4cqh,18px);letter-spacing:.16em;text-transform:uppercase;font-size:12px;font-weight:800}
+.face{width:min(92px,16cqh);height:min(92px,16cqh);filter:drop-shadow(3px 3px 0 #1a1208)}
+.bubble{background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:18px 18px 18px 4px;padding:10px 12px;box-shadow:4px 4px 0 #1a1208;max-width:92%}
+.bubble p{margin:0}
+.panel{margin-top:auto;background:#fffdf6;color:var(--ink);border:4px solid var(--ink);border-radius:8px;padding:clamp(8px,2cqh,14px) 14px 12px;box-shadow:6px 6px 0 #1a1208}
+.big{font-size:clamp(28px,12cqh,72px);line-height:.92;font-weight:900;margin:0;overflow-wrap:anywhere}
+.big.long{font-size:clamp(22px,7cqh,44px);line-height:1.05}
+.unit{font-size:clamp(16px,2.8cqh,20px);font-weight:800;margin-top:4px}
+.line{margin:8px 0 0;font-size:clamp(13px,2.2cqh,15px)}
+.poster .face{width:min(64px,12cqh);height:min(64px,12cqh)}
+.poster .line{font-size:13px}
+.nav{position:absolute;inset:0;display:flex;z-index:3}
+.nav button{border:0;background:transparent;cursor:pointer}
+.nav .prev{flex:0 0 32%}.nav .next{flex:1}
+.hint{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-size:12px;z-index:4;color:#fff;text-shadow:0 1px 0 #0008;pointer-events:none}
+html:not(.story) .stage{height:auto;overflow:visible}
+html:not(.story) .slide{position:relative;min-height:100vh;padding-bottom:24px;overflow:visible}
+html:not(.story) .nav,html:not(.story) .bars,html:not(.story) .hint,html:not(.story) .play{display:none}
+.play{position:absolute;top:26px;right:14px;z-index:6;border:2px solid #1a1208;border-radius:12px;background:#fff6d8;color:#1a1208;font:700 11px inherit;padding:2px 10px;cursor:pointer}
+.list{list-style:none;margin:10px 0 0;padding:0;max-height:30cqh;overflow:auto}.list li{margin:6px 0}
+.item,.copy,.replay,.badge{position:relative;z-index:5;font:700 13px/1.3 inherit}
+.item{width:100%;text-align:left;background:#fff6d8;color:var(--ink);border:2px solid var(--ink);border-radius:8px;padding:6px 10px;cursor:pointer}
+.more{position:relative;z-index:5;background:#1a1208;color:#fff6d8;border-radius:6px;padding:6px 10px;margin-top:4px;font-size:13px}
+.badge{list-style:none;background:#fff6d8;border:2px solid var(--ink);border-radius:8px;padding:6px 10px}
+.actions{display:flex;gap:8px;margin-top:10px}.copy,.replay{background:#1a1208;color:#fff6d8;border:0;border-radius:20px;padding:8px 16px;cursor:pointer}
+.copied{position:relative;z-index:5;font-size:12px;min-height:1.4em;margin-top:4px}
+.bars i{cursor:pointer}
+.slide.show .face{animation:pop .5s ease-out}
+.slide.show .bubble{animation:rise .5s .1s ease-out both}
+.slide.show .panel{animation:rise .5s .2s ease-out both}
+@keyframes pop{from{transform:scale(.5) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes rise{from{transform:translateY(18px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.slide.show .face,.slide.show .bubble,.slide.show .panel{animation:none}}
 </style></head>
-<body><main>
-<h1>The night in four panels</h1>
-<div class="strip"><div class="panel"><div class="bubble">I found 1 issue.</div><svg viewBox="0 0 72 72" role="img" aria-label="calm face"><circle cx="36" cy="36" r="30" fill="#cdeccf" stroke="#1c2024" stroke-width="3"/><circle cx="26" cy="30" r="3.5"/><circle cx="46" cy="30" r="3.5"/><path d="M24 46 Q36 58 48 46" fill="none" stroke="#1c2024" stroke-width="3" stroke-linecap="round"/></svg><div class="who">Scanner</div></div><div class="panel"><div class="bubble">I picked nothing to fix tonight.</div><svg viewBox="0 0 72 72" role="img" aria-label="calm face"><circle cx="36" cy="36" r="30" fill="#cdeccf" stroke="#1c2024" stroke-width="3"/><circle cx="26" cy="30" r="3.5"/><circle cx="46" cy="30" r="3.5"/><path d="M24 46 Q36 58 48 46" fill="none" stroke="#1c2024" stroke-width="3" stroke-linecap="round"/></svg><div class="who">Fixer</div></div><div class="panel"><div class="bubble">No stop was recorded. The shift ran straight through.</div><svg viewBox="0 0 72 72" role="img" aria-label="calm face"><circle cx="36" cy="36" r="30" fill="#cdeccf" stroke="#1c2024" stroke-width="3"/><circle cx="26" cy="30" r="3.5"/><circle cx="46" cy="30" r="3.5"/><path d="M24 46 Q36 58 48 46" fill="none" stroke="#1c2024" stroke-width="3" stroke-linecap="round"/></svg><div class="who">Night</div></div><div class="panel"><div class="bubble">Merge-ready: no. 1 item need a look. Nothing is auto-merged.</div><svg viewBox="0 0 72 72" role="img" aria-label="worried face"><circle cx="36" cy="36" r="30" fill="#f6c1c1" stroke="#1c2024" stroke-width="3"/><circle cx="26" cy="30" r="3.5"/><circle cx="46" cy="30" r="3.5"/><path d="M24 52 Q36 42 48 52" fill="none" stroke="#1c2024" stroke-width="3" stroke-linecap="round"/></svg><div class="who">Reporter</div></div></div>
-<p class="meta">Shift 2026-12-19T12-41-06-175Z (dry run). Drawn from the same state files as the dashboard; the numbers are real, the faces are just faces.</p>
-</main></body></html>
+<body>
+<main class="stage">
+<div class="meta">Shift 2026-12-19T12-41-06-175Z · comic recap · tap to continue</div>
+<div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><button class="play" type="button">Pause</button>
+<section class="slide intro">
+<div class="kicker">Night Shift Recap</div>
+<div class="face"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="38" cy="62" r="26" fill="#f4d7a3" stroke="#1a1208" stroke-width="3"/><circle cx="82" cy="62" r="26" fill="#f4d7a3" stroke="#1a1208" stroke-width="3"/><circle cx="60" cy="46" r="28" fill="#d9d4ff" stroke="#1a1208" stroke-width="3"/><circle cx="50" cy="44" r="4" fill="#1a1208"/><circle cx="70" cy="44" r="4" fill="#1a1208"/><path d="M50 56c6 6 14 6 20 0" fill="none" stroke="#1a1208" stroke-width="3" stroke-linecap="round"/></svg></div>
+<div class="bubble"><p>Tap through the night, one panel at a time.</p></div>
+<div class="panel"><div class="big long">The Stubborn Night</div><div class="unit">dry run</div><p class="line">A comic of the shift. Source: SonarQube scan.</p></div>
+</section><section class="slide scan">
+<div class="kicker">The Scanner</div>
+<div class="face"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="46" fill="#f4d7a3" stroke="#1a1208" stroke-width="4"/><circle cx="44" cy="54" r="7" fill="#1a1208"/><circle cx="76" cy="54" r="7" fill="#1a1208"/><rect x="34" y="40" width="52" height="10" rx="4" fill="#1a1208"/><circle cx="44" cy="45" r="8" fill="none" stroke="#7ad7ff" stroke-width="3"/><circle cx="76" cy="45" r="8" fill="none" stroke="#7ad7ff" stroke-width="3"/><path d="M42 78c8 10 28 10 36 0" fill="none" stroke="#1a1208" stroke-width="4" stroke-linecap="round"/></svg></div>
+<div class="bubble"><p>The board was not empty.</p></div>
+<div class="panel"><div class="big" data-n="1">1</div><div class="unit">issue found</div><p class="line">I found 1 issue.</p></div>
+</section><section class="slide warn">
+<div class="kicker">The Fixer</div>
+<div class="face"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="46" fill="#f4d7a3" stroke="#1a1208" stroke-width="4"/><circle cx="44" cy="54" r="7" fill="#1a1208"/><circle cx="76" cy="54" r="7" fill="#1a1208"/><path d="M40 28h40l-6 14H46z" fill="#ffb703" stroke="#1a1208" stroke-width="3"/><path d="M38 80c10-8 34-8 44 0" fill="none" stroke="#1a1208" stroke-width="4" stroke-linecap="round"/><rect x="86" y="70" width="18" height="8" rx="2" transform="rotate(35 86 70)" fill="#8a8f98" stroke="#1a1208" stroke-width="2"/></svg></div>
+<div class="bubble"><p>A human still has to decide.</p></div>
+<div class="panel"><div class="big" data-n="0">0</div><div class="unit">issues picked</div><p class="line">I picked nothing to fix tonight.</p></div>
+</section><section class="slide bad">
+<div class="kicker">Trouble first</div>
+<div class="face"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="46" fill="#f4d7a3" stroke="#1a1208" stroke-width="4"/><circle cx="44" cy="54" r="7" fill="#1a1208"/><circle cx="76" cy="54" r="7" fill="#1a1208"/><rect x="38" y="28" width="44" height="12" rx="3" fill="#222" /><path d="M46 80h28" stroke="#1a1208" stroke-width="4" stroke-linecap="round"/><rect x="78" y="68" width="22" height="28" rx="2" fill="#fff6d8" stroke="#1a1208" stroke-width="3"/></svg></div>
+<div class="bubble"><p>I lead with what went wrong.</p></div>
+<div class="panel"><div class="big" data-n="1">1</div><div class="unit">item needs a look</div><p class="line">1 need a human</p></div>
+</section><section class="slide ok">
+<div class="kicker">The night</div>
+<div class="face"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="46" fill="#d9d4ff" stroke="#1a1208" stroke-width="4"/><circle cx="44" cy="54" r="7" fill="#1a1208"/><circle cx="76" cy="54" r="7" fill="#1a1208"/><path d="M36 36c10-16 38-16 48 0" fill="none" stroke="#5b4bdb" stroke-width="5"/><circle cx="60" cy="78" r="10" fill="none" stroke="#1a1208" stroke-width="4"/><path d="M60 78v-6" stroke="#1a1208" stroke-width="3" stroke-linecap="round"/></svg></div>
+<div class="bubble"><p>Progress stayed on disk the whole way.</p></div>
+<div class="panel"><div class="big" data-n="1">1</div><div class="unit">straight run</div><p class="line">No stop was recorded. The shift ran straight through.</p></div>
+</section><section class="slide intro">
+<div class="kicker">Badges</div>
+<div class="face"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="38" cy="62" r="26" fill="#f4d7a3" stroke="#1a1208" stroke-width="3"/><circle cx="82" cy="62" r="26" fill="#f4d7a3" stroke="#1a1208" stroke-width="3"/><circle cx="60" cy="46" r="28" fill="#d9d4ff" stroke="#1a1208" stroke-width="3"/><circle cx="50" cy="44" r="4" fill="#1a1208"/><circle cx="70" cy="44" r="4" fill="#1a1208"/><path d="M50 56c6 6 14 6 20 0" fill="none" stroke="#1a1208" stroke-width="3" stroke-linecap="round"/></svg></div>
+<div class="bubble"><p>Earned, not handed out.</p></div>
+<div class="panel"><div class="big" data-n="2">2</div><div class="unit">badges, from facts</div><p class="line">Each badge is true of tonight&#39;s state files.</p><ul class="list"><li class="badge">Dry-run discipline: nothing was edited</li><li class="badge">Honest report: 1 problem listed first</li></ul></div>
+</section><section class="slide bad">
+<div class="kicker">Merge desk</div>
+<div class="face"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="46" fill="#f4d7a3" stroke="#1a1208" stroke-width="4"/><circle cx="44" cy="54" r="7" fill="#1a1208"/><circle cx="76" cy="54" r="7" fill="#1a1208"/><rect x="38" y="28" width="44" height="12" rx="3" fill="#222" /><path d="M46 80h28" stroke="#1a1208" stroke-width="4" stroke-linecap="round"/><rect x="78" y="68" width="22" height="28" rx="2" fill="#fff6d8" stroke="#1a1208" stroke-width="3"/></svg></div>
+<div class="bubble"><p>Nothing ships unless the gate says so.</p></div>
+<div class="panel"><div class="big">No</div><div class="unit">merge-ready</div><p class="line">no gate check ran this shift. Nothing is auto-merged.</p></div>
+</section><section class="slide poster">
+<div class="kicker">That&#39;s the night</div>
+<div class="face"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="38" cy="62" r="26" fill="#f4d7a3" stroke="#1a1208" stroke-width="3"/><circle cx="82" cy="62" r="26" fill="#f4d7a3" stroke="#1a1208" stroke-width="3"/><circle cx="60" cy="46" r="28" fill="#d9d4ff" stroke="#1a1208" stroke-width="3"/><circle cx="50" cy="44" r="4" fill="#1a1208"/><circle cx="70" cy="44" r="4" fill="#1a1208"/><path d="M50 56c6 6 14 6 20 0" fill="none" stroke="#1a1208" stroke-width="3" stroke-linecap="round"/></svg></div>
+<div class="bubble"><p>Same numbers as the dashboard.</p></div>
+<div class="panel"><div class="big long">Dry run</div><div class="unit">honest recap</div><p class="line">1 found · 0 picked · 0 fixed · 0 failed · 1 human · merge no</p><div class="actions"><button class="copy" type="button" data-summary="Night Shift 2026-12-19T12-41-06-175Z (dry run): The Stubborn Night
+Found 1, picked 0, fixed (gate OK) 0, failed 0, needs a human 1.
+Stops 0, resumes 0. Merge-ready: no. Nothing is auto-merged.">Copy summary</button><button class="replay" type="button">Replay</button></div><div class="copied" role="status"></div></div>
+</section>
+<div class="nav"><button class="prev" type="button" aria-label="Previous panel"></button><button class="next" type="button" aria-label="Next panel"></button></div>
+<div class="hint">Tap right or swipe for the next panel</div>
+</main>
+<script>
+document.documentElement.classList.add("story");
+const slides=[...document.querySelectorAll(".slide")];
+const bars=[...document.querySelectorAll(".bars i")];
+const hint=document.querySelector(".hint");
+const playBtn=document.querySelector(".play");
+const DURATION=7000,TICK=100;
+let i=0,elapsed=0,heldAt=0,resume=false;
+let paused=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const label=()=>{playBtn.textContent=paused?"Play":"Pause"};
+function countUp(slide){
+  const el=slide.querySelector(".big");
+  if(!el||!el.dataset.n) return;
+  const target=Number(el.dataset.n),t0=Date.now();
+  const timer=setInterval(()=>{
+    const t=Math.min(1,(Date.now()-t0)/700);
+    el.textContent=String(Math.round(target*t));
+    if(t===1) clearInterval(timer);
+  },30);
+}
+function show(n){
+  i=Math.max(0,Math.min(slides.length-1,n));
+  elapsed=0;
+  slides.forEach((s,idx)=>s.classList.toggle("show",idx===i));
+  bars.forEach((b,idx)=>b.style.setProperty("--p",idx<i?"100%":"0%"));
+  hint.textContent=i===slides.length-1?"End of the recap. Tap left to go back, or replay.":"Tap right or swipe for the next panel. Hold to pause.";
+  countUp(slides[i]);
+}
+function step(){
+  if(paused) return;
+  elapsed+=TICK;
+  bars[i].style.setProperty("--p",Math.min(100,elapsed*100/DURATION)+"%");
+  if(elapsed>=DURATION&&i<slides.length-1) show(i+1);
+}
+function press(){heldAt=Date.now();resume=!paused;paused=true;label()}
+function release(delta,cancelled){
+  const quick=Date.now()-heldAt<250;
+  heldAt=0;
+  if(resume) paused=false;
+  resume=false;
+  label();
+  if(quick&&!cancelled) show(i+delta);
+}
+for(const [sel,delta] of [[".prev",-1],[".next",1]]){
+  const btn=document.querySelector(sel);
+  btn.addEventListener("pointerdown",press);
+  btn.addEventListener("pointerup",()=>release(delta,false));
+  btn.addEventListener("pointerleave",()=>{if(heldAt) release(delta,true)});
+  btn.addEventListener("click",(e)=>{if(e.detail===0) show(i+delta)});
+}
+bars.forEach((b,idx)=>b.addEventListener("click",()=>show(idx)));
+playBtn.addEventListener("click",()=>{paused=!paused;label()});
+function copySummary(btn){
+  const out=btn.closest(".slide").querySelector(".copied");
+  const failed="Could not copy here; select the text on the dashboard instead.";
+  if(!navigator.clipboard){out.textContent=failed;return}
+  navigator.clipboard.writeText(btn.dataset.summary).then(()=>{out.textContent="Copied to your clipboard. Nothing was sent."},()=>{out.textContent=failed});
+}
+document.querySelector(".stage").addEventListener("click",(e)=>{
+  const item=e.target.closest(".item"),copy=e.target.closest(".copy");
+  if(item){
+    const more=item.nextElementSibling;
+    more.hidden=!more.hidden;
+    item.setAttribute("aria-expanded",String(!more.hidden));
+    paused=true;label();
+  } else if(copy) copySummary(copy);
+  else if(e.target.closest(".replay")){paused=false;label();show(0)}
+});
+document.addEventListener("keydown",(e)=>{
+  if(e.key==="ArrowRight"||e.key===" "){e.preventDefault();show(i+1)}
+  if(e.key==="ArrowLeft") show(i-1);
+  if(e.key==="p"){paused=!paused;label()}
+});
+let x0=null;
+document.addEventListener("touchstart",(e)=>{x0=e.changedTouches[0].clientX},{passive:true});
+document.addEventListener("touchend",(e)=>{
+  if(x0==null) return;
+  const dx=e.changedTouches[0].clientX-x0;
+  if(dx<-40) show(i+1);
+  if(dx>40) show(i-1);
+  x0=null;
+},{passive:true});
+label();
+show(0);
+setInterval(step,TICK);
+</script>
+</body></html>

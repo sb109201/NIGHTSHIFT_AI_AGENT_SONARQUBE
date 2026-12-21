@@ -41,7 +41,10 @@ SonarQube Cloud is connected as organization `sb109201`, project `sb109201_NIGHT
 ```sh
 npm start            # one night shift, dry run: walks every step, Tirion is checked but not asked to edit
 npm run shift:live   # same, but Tirion edits files to fix the picked issues
+npm run serve        # serve reports/ on http://localhost:8080 (this is what Render runs)
 ```
+
+On Render, `RENDER=true` is set, so `npm start` serves the committed morning reports and stays listening on `0.0.0.0:$PORT`. It does not run a night shift, so a restart cannot re-post Slack or Discord. Local `npm start` still runs one shift.
 
 A dry run is the default because a live run spends model time and changes files. Live fixes land in the working tree and are never auto-committed. A fix counts as merge-ready only when Tirion exited 0, the file changed, the SonarQube quality gate is **OK**, and the issue is closed. Check `state/merge-ready.json` and `git diff` before you merge anything.
 
@@ -75,7 +78,7 @@ Solved alerts: when a fix is truly solved (Tirion edited the file, the quality g
 
 Optional chat message: put `SLACK_WEBHOOK_URL`, `DISCORD_WEBHOOK_URL` and/or `GOOGLE_CHAT_WEBHOOK_URL` in `.env` (create the webhook under Slack Incoming Webhooks, or Discord Edit Channel, Integrations, Webhooks). The report step then writes a six-line `reports/morning-message.txt` and posts it to each webhook that is set (10 second timeout). The reports claim delivery only after the webhook answers 2xx; a failed send is listed under what went wrong and never fails the shift. The webhook URL is never written to a file or log. With neither variable set the step skips it silently and says the report was written to disk only. Voice is never sent anywhere.
 
-Comic recap: the report step always writes `reports/morning-comic.html`, a four-panel strip (Scanner, Fixer, Omega, Reporter) with one line each. The lines are fixed sentences filled with counts from the state files, with no issue text, URLs or tokens. A panel looks worried when anything failed, was interrupted or needs a look, and local demo issues and dry runs are labelled as such. Open it with `open reports/morning-comic.html`. It is a static page and is never sent anywhere.
+Comic recap: the report step always writes `reports/morning-comic.html`, a comic-strip story of the night in the tap-through style of Spotify Wrapped, YouTube Recap and Rapido's year wrap. Tap, swipe or use the arrow keys through the panels: cover, Scanner, Fixer, trouble first, the night, merge-ready, then a closing poster. The lines are fixed sentences filled with counts from the state files, with no issue text, URLs or tokens. The title and colours follow the numbers (a night with trouble is never called a win), and local demo issues and dry runs are labelled as such. Open it with `open reports/morning-comic.html`. It is a static page and is never sent anywhere.
 
 Voice note: the report step always writes `reports/morning-voice.txt`, a short script where the Scanner, Fixer and Reporter each read one line (counts, trouble first, merge-ready, stops and resumes; no issue text, URLs or tokens). Where the macOS `say` command exists it also renders `reports/morning-voice.m4a`; open it with `open reports/morning-voice.m4a`. Nothing is played aloud or sent anywhere, and the report says whether audio was made. Elsewhere only the script is written.
 
@@ -89,7 +92,7 @@ Email digest: the report step always writes `reports/morning-digest.txt`: a subj
 - `reports/morning-dashboard.html` the one-page morning dashboard.
 - `reports/morning-message.txt` optional six-line chat message (see above).
 - `reports/morning-digest.txt` the email digest, with links to every attempted issue.
-- `reports/morning-comic.html` the four-panel comic recap.
+- `reports/morning-comic.html` the comic-strip night recap.
 - `reports/morning-voice.txt` the voice note script, and `reports/morning-voice.m4a` its audio (macOS only; not committed).
 
 `runs/`, `state/`, and `reports/` are committed so the latest shift is visible on GitHub. The next run rewrites them.
