@@ -43,13 +43,29 @@ jobs:
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
           "$HOME/.local/bin/tirion" --version
 
+      - name: Configure Tirion for live fixes
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "${GEMINI_API_KEY}" ]; then
+            echo "GEMINI_API_KEY secret is missing; the hosted shift cannot ask Tirion to edit files."
+            exit 1
+          fi
+          settings="$RUNNER_TEMP/tirion-ci-settings.toml"
+          cp .github/tirion-ci-settings.toml "$settings"
+          echo "TIRION_SETTINGS_PATH=$settings" >> "$GITHUB_ENV"
+          export TIRION_SETTINGS_PATH="$settings"
+          tirion config validate
+
       - name: Run the six-hour night shift
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
           SONAR_ORGANIZATION: sb109201
           SONAR_PROJECT_KEY: sb109201_NIGHTSHIFT_AI_AGENT_SONARQUBE
           SONAR_HOST_URL: https://sonarcloud.io
-          NIGHTSHIFT_LIVE: "0"
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          NIGHTSHIFT_LIVE: "1"
           NIGHTSHIFT_MAX_FIXES: "5"
           NIGHTSHIFT_FIX_TIMEOUT_MS: "600000"
           NIGHTSHIFT_STEP_DELAY_MS: "0"
@@ -59,6 +75,14 @@ jobs:
           NIGHTSHIFT_INTERVAL_MS: "600000"
         run: npm run overnight
 
+      - name: Save Tirion edits
+        if: always()
+        run: |
+          set -euo pipefail
+          mkdir -p runs
+          git diff > runs/tirion-fixes.patch
+          git status --short > runs/tirion-fixes.status
+
       - name: Upload shift outputs
         if: always()
         uses: actions/upload-artifact@v4
@@ -67,5 +91,7 @@ jobs:
           path: |
             reports/
             runs/overnight.log
+            runs/tirion-fixes.patch
+            runs/tirion-fixes.status
             state/
           if-no-files-found: warn

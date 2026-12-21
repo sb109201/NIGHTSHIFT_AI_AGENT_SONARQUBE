@@ -1,0 +1,13 @@
+# Provider profile for the hosted overnight job. The key itself stays in the Actions secret.
+# gemini-4-hydrogen is on the Gemini API free tier. gemini-4-neon is paid only.
+schema_version = 1
+
+[roles]
+build = "google/gemini-4-hydrogen"
+
+[provider_profiles.google]
+service = "google"
+authentication = { primary = { source = "environment", name = "GEMINI_API_KEY" } }
+
+[vortex]
+enabled = false
