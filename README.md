@@ -23,7 +23,7 @@ tirion -C <project> --prompt '<fix this issue: rule, file, line, message ...>' -
 
 The crew is one Omega workflow: `input -> scan -> plan -> fix -> report -> output`. Each agent and the report step is an Omega tool called by a `toolStep`, and the workflow runner writes a checkpoint after every step. After Tirion edits a file, Omega runs a SonarQube analysis (`@sonar/scan`) and only marks the fix **merge-ready** when the quality gate is OK and the issue is no longer open (`state/merge-ready.json`). Nothing is auto-merged.
 
-`@future-agi/omega-sdk` supplies `tool()` and `@future-agi/omega-core` the workflow runner. `@future-agi/omega-memory` is installed but not used yet; the crew keeps its memory in `state/`.
+`@future-agi/omega-sdk` supplies `tool()` and `@future-agi/omega-core` the workflow runner. `@future-agi/omega-memory` stores the same progress in `state/omega-memory.json` and a hash-chained event log in `state/omega-events.jsonl`. A restart reads Omega memory when the JSON snapshot is missing.
 
 ## Install
 
@@ -39,12 +39,12 @@ SonarQube Cloud is connected as organization `sb109201`, project `sb109201_NIGHT
 ## Run
 
 ```sh
-npm start            # one night shift, dry run: walks every step, Tirion is checked but not asked to edit
+npm start            # one night shift, dry run: stays up and restarts itself if the shift process crashes
 npm run shift:live   # same, but Tirion edits files to fix the picked issues
 npm run serve        # serve reports/ on http://localhost:8080 (this is what Render runs)
 ```
 
-On Render, `RENDER=true` is set, so `npm start` serves the committed morning reports and stays listening on `0.0.0.0:$PORT`. It does not run a night shift, so a restart cannot re-post Slack or Discord. Local `npm start` still runs one shift.
+On Render, `RENDER=true` is set, so `npm start` serves the committed morning reports and stays listening on `0.0.0.0:$PORT`. It does not run a night shift, so a restart cannot re-post Slack or Discord. Local `npm start` keeps the shift alive until it finishes. If the shift process dies at 3 AM, the supervisor starts it again from Omega memory. Ctrl-C stops it.
 
 A dry run is the default because a live run spends model time and changes files. Live fixes land in the working tree and are never auto-committed. A fix counts as merge-ready only when Tirion exited 0, the file changed, the SonarQube quality gate is **OK**, and the issue is closed. Check `state/merge-ready.json` and `git diff` before you merge anything.
 
@@ -58,11 +58,11 @@ The duty window is six hours of wall clock, not “after dark.” Run it wheneve
 npm run overnight
 ```
 
-It stays up for `NIGHTSHIFT_FOR_MS` (default 6 hours). If a shift is unfinished, Omega resumes from `state/checkpoint.json`. If none has finished, it starts one (live or dry from `NIGHTSHIFT_LIVE`). After that it checks in every `NIGHTSHIFT_INTERVAL_MS` (default 10 minutes) and writes `runs/overnight.log`.
+It stays up for `NIGHTSHIFT_FOR_MS` (default 6 hours). If a shift is unfinished, Omega resumes from Omega memory. If none has finished, it starts one (live or dry from `NIGHTSHIFT_LIVE`). After that it checks in every `NIGHTSHIFT_INTERVAL_MS` (default 10 minutes) and writes `runs/overnight.log`. If the shift process crashes, the supervisor restarts it immediately from Omega memory.
 
-Omega saves progress so a crash or a restart continues. It does not keep a sleeping laptop running. For one continuous 6-hour log, the process needs a machine that stays up (plugged in, or a small always-on host). Closing the lid stops the process; open it later and run `npm run overnight` again to resume from the last checkpoint.
+Omega saves progress so a crash continues on a machine that is still running. Closing a laptop lid stops the process; open it later and run `npm start` or `npm run overnight` again to resume from Omega memory.
 
-A free GitHub Actions workflow (`.github/workflows/overnight.yml`) starts every day at **02:00 IST** and runs `npm run overnight` for just under six hours, then exits. That run does not depend on this laptop. Add `SONAR_TOKEN`, `GEMINI_API_KEY`, `SLACK_WEBHOOK_URL` and `DISCORD_WEBHOOK_URL` as repository Actions secrets. The chat webhooks are optional: with them unset the report step writes to disk only. Render keeps the same webhook names, but that service only serves reports and does not send chat. The Gemini key comes from Google AI Studio and can use the free tier. The job installs dependencies with lifecycle scripts off, then installs a pinned Tirion CLI archive after checking its SHA-256. Tirion on the runner reads the Gemini key from `GEMINI_API_KEY` through `.github/tirion-ci-settings.toml` and uses `gemini-4-hydrogen`. The hosted run is live (`NIGHTSHIFT_LIVE=1`): Tirion edits safe issues in the runner checkout, and the job uploads the report, state, and `runs/tirion-fixes.patch`. After the shift it commits only `reports/`, `state/`, and `runs/` to `main`, so Render redeploys the morning dashboard. Tirion source fixes are not committed or merged. A finished shift left in the checkout from an earlier night does not block the new run. Scheduled runs start only after this workflow is on `main`. You can also start it by hand from the Actions tab (`workflow_dispatch`).
+A free GitHub Actions workflow (`.github/workflows/overnight.yml`) starts every day at **02:00 IST** and runs `npm run overnight` for just under six hours, then exits. If that process dies, the same job restarts it. The job also checkpoints `reports/`, `state/`, and `runs/` to `main` while it runs. Follow-up schedules at 03:00–07:00 IST only resume an unfinished shift (`NIGHTSHIFT_RESUME_ONLY=1`); they do not start a second night. That run does not depend on this laptop. Add `SONAR_TOKEN`, `GEMINI_API_KEY`, `SLACK_WEBHOOK_URL` and `DISCORD_WEBHOOK_URL` as repository Actions secrets. The chat webhooks are optional: with them unset the report step writes to disk only. Render keeps the same webhook names, but that service only serves reports and does not send chat. The Gemini key comes from Google AI Studio and can use the free tier. The job installs dependencies with lifecycle scripts off, then installs a pinned Tirion CLI archive after checking its SHA-256. Tirion on the runner reads the Gemini key from `GEMINI_API_KEY` through `.github/tirion-ci-settings.toml` and uses `gemini-4-hydrogen`. The hosted run is live (`NIGHTSHIFT_LIVE=1`): Tirion edits safe issues in the runner checkout, and the job uploads the report, state, and `runs/tirion-fixes.patch`. After the shift it commits only `reports/`, `state/`, and `runs/` to `main`, so Render redeploys the morning dashboard. Tirion source fixes are not committed or merged. A finished shift left in the checkout from an earlier night does not block the new run. Scheduled runs start only after this workflow is on `main`. You can also start it by hand from the Actions tab (`workflow_dispatch`).
 
 ## Morning dashboard
 
@@ -86,7 +86,7 @@ Email digest: the report step always writes `reports/morning-digest.txt`: a subj
 
 ## Where things live
 
-- `state/` saved progress: `shift.json` (run id, starts, signals), `checkpoint.json` (Omega checkpoint), `issues.json`, `plan.json`, `fixes.json`.
+- `state/` saved progress: `shift.json` (run id, starts, signals), `checkpoint.json` (Omega checkpoint), `issues.json`, `plan.json`, `fixes.json`, `omega-memory.json` and `omega-events.jsonl` (Omega memory).
 - `runs/shift-<id>.log` a timestamped line for every step and every Tirion command.
 - `reports/morning-report.md` the morning report (markdown).
 - `reports/morning-dashboard.html` the morning dashboard, with a page for each part of the shift.
@@ -99,20 +99,19 @@ Email digest: the report step always writes `reports/morning-digest.txt`: a subj
 
 ## Crash safety and the pull-the-plug test
 
-Every step saves to `state/` before the next starts, using write-then-rename so a kill mid-write leaves the last good file. Inside the `fix` step, `fixes.json` is updated around every Tirion call. A shift left `running` is continued by the next start: finished steps and finished fixes are skipped, and a fix cut off mid-call runs again. A shift marked `finished` makes the next start a new night.
+Every step saves to Omega memory and `state/` before the next starts, using write-then-rename so a kill mid-write leaves the last good file. Inside the `fix` step, `fixes.json` is updated around every Tirion call. `npm start` keeps a supervisor up: if the shift process dies, it starts again from Omega memory, finished steps and finished fixes are skipped, and a fix cut off mid-call runs again. A shift marked `finished` makes the next start a new night. Ctrl-C stops the supervisor.
 
 Try it by hand:
 
 ```sh
 NIGHTSHIFT_STEP_DELAY_MS=3000 npm start    # then, in another terminal:
-pkill -TERM -f src/index.mjs               # or press Ctrl-C
-npm start                                  # logs RESUMING and carries on
+pkill -KILL -f src/index.mjs               # the supervisor restarts the shift and logs RESUMING
 ```
 
 Or run the automated version. It uses a scratch folder and checks that the scanner is not rerun and a finished fix is not redone:
 
 ```sh
-npm test                                # SIGTERM
+npm test                                # SIGTERM resume, crash restart, Omega memory restore
 node scripts/pull-the-plug.mjs --hard   # SIGKILL, no handler runs
 ```
 

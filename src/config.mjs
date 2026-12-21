@@ -16,6 +16,9 @@ export const FILES = {
   plan: join(DIRS.state, "plan.json"), // Planner's picks and the reason for each skip
   fixes: join(DIRS.state, "fixes.json"), // per-issue fix progress, written around every Tirion call
   mergeReady: join(DIRS.state, "merge-ready.json"), // only true when SonarQube quality gate OK after Tirion
+  memory: join(DIRS.state, "omega-memory.json"), // @future-agi/omega-memory FileMemoryStore: durable shift progress
+  memoryEvents: join(DIRS.state, "omega-events.jsonl"), // hash-chained Omega memory event log
+  watch: join(DIRS.state, "watch.json"), // supervisor pid and current shift child pid
   report: join(DIRS.reports, "morning-report.md"),
   dashboard: join(DIRS.reports, "morning-dashboard.html"), // paged view of the same state
   digest: join(DIRS.reports, "morning-digest.txt"), // email digest, always written; emailed only when configured

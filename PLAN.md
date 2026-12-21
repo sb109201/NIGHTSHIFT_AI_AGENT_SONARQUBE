@@ -11,8 +11,9 @@ The morning report (`src/reporter.mjs`) is a plain closing step in the workflow,
 
 ## Omega patterns used
 
-- **Crash-safe workflow**: one Omega workflow `input -> scan -> plan -> fix -> report -> output`. A checkpoint is written to `state/checkpoint.json` (atomic write-then-rename) after every step, and a restart calls `runner.resume` from it. Inside `fix`, `state/fixes.json` is saved around every Tirion call; finished fixes are skipped and a fix cut off mid-call runs again.
-- **Nightly scheduled agent**: `scripts/overnight.mjs` stays on duty for a set window, checks in on an interval, starts a shift if none has finished, resumes one left `running`, and never starts the same shift twice. `npm run overnight`.
+- **Crash-safe workflow**: one Omega workflow `input -> scan -> plan -> fix -> report -> output`. A checkpoint is written to Omega memory and `state/checkpoint.json` (atomic write-then-rename) after every step, and a restart calls `runner.resume` from it. Inside `fix`, progress is saved around every Tirion call; finished fixes are skipped and a fix cut off mid-call runs again.
+- **Omega memory**: `@future-agi/omega-memory` `FileMemoryStore` in `state/omega-memory.json` plus the event log in `state/omega-events.jsonl`. A restart restores missing JSON snapshots from memory.
+- **Crash restart**: `src/watch.mjs` supervises one shift and starts it again if the process dies. `scripts/overnight.mjs` stays on duty for a set window, checks in on an interval, starts a shift if none has finished, resumes one left `running`, and never starts the same shift twice. `npm run overnight`.
 
 ## Logging
 
@@ -25,9 +26,12 @@ Every step event and every Tirion command is a timestamped line in `runs/shift-<
 | `src/config.mjs` | paths and env settings |
 | `src/store.mjs` | atomic JSON, timestamped log |
 | `src/workflow.mjs` | Omega workflow, tools, checkpoint saver |
+| `src/memory.mjs` | Omega FileMemoryStore and event log |
 | `src/index.mjs` | one shift, resume, signal handling |
+| `src/watch.mjs` | restart the shift process after a crash |
 | `scripts/overnight.mjs` | scheduler |
 | `scripts/pull-the-plug.mjs` | kill and resume test (`npm test`) |
+| `scripts/crash-restart-test.mjs` | supervisor restart and memory restore test |
 | `.env` | all settings (gitignored) |
 | `README.md` | setup and run steps |
 
