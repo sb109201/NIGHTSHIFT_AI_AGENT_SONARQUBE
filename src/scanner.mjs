@@ -1,7 +1,8 @@
 // Scanner: reads open SonarQube issues, or falls back to a deterministic local list so the shift can run
 // and be demoed with no credentials. Output goes to state/issues.json.
 import { FILES } from "./config.mjs";
-import { log, readJson, writeJson } from "./store.mjs";
+import { loadProgress, saveProgress } from "./memory.mjs";
+import { log } from "./store.mjs";
 
 // The local fallback. Lines point at demo/legacy.js; the list is fixed so every dry run is the same.
 export const LOCAL_ISSUES = [
@@ -40,7 +41,7 @@ async function fetchSonarIssues({ token, organization, projectKey, host }) {
 
 /** Idempotent: if state/issues.json already exists (the step ran before a crash), it is reused. */
 export async function runScanner(config) {
-  const existing = readJson(FILES.issues);
+  const existing = await loadProgress(FILES.issues);
   if (existing) {
     log("scanner", `reusing ${existing.issues.length} saved issues from ${existing.source}`);
     return { source: existing.source, count: existing.issues.length, reused: true };
@@ -57,7 +58,7 @@ export async function runScanner(config) {
       note = `SonarQube read failed (${error.message}); fell back to the local issue list.`;
     }
   }
-  writeJson(FILES.issues, { scannedAt: new Date().toISOString(), source, note, issues });
+  await saveProgress(FILES.issues, { scannedAt: new Date().toISOString(), source, note, issues });
   log("scanner", `${issues.length} issues from ${source}. ${note}`);
   return { source, count: issues.length, reused: false };
 }

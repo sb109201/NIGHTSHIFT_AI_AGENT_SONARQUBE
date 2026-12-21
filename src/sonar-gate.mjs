@@ -3,7 +3,8 @@
 import { spawn } from "node:child_process";
 import { dirname, join } from "node:path";
 import { FILES } from "./config.mjs";
-import { log, sleep, writeJson } from "./store.mjs";
+import { saveProgress } from "./memory.mjs";
+import { log, sleep } from "./store.mjs";
 
 function authHeaders(token) {
   return { Authorization: `Bearer ${token}`, Accept: "application/json" };
@@ -90,7 +91,7 @@ export async function settleQualityGate(config, fixes, { analysisCwd, timeoutMs 
 
   if (!pending.length) {
     merge.note = "no Tirion edits waiting on the SonarQube gate";
-    writeJson(FILES.mergeReady, merge);
+    await saveProgress(FILES.mergeReady, merge);
     return { merge, fixes };
   }
 
@@ -104,7 +105,7 @@ export async function settleQualityGate(config, fixes, { analysisCwd, timeoutMs 
       };
     }
     merge.note = "SonarQube credentials missing; refused to mark merge-ready";
-    writeJson(FILES.mergeReady, merge);
+    await saveProgress(FILES.mergeReady, merge);
     return { merge, fixes };
   }
 
@@ -120,7 +121,7 @@ export async function settleQualityGate(config, fixes, { analysisCwd, timeoutMs 
       };
     }
     merge.note = `sonar analysis failed (exit ${analysis.code})`;
-    writeJson(FILES.mergeReady, merge);
+    await saveProgress(FILES.mergeReady, merge);
     return { merge, fixes };
   }
 
@@ -139,7 +140,7 @@ export async function settleQualityGate(config, fixes, { analysisCwd, timeoutMs 
       };
     }
     merge.note = `quality gate ${gate.status}; nothing is merge-ready`;
-    writeJson(FILES.mergeReady, merge);
+    await saveProgress(FILES.mergeReady, merge);
     return { merge, fixes };
   }
 
@@ -181,7 +182,7 @@ export async function settleQualityGate(config, fixes, { analysisCwd, timeoutMs 
   merge.note = merge.ready
     ? `quality gate OK; ${merge.allowedKeys.length} fix(es) may be merged`
     : "quality gate checked; at least one issue is still open or unverified; not merge-ready";
-  writeJson(FILES.mergeReady, merge);
+  await saveProgress(FILES.mergeReady, merge);
   log("gate", merge.note);
   return { merge, fixes };
 }
