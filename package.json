@@ -7,8 +7,9 @@
   "license": "MIT",
   "engines": { "node": ">=22" },
   "scripts": {
-    "start": "node --env-file-if-exists=.env src/index.mjs",
+    "start": "node --env-file-if-exists=.env src/boot.mjs",
     "shift": "node --env-file-if-exists=.env src/index.mjs",
+    "serve": "NIGHTSHIFT_SERVE=1 node --env-file-if-exists=.env src/boot.mjs",
     "shift:live": "NIGHTSHIFT_LIVE=1 node --env-file-if-exists=.env src/index.mjs",
     "pull-the-plug": "node scripts/pull-the-plug.mjs",
     "overnight": "node --env-file-if-exists=.env scripts/overnight.mjs",
