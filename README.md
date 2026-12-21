@@ -1,7 +1,12 @@
 # Night Shift: a tech-debt night crew
 
 Two agents that work through your SonarQube issues overnight, plus a closing report step. Built for the WeMakeDevs Night Shift hackathon (Sonar and Future AGI). **Built with Tirion and runs on [Omega](https://github.com/future-agi/omega)** (`@future-agi/omega-core`, `@future-agi/omega-sdk`, `@future-agi/omega-memory`, all 1.4.2).
+## Built with
 
+- [Tirion](https://www.sonarsource.com/) — Sonar’s coding agent, used to write and fix code
+- [Omega](https://github.com/future-agi/omega) — Future AGI’s agent framework that runs the overnight crew
+- [SonarQube Cloud](https://sonarcloud.io/summary/new_code?id=sb109201_NIGHTSHIFT_AI_AGENT_SONARQUBE) — scans the repo and decides whether a fix is merge-ready
+- 
 ## What the agents do
 
 | Agent | Job |
