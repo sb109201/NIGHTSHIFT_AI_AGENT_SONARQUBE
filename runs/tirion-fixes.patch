@@ -1,0 +1,22 @@
+diff --git a/runs/overnight.log b/runs/overnight.log
+index bcf5e64..a91702d 100644
+--- a/runs/overnight.log
++++ b/runs/overnight.log
+@@ -85,3 +85,4 @@
+ 2026-12-22T07:40:19.627Z still on duty; shift finished; report /home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-report.md
+ 2026-12-22T07:50:19.719Z still on duty; shift finished; report /home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-report.md
+ 2026-12-22T08:00:19.819Z still on duty; shift finished; report /home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-report.md
++2026-12-22T08:06:48.625Z duty window ended
+diff --git a/src/dashboard.mjs b/src/dashboard.mjs
+index c42be2d..0f2c95e 100644
+--- a/src/dashboard.mjs
++++ b/src/dashboard.mjs
+@@ -414,7 +414,7 @@ function nightLog(model) {
+   const lines = [];
+   for (const raw of readFileSync(file, "utf8").split("\n")) {
+     if (!raw.trim() || raw.includes("checkpoint saved") || raw.includes(ROOT) || raw.includes("state:")) continue;
+-    const tag = raw.match(/\[([^\]]+)\]/)?.[1] ?? "shift";
++    const tag = raw.match(/\[([^[\]]+)\]/)?.[1] ?? "shift";
+     let message = clean(raw.replace(/^\S+\s+\[[^\]]+\]\s*/, ""));
+     if (tag === "reporter") message = "Morning report written from the saved shift.";
+     if (!message) continue;
