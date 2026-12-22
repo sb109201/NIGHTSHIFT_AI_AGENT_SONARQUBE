@@ -1,10 +1,10 @@
 {
-  "workflowRunId": "workflow_run_5b5ad3ba-472b-44ca-a6e0-5a6deacba697",
+  "workflowRunId": "workflow_run_5de8c778-caba-4127-bee9-338c804f40a2",
   "checkpoint": {
-    "id": "workflow_checkpoint_239e6e8d-7d14-4b39-ad0e-83786e6e531b",
+    "id": "workflow_checkpoint_996de018-cd2b-42b3-9478-96636199f695",
     "phase": "finished",
     "superstep": 5,
-    "createdAt": "2026-12-19T12:41:11.415Z",
+    "createdAt": "2026-12-22T02:20:17.400Z",
     "completedNodeIds": [
       "input",
       "scan",
@@ -31,14 +31,14 @@
     "nextNodeIds": [],
     "state": {
       "input": {
-        "shiftId": "2026-12-19T12-41-06-175Z"
+        "shiftId": "2026-12-22T02-16-50-184Z"
       },
       "nodes": {
         "input": {
-          "shiftId": "2026-12-19T12-41-06-175Z"
+          "shiftId": "2026-12-22T02-16-50-184Z"
         },
         "scan": {
-          "id": "tool_call_857e82a5-cb9d-48bb-956f-5d55389a3db4",
+          "id": "tool_call_67aa3c48-f4b5-4022-956b-403c2810c6ef",
           "name": "scanner",
           "ok": true,
           "content": {
@@ -47,55 +47,57 @@
             "reused": false
           },
           "metadata": {
-            "durationMs": 753
+            "durationMs": 523
           }
         },
         "plan": {
-          "id": "tool_call_82313dbc-80e9-4479-8d67-adec8064ec1a",
+          "id": "tool_call_994be440-f11e-4d70-be9d-22d430291d32",
           "name": "fixer_plan",
           "ok": true,
           "content": {
-            "picked": 0,
-            "skipped": 1,
+            "picked": 1,
+            "skipped": 0,
             "reused": false
           },
           "metadata": {
-            "durationMs": 1
+            "durationMs": 7
           }
         },
         "fix": {
-          "id": "tool_call_f19bb89c-00f0-4935-9e3a-944c4bfcaccc",
+          "id": "tool_call_44777d22-ff6b-49e1-845e-0b3756d85260",
           "name": "fixer_fix",
           "ok": true,
           "content": {
-            "handled": 0,
-            "counts": {}
+            "handled": 1,
+            "counts": {
+              "failed": 1
+            }
           },
           "metadata": {
-            "durationMs": 84
+            "durationMs": 206132
           }
         },
         "report": {
-          "id": "tool_call_c1d638ca-f5e1-400f-9733-96cf8ab19460",
+          "id": "tool_call_28140db5-6977-4b9e-81a8-664d79339399",
           "name": "report",
           "ok": true,
           "content": {
-            "report": "/Users/shreyabhattacharya/Desktop/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-report.md",
-            "dashboard": "/Users/shreyabhattacharya/Desktop/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-dashboard.html",
+            "report": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-report.md",
+            "dashboard": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-dashboard.html",
             "fixed": 0,
-            "failed": 0,
-            "needsHuman": 1
+            "failed": 1,
+            "needsHuman": 0
           },
           "metadata": {
-            "durationMs": 4385
+            "durationMs": 326
           }
         },
         "final": {
-          "report": "/Users/shreyabhattacharya/Desktop/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-report.md",
-          "dashboard": "/Users/shreyabhattacharya/Desktop/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-dashboard.html",
+          "report": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-report.md",
+          "dashboard": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-dashboard.html",
           "fixed": 0,
-          "failed": 0,
-          "needsHuman": 1
+          "failed": 1,
+          "needsHuman": 0
         }
       },
       "steps": [
@@ -104,13 +106,13 @@
           "kind": "input",
           "status": "succeeded",
           "superstep": 0,
-          "startedAt": "2026-12-19T12:41:06.181Z",
-          "endedAt": "2026-12-19T12:41:06.182Z",
+          "startedAt": "2026-12-22T02:16:50.279Z",
+          "endedAt": "2026-12-22T02:16:50.282Z",
           "input": {
-            "shiftId": "2026-12-19T12-41-06-175Z"
+            "shiftId": "2026-12-22T02-16-50-184Z"
           },
           "output": {
-            "shiftId": "2026-12-19T12-41-06-175Z"
+            "shiftId": "2026-12-22T02-16-50-184Z"
           }
         },
         {
@@ -118,13 +120,13 @@
           "kind": "tool",
           "status": "succeeded",
           "superstep": 1,
-          "startedAt": "2026-12-19T12:41:06.183Z",
-          "endedAt": "2026-12-19T12:41:06.937Z",
+          "startedAt": "2026-12-22T02:16:50.353Z",
+          "endedAt": "2026-12-22T02:16:50.878Z",
           "input": {
-            "shiftId": "2026-12-19T12-41-06-175Z"
+            "shiftId": "2026-12-22T02-16-50-184Z"
           },
           "output": {
-            "id": "tool_call_857e82a5-cb9d-48bb-956f-5d55389a3db4",
+            "id": "tool_call_67aa3c48-f4b5-4022-956b-403c2810c6ef",
             "name": "scanner",
             "ok": true,
             "content": {
@@ -133,11 +135,11 @@
               "reused": false
             },
             "metadata": {
-              "durationMs": 753
+              "durationMs": 523
             }
           },
           "toolResult": {
-            "id": "tool_call_857e82a5-cb9d-48bb-956f-5d55389a3db4",
+            "id": "tool_call_67aa3c48-f4b5-4022-956b-403c2810c6ef",
             "name": "scanner",
             "ok": true,
             "content": {
@@ -146,7 +148,7 @@
               "reused": false
             },
             "metadata": {
-              "durationMs": 753
+              "durationMs": 523
             }
           }
         },
@@ -155,10 +157,10 @@
           "kind": "tool",
           "status": "succeeded",
           "superstep": 2,
-          "startedAt": "2026-12-19T12:41:06.939Z",
-          "endedAt": "2026-12-19T12:41:06.941Z",
+          "startedAt": "2026-12-22T02:16:50.890Z",
+          "endedAt": "2026-12-22T02:16:50.897Z",
           "input": {
-            "id": "tool_call_857e82a5-cb9d-48bb-956f-5d55389a3db4",
+            "id": "tool_call_67aa3c48-f4b5-4022-956b-403c2810c6ef",
             "name": "scanner",
             "ok": true,
             "content": {
@@ -167,33 +169,33 @@
               "reused": false
             },
             "metadata": {
-              "durationMs": 753
+              "durationMs": 523
             }
           },
           "output": {
-            "id": "tool_call_82313dbc-80e9-4479-8d67-adec8064ec1a",
+            "id": "tool_call_994be440-f11e-4d70-be9d-22d430291d32",
             "name": "fixer_plan",
             "ok": true,
             "content": {
-              "picked": 0,
-              "skipped": 1,
+              "picked": 1,
+              "skipped": 0,
               "reused": false
             },
             "metadata": {
-              "durationMs": 1
+              "durationMs": 7
             }
           },
           "toolResult": {
-            "id": "tool_call_82313dbc-80e9-4479-8d67-adec8064ec1a",
+            "id": "tool_call_994be440-f11e-4d70-be9d-22d430291d32",
             "name": "fixer_plan",
             "ok": true,
             "content": {
-              "picked": 0,
-              "skipped": 1,
+              "picked": 1,
+              "skipped": 0,
               "reused": false
             },
             "metadata": {
-              "durationMs": 1
+              "durationMs": 7
             }
           }
         },
@@ -202,43 +204,47 @@
           "kind": "tool",
           "status": "succeeded",
           "superstep": 3,
-          "startedAt": "2026-12-19T12:41:06.943Z",
-          "endedAt": "2026-12-19T12:41:07.027Z",
+          "startedAt": "2026-12-22T02:16:50.909Z",
+          "endedAt": "2026-12-22T02:20:17.042Z",
           "input": {
-            "id": "tool_call_82313dbc-80e9-4479-8d67-adec8064ec1a",
+            "id": "tool_call_994be440-f11e-4d70-be9d-22d430291d32",
             "name": "fixer_plan",
             "ok": true,
             "content": {
-              "picked": 0,
-              "skipped": 1,
+              "picked": 1,
+              "skipped": 0,
               "reused": false
             },
             "metadata": {
-              "durationMs": 1
+              "durationMs": 7
             }
           },
           "output": {
-            "id": "tool_call_f19bb89c-00f0-4935-9e3a-944c4bfcaccc",
+            "id": "tool_call_44777d22-ff6b-49e1-845e-0b3756d85260",
             "name": "fixer_fix",
             "ok": true,
             "content": {
-              "handled": 0,
-              "counts": {}
+              "handled": 1,
+              "counts": {
+                "failed": 1
+              }
             },
             "metadata": {
-              "durationMs": 84
+              "durationMs": 206132
             }
           },
           "toolResult": {
-            "id": "tool_call_f19bb89c-00f0-4935-9e3a-944c4bfcaccc",
+            "id": "tool_call_44777d22-ff6b-49e1-845e-0b3756d85260",
             "name": "fixer_fix",
             "ok": true,
             "content": {
-              "handled": 0,
-              "counts": {}
+              "handled": 1,
+              "counts": {
+                "failed": 1
+              }
             },
             "metadata": {
-              "durationMs": 84
+              "durationMs": 206132
             }
           }
         },
@@ -247,48 +253,50 @@
           "kind": "tool",
           "status": "succeeded",
           "superstep": 4,
-          "startedAt": "2026-12-19T12:41:07.028Z",
-          "endedAt": "2026-12-19T12:41:11.413Z",
+          "startedAt": "2026-12-22T02:20:17.052Z",
+          "endedAt": "2026-12-22T02:20:17.379Z",
           "input": {
-            "id": "tool_call_f19bb89c-00f0-4935-9e3a-944c4bfcaccc",
+            "id": "tool_call_44777d22-ff6b-49e1-845e-0b3756d85260",
             "name": "fixer_fix",
             "ok": true,
             "content": {
-              "handled": 0,
-              "counts": {}
+              "handled": 1,
+              "counts": {
+                "failed": 1
+              }
             },
             "metadata": {
-              "durationMs": 84
+              "durationMs": 206132
             }
           },
           "output": {
-            "id": "tool_call_c1d638ca-f5e1-400f-9733-96cf8ab19460",
+            "id": "tool_call_28140db5-6977-4b9e-81a8-664d79339399",
             "name": "report",
             "ok": true,
             "content": {
-              "report": "/Users/shreyabhattacharya/Desktop/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-report.md",
-              "dashboard": "/Users/shreyabhattacharya/Desktop/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-dashboard.html",
+              "report": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-report.md",
+              "dashboard": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-dashboard.html",
               "fixed": 0,
-              "failed": 0,
-              "needsHuman": 1
+              "failed": 1,
+              "needsHuman": 0
             },
             "metadata": {
-              "durationMs": 4385
+              "durationMs": 326
             }
           },
           "toolResult": {
-            "id": "tool_call_c1d638ca-f5e1-400f-9733-96cf8ab19460",
+            "id": "tool_call_28140db5-6977-4b9e-81a8-664d79339399",
             "name": "report",
             "ok": true,
             "content": {
-              "report": "/Users/shreyabhattacharya/Desktop/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-report.md",
-              "dashboard": "/Users/shreyabhattacharya/Desktop/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-dashboard.html",
+              "report": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-report.md",
+              "dashboard": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-dashboard.html",
               "fixed": 0,
-              "failed": 0,
-              "needsHuman": 1
+              "failed": 1,
+              "needsHuman": 0
             },
             "metadata": {
-              "durationMs": 4385
+              "durationMs": 326
             }
           }
         },
@@ -297,21 +305,21 @@
           "kind": "output",
           "status": "succeeded",
           "superstep": 5,
-          "startedAt": "2026-12-19T12:41:11.414Z",
-          "endedAt": "2026-12-19T12:41:11.414Z",
+          "startedAt": "2026-12-22T02:20:17.389Z",
+          "endedAt": "2026-12-22T02:20:17.390Z",
           "input": {
-            "report": "/Users/shreyabhattacharya/Desktop/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-report.md",
-            "dashboard": "/Users/shreyabhattacharya/Desktop/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-dashboard.html",
+            "report": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-report.md",
+            "dashboard": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-dashboard.html",
             "fixed": 0,
-            "failed": 0,
-            "needsHuman": 1
+            "failed": 1,
+            "needsHuman": 0
           },
           "output": {
-            "report": "/Users/shreyabhattacharya/Desktop/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-report.md",
-            "dashboard": "/Users/shreyabhattacharya/Desktop/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-dashboard.html",
+            "report": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-report.md",
+            "dashboard": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-dashboard.html",
             "fixed": 0,
-            "failed": 0,
-            "needsHuman": 1
+            "failed": 1,
+            "needsHuman": 0
           }
         }
       ]

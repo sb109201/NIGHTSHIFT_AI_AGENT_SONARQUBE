@@ -1,17 +1,20 @@
-Subject: Night Shift dry run: 0 fixed (gate OK), 0 failed, 1 need a human
+Subject: Night Shift live: 0 fixed (gate OK), 1 failed, 0 need a human
 
-Shift 2026-12-19T12-41-06-175Z. Source: sonarqube:https://sonarcloud.io.
+Shift 2026-12-22T02-16-50-184Z. Source: sonarqube:https://sonarcloud.io.
 Merge-ready: no. Nothing is auto-merged.
 
 Went wrong or needs a human:
-- Needs a human: `AaKON7RvZGT9RyziurIe` javascript:S4036 at src/digest.mjs:16: security issue: a human decides the fix
+- Failed: `AaKZLgp6tbCtXUxgI3e8` javascript:S8786 at src/dashboard.mjs:417: Tirion edited the file, but sonar analysis failed (exit 1); not merge-ready
+- Not merge-ready: sonar analysis failed (exit 1)
 
 Changes Tirion made (check git diff before merging):
 - none: no edit is recorded in the state files
 
 Issues with no change:
-- none
+- javascript:S8786 at src/dashboard.mjs:417 [failed]
+  file: https://github.com/sb109201/NIGHTSHIFT_AI_AGENT_SONARQUBE/blob/main/src/dashboard.mjs#L417
+  SonarQube: https://sonarcloud.io/project/issues?id=sb109201_NIGHTSHIFT_AI_AGENT_SONARQUBE&open=AaKZLgp6tbCtXUxgI3e8
 
-Fixes are not committed. GitHub links show the file on morning-outputs-and-platform, not the uncommitted change.
-Dashboard: file:///Users/shreyabhattacharya/Desktop/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-dashboard.html (on the machine that ran the shift)
-Logs: file:///Users/shreyabhattacharya/Desktop/NIGHTSHIFT_AI_AGENT_SONARQUBE/runs
+Fixes are not committed. GitHub links show the file on main, not the uncommitted change.
+Dashboard: file:///home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-dashboard.html (on the machine that ran the shift)
+Logs: file:///home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/runs
