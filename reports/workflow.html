@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Night Shift · interactive workflow</title>
+<meta name="description" content="Click through a real night of Night Shift: SonarQube Cloud finds the work, Tirion fixes it, the quality gate judges it, Omega memory survives a pulled plug.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Night Shift · one night, step by step">
+<meta property="og:description" content="An AI night crew on Omega: SonarQube Cloud, Tirion, a quality gate, and a pull-the-plug test it survives. Click through the real runs.">
+<meta property="og:url" content="https://nightshift-ai-agent-sonarqube.onrender.com/workflow.html">
+<meta property="og:image" content="https://nightshift-ai-agent-sonarqube.onrender.com/workflow-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#07060d;color:#f3f1ea;font-family:Inter,system-ui,sans-serif}
+a{color:#e0b84a}a:hover{color:#f3d27a}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid #e0b84a;outline-offset:3px}
+.page{min-height:100vh;background:linear-gradient(180deg,#14091f 0%,#07060d 40%,#05040a 100%);padding:48px 20px 80px}
+.wrap{max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:32px}
+.mono{font-family:'JetBrains Mono',monospace}
+.kick{margin:0;color:#e0b84a;font:600 14px/1 'JetBrains Mono',monospace;letter-spacing:.16em;text-transform:uppercase}
+h1{margin:0;font:700 clamp(36px,6vw,56px)/1.05 'Space Grotesk',sans-serif;letter-spacing:-.02em}
+h2{margin:0;font:700 24px/1.2 'Space Grotesk',sans-serif}
+.muted{color:#a9a5ba}.sub{color:#b7b3c7}
+.card{border:1px solid #ffffff1f;border-radius:20px;background:#0b0a12;padding:24px}
+.grid{display:grid;gap:12px}
+.chip{align-self:flex-start;font:600 12px/1.2 'JetBrains Mono',monospace;padding:5px 9px;border-radius:7px}
+.log{background:#0b0a12;border:1px solid #ffffff1f;border-radius:12px;padding:16px 18px;font:14px/1.7 'JetBrains Mono',monospace;overflow-x:auto}
+.log div{white-space:pre}
+table{width:100%;min-width:640px;border-collapse:collapse;font-size:15px}
+th{text-align:left;padding:12px 18px;color:#e0b84a;font:600 12px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid #ffffff1c}
+td{padding:12px 18px;border-bottom:1px solid #ffffff14}
+tr:last-child td{border-bottom:0}
+.late{color:#ff9aa3}
+</style>
+</head>
+<body>
+<div class="page"><main class="wrap" id="app" aria-live="polite"></main></div>
+<script>
+const TONES = {
+  ok: { bg: '#3dcc7a22', fg: '#7ff0ad', border: '#3dcc7a' },
+  warn: { bg: '#e0b84a22', fg: '#f3d27a', border: '#e0b84a' },
+  bad: { bg: '#ff7a8622', fg: '#ffb0b7', border: '#ff7a86' },
+  skip: { bg: '#5ee7ff1f', fg: '#9af0ff', border: '#5ee7ff' },
+  idle: { bg: '#ffffff0d', fg: '#a9a5ba', border: '#4a4660' }
+};
+const DOT = { ok: '#3dcc7a', warn: '#e0b84a', bad: '#ff7a86', skip: '#5ee7ff', idle: '#4a4660' };
+
+const NODES = [
+  { id: 'trigger', title: 'Trigger', tool: 'GitHub Actions · cron-job.org' },
+  { id: 'scan', title: 'Scanner', tool: 'SonarQube Cloud API' },
+  { id: 'plan', title: 'Planner', tool: 'Picks safe issues' },
+  { id: 'fix', title: 'Fixer', tool: 'Tirion (Sonar coding agent)' },
+  { id: 'gate', title: 'Quality gate', tool: 'SonarQube re-analysis' },
+  { id: 'report', title: 'Reporter', tool: 'Dashboard, recap, voice' },
+  { id: 'handover', title: 'Handover', tool: 'Slack · Discord · Email · Render' }
+];
+
+const ISSUE = 'AaKZLgp6tbCtXUxgI3e8 · javascript:S8786 · src/dashboard.mjs:417 (slow regular expression)';
+const TIRION_CMD = 'tirion -C <repo> --prompt "<fix prompt for one issue>" \\\n  --mode build --access workspace --format text\n# timeout 600000 ms per fix · max 5 fixes · model via GEMINI_API_KEY';
+
+function night(n) {
+  const one = n === 1;
+  return {
+    summary: [
+      { k: 'Run', v: one ? '#2 · Dec 22' : '#4 · Dec 23', n: 'GitHub Actions, scheduled', c: '#f3f1ea' },
+      { k: 'Started', v: one ? '07:46 IST' : '06:06 IST', n: 'Scheduled 02:00: GitHub started it late', c: '#ff9aa3' },
+      { k: 'Issues', v: 'Found 1 · picked 1', n: 'Same issue both nights', c: '#f3f1ea' },
+      { k: 'Merge-ready', v: 'No', n: 'SonarQube analysis exited 1', c: '#f3d27a' }
+    ],
+    status: { trigger: ['warn', one ? 'late · 07:46' : 'late · 06:06'], scan: ['ok', '1 open issue'], plan: ['ok', '1 picked'], fix: ['warn', one ? 'file edited' : 'edited · ~7 min'], gate: ['bad', 'analysis exit 1'], report: ['ok', 'written'], handover: ['ok', one ? 'Slack 200 · Discord 204' : 'posted'] },
+    events: [
+      ['input', 'shift opened, config loaded', 'ok'],
+      ['scan', 'issues.json saved: 1 issue', 'ok'],
+      ['plan', '1 issue picked for Tirion', 'ok'],
+      ['fix', 'Tirion edited src/dashboard.mjs', 'warn'],
+      ['gate', 'sonar analysis failed (exit 1)', 'bad'],
+      ['report', 'morning report + dashboard written', 'ok'],
+      ['final', 'merge-ready.json: ready false', 'warn']
+    ],
+    details: {
+      trigger: { title: one ? 'Scheduled 02:00, started 07:46' : 'Scheduled 02:00, started 06:06', text: 'GitHub runs scheduled workflows when runners are free. The top of the hour is the busiest time, so the night shift started hours late. Because every stage is checkpointed, a late start loses nothing. cron-job.org now triggers the workflow on time, for free.', facts: [['Workflow', '.github/workflows/overnight.yml'], ['Cron', '"0 2 * * *" + backups "0 3-7 * * *", Asia/Kolkata'], ['Concurrency', 'group "overnight": one shift at a time'], ['Duty window', '21,000,000 ms (5 h 50 m), under the 6 h job cap'], ['Checkpoints', 'reports/, state/, runs/ pushed to main every 5 min'], ['Run', one ? '#2, job 02:16–08:07 UTC, success' : '#4, created 06:06 IST']] },
+      scan: { title: 'SonarQube Cloud finds the work', text: 'The Scanner reads open issues for the project from SonarQube Cloud and saves them to issues.json, so a restart never scans twice.', facts: [['Organization', 'sb109201'], ['Project key', 'sb109201_NIGHTSHIFT_AI_AGENT_SONARQUBE'], ['Host', 'https://sonarcloud.io'], ['Found', ISSUE]] },
+      plan: { title: 'Only safe issues go to Tirion', text: 'The Planner hands Tirion only issues a local edit can fix. Security issues and big refactors are left for a human.', facts: [['Picked', ISSUE], ['Limit', 'NIGHTSHIFT_MAX_FIXES = 5'], ['Never picked', 'security issues, refactors that are not a local fix']] },
+      fix: { title: 'Tirion edits the code, headless', text: one ? 'Tirion got one issue and edited src/dashboard.mjs. The edit stays on the runner: Tirion source edits are never committed to main.' : 'Tirion took about 7 minutes and edited the same file again. The edit is reported, not committed.', facts: [['Agent', 'Tirion CLI, installed on the runner'], ['Access', '--access workspace: only this repo'], ['Issue', ISSUE], ['Commits', 'none: nothing is auto-merged']], code: TIRION_CMD },
+      gate: { title: 'SonarQube is the judge, not the agent', text: 'After the edit, SonarQube analyzes the code again. A fix only counts when the quality gate is OK and the issue is closed. This night the analysis itself failed, so the crew said so instead of claiming a fix.', facts: [['Scanner', '@sonar/scan 5.1.0'], ['Result', 'sonar analysis failed (exit 1)'], ['merge-ready.json', 'ready: false'], ['Main branch', 'Quality gate passed, all conditions green'], ['PR #15', 'Gate passed: 0 new issues, 0 security hotspots']] },
+      report: { title: 'An honest morning report', text: 'The Reporter writes the dashboard, the markdown report, a comic recap and a voice note, from the saved state, not from memory of the run.', facts: [['Files', 'morning-dashboard.html, morning-report.md, morning-comic.html, morning-voice.m4a, morning-digest.txt'], ['Verdict', 'found 1, failed 1, not merge-ready']] },
+      handover: { title: 'The handover reaches the team', text: one ? 'The summary went to Slack (HTTP 200) and Discord (HTTP 204). The reports are served on Render.' : 'The summary went to the team channels, and the reports are served on Render.', facts: [['Slack', one ? 'HTTP 200' : 'posted'], ['Discord', one ? 'HTTP 204' : 'posted'], ['Email', 'Resend digest: now wired into the workflow'], ['Render', 'nightshift-ai-agent-sonarqube.onrender.com (serves reports, never runs a shift)']] }
+    }
+  };
+}
+
+const PLUG = [
+  { short: '1 · Shift running', title: 'A shift is running', text: 'A night shift starts on demo code (local source, dry run). It scans, finds 6 issues and starts working through the 3 it picked.', status: { trigger: 'ok', scan: 'ok', plan: 'ok', fix: 'warn' }, log: [['$ npm run shift   # supervisor starts the shift', '#a9a5ba'], ['scan: found 6 issues', '#e7e2d6'], ['plan: picked 3', '#e7e2d6'], ['fix: working…', '#f3d27a']] },
+  { short: '2 · SIGKILL', title: 'We pull the plug: SIGKILL', text: 'The shift process is killed with SIGKILL in the middle of its work. No shutdown handler runs, nothing is cleaned up. It is like cutting the power.', status: { trigger: 'ok', scan: 'ok', plan: 'ok', fix: 'bad' }, log: [['fix: working…', '#f3d27a'], ['$ kill -9 <shift pid>', '#a9a5ba'], ['shift exited: SIGKILL (no stop signal recorded)', '#ff9aa3']] },
+  { short: '3 · Supervisor', title: 'The supervisor sees it die', text: 'src/watch.mjs is the supervisor. When the shift process dies while the shift is still marked running, it starts the shift again (up to 20 restarts).', status: { trigger: 'ok', scan: 'ok', plan: 'ok', fix: 'bad' }, log: [['supervisor: shift died while running', '#ff9aa3'], ['supervisor: restarting from Omega memory (1 of 20)', '#e7e2d6']] },
+  { short: '4 · RESUMING', title: 'It says RESUMING', text: 'The new process reads the Omega event log and the state files, and continues from the last checkpoint instead of starting over.', status: { trigger: 'ok', scan: 'ok', plan: 'ok', fix: 'warn' }, log: [['RESUMING shift 2026-12-23T09-59-28-662Z', '#7ff0ad'], ['continuing from the last checkpoint', '#e7e2d6']] },
+  { short: '5 · Scan skipped', title: 'The scanner does not run again', text: 'issues.json from the first run is reused. No second SonarQube scan, so the night is not wasted.', status: { trigger: 'ok', scan: 'skip', plan: 'skip', fix: 'warn' }, log: [['scan: skipped, issues.json from first run', '#9af0ff'], ['plan: skipped, 3 picks restored', '#9af0ff']] },
+  { short: '6 · No redo', title: 'Finished work is not redone', text: 'In the automated test, 1 of 3 fixes was saved before the kill, and local-1 was not redone. In this run, the 3 picks were handed to a human: 2 security issues and 1 refactor.', status: { trigger: 'ok', scan: 'skip', plan: 'skip', fix: 'ok', gate: 'ok' }, log: [['local-4 javascript:S2068 demo/legacy.js:4  → needs a human (security)', '#f3d27a'], ['local-5 javascript:S5332 demo/legacy.js:18 → needs a human (security)', '#f3d27a'], ['local-6 javascript:S3776 demo/legacy.js:21 → refactor, not a local fix', '#f3d27a']] },
+  { short: '7 · Completed', title: 'The shift completes', text: 'The shift finishes and is marked finished. The report records that it was resumed, and that no stop signal was recorded, so it was killed hard or crashed.', status: { trigger: 'ok', scan: 'skip', plan: 'skip', fix: 'ok', gate: 'ok', report: 'ok' }, log: [['shift finished · stops: 0, resumes: 1', '#7ff0ad'], ['report: "The shift was resumed but no stop signal was recorded"', '#e7e2d6']] },
+  { short: '8 · Handover 3:29 PM', title: 'Email, Slack and Discord, same minute', text: 'At 3:29 PM the same message reached all three channels: found 6, picked 3, needs a human 3, merge-ready: no, stops 0, resumes 1.', status: { trigger: 'ok', scan: 'skip', plan: 'skip', fix: 'ok', gate: 'ok', report: 'ok', handover: 'ok' }, log: [['email: "Night Shift dry run: 0 fixed (gate OK), 0 failed, 3 need a human"', '#7ff0ad'], ['slack: Night Shift app · 3:29 PM', '#7ff0ad'], ['discord: Captain Hook · 3:29 PM', '#7ff0ad']] }
+];
+
+const PLUG_DETAILS = {
+  trigger: { title: 'Started by hand for the test', text: 'The pull-the-plug run was started on a laptop in a scratch folder, not by the nightly schedule.', facts: [['Shift', '2026-12-23T09-59-28-662Z'], ['Source', 'local demo code (not a real SonarQube scan)'], ['Mode', 'dry run']] },
+  scan: { title: 'Scanned once, never again', text: 'The first run found 6 issues in demo/legacy.js. After the kill, the scan was skipped and issues.json was reused.', facts: [['Found', '6'], ['On resume', 'scanner was not run again'], ['Test check', 'issues.json is the one from the first run']] },
+  plan: { title: 'Three picks, all for a human', text: 'The Planner picked 3 issues. Two are security issues and one needs a refactor, so all three go to a human.', facts: [['local-4', 'javascript:S2068 · hard-coded password · demo/legacy.js:4'], ['local-5', 'javascript:S5332 · clear-text protocol · demo/legacy.js:18'], ['local-6', 'javascript:S3776 · cognitive complexity · demo/legacy.js:21']] },
+  fix: { title: 'Killed mid-way, resumed without redoing work', text: 'The automated test (npm run pull-the-plug -- --hard) kills the shift with 1 of 3 fixes saved, then checks the second start. It passes all 13 checks in about 9 seconds.', facts: [['Kill', 'SIGKILL, no shutdown handler'], ['Saved before kill', '1 of 3 fixes'], ['After resume', 'finished fix local-1 was not redone'], ['Edits in this run', 'none: no edit is recorded in the state files']], code: '$ npm run pull-the-plug -- --hard\nPASS first run stopped by SIGKILL\nPASS shift is marked running, not finished\nPASS killed mid-way: 1 of 3 fixes saved\nPASS second start said RESUMING\nPASS scanner was not run again\nPASS finished fix local-1 was not redone\nPASS all 3 picked issues are handled\nPASS Omega memory saved the shift\nPASS report mentions the resume\npull-the-plug test passed' },
+  gate: { title: 'Nothing to merge, and it says so', text: 'With every pick handed to a human, there was nothing for the gate to approve. Merge-ready: no. Nothing is auto-merged.', facts: [['Fixed (gate OK)', '0'], ['Failed', '0'], ['Needs a human', '3'], ['Merge-ready', 'no']] },
+  report: { title: 'The crew reported its own crash', text: 'The report says the shift was resumed but no stop signal was recorded (killed hard, or the process crashed).', facts: [['Stops', '0'], ['Resumes', '1'], ['Dashboard', 'reports/morning-dashboard.html on the machine that ran the shift']] },
+  handover: { title: 'One run, three channels, one story', text: 'The same summary arrived by email, in Slack and in Discord at 3:29 PM, all naming shift 2026-12-23T09-59-28-662Z.', facts: [['Email', 'Resend · "Night Shift dry run: 0 fixed (gate OK), 0 failed, 3 need a human"'], ['Slack', 'Night Shift app, 3:29 PM'], ['Discord', 'Captain Hook, 3:29 PM']] }
+};
+
+const PLATFORM = [
+  { id: 'gha', title: 'GitHub Actions', text: 'Runs the 6-hour shift for free, but scheduled runs started 4–6 hours late.', chip: 'free · late', tone: 'warn', detail: { title: 'GitHub Actions runs the shift', text: 'Free runners are shared. Scheduled runs are delayed when Actions is busy and can even be dropped, which is what we saw on both nights.', facts: [['Night 1', 'scheduled 02:00, started 07:46'], ['Night 2', 'scheduled 02:00, started 06:06'], ['Safety net', 'hourly backup runs, one shift at a time, checkpoints every 5 min']] } },
+  { id: 'cron', title: 'cron-job.org', text: 'A free external scheduler that starts the workflow at 2 AM instead of waiting on GitHub.', chip: 'in use now · free', tone: 'ok', detail: { title: 'cron-job.org starts it on time', text: 'An external cron calls GitHub at 2 AM to start the workflow, so the start time no longer depends on GitHub\u2019s schedule queue.', facts: [['Cost', 'free'], ['Status', 'in use now']] } },
+  { id: 'rcron', title: 'Render cron job', text: 'Starts on time, but bills at least $1 a month for every cron job.', chip: '$1 / job / month', tone: 'idle', detail: { title: 'Render cron job: compared, not chosen', text: 'Render cron jobs have a $1 monthly minimum per job, billed by the second. We would need several.', facts: [['Cost', 'at least $1 per cron job per month']] } },
+  { id: 'rbg', title: 'Render background job', text: 'One always-on service with its own scheduler: starts at 2 AM by itself.', chip: 'next step', tone: 'warn', detail: { title: 'Next: a Render background job', text: 'One always-on service that starts the shift at 2 AM and retries inside itself. We are keeping its cost as low as possible before switching.', facts: [['Status', 'next step'], ['Render today', 'web service that serves the morning reports']] } }
+];
+
+
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const state = { mode: 'n1', sel: 'fix', plug: 0, plat: null };
+const app = document.getElementById('app');
+
+function view() {
+  const { mode, sel, plug, plat } = state;
+  const isPlug = mode === 'plug';
+  const data = isPlug ? null : night(mode === 'n1' ? 1 : 2);
+  const step = PLUG[plug];
+
+  const modes = [['n1', 'Night 1', 'Dec 22 · GitHub Actions'], ['n2', 'Night 2', 'Dec 23 · GitHub Actions'], ['plug', 'Pull the plug', 'Dec 23 · 3:29 PM']]
+    .map(([id, label, sub]) => { const on = id === mode; return `<button role="tab" aria-selected="${on}" data-mode="${id}" style="min-height:48px;padding:8px 18px;border-radius:10px;border:0;background:${on ? '#e0b84a' : 'transparent'};color:${on ? '#1a1205' : '#f3f1ea'};text-align:left;display:flex;flex-direction:column;justify-content:center"><span style="font-weight:600;font-size:15px">${label}</span><span style="font-size:12px;opacity:.8">${sub}</span></button>`; }).join('');
+
+  const summary = (isPlug ? [
+    { k: 'Shift', v: '…09-59-28-662Z', n: 'Dec 23, 3:29 PM IST', c: '#f3f1ea' },
+    { k: 'Kill', v: 'SIGKILL', n: 'No shutdown handler ran', c: '#ff9aa3' },
+    { k: 'Restart', v: 'resumes: 1', n: 'Supervisor + Omega memory', c: '#7ff0ad' },
+    { k: 'Handover', v: '3 channels', n: 'Email, Slack, Discord, same minute', c: '#f3f1ea' }
+  ] : data.summary).map((s) => `<div style="border:1px solid #ffffff1f;background:#ffffff08;border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px"><span class="muted mono" style="font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase">${esc(s.k)}</span><span style="font:700 24px/1.2 'Space Grotesk',sans-serif;color:${s.c}">${esc(s.v)}</span><span class="muted" style="font-size:13px;line-height:1.4">${esc(s.n)}</span></div>`).join('');
+
+  const nodes = NODES.map((n, i) => {
+    let tone, chip;
+    if (isPlug) { tone = step.status[n.id] || 'idle'; chip = { ok: 'done', warn: 'working', bad: 'killed', skip: 'skipped on resume', idle: 'not yet' }[tone]; }
+    else { [tone, chip] = data.status[n.id]; }
+    const t = TONES[tone]; const on = sel === n.id && !plat;
+    return `<button data-node="${n.id}" aria-pressed="${on}" style="min-height:148px;text-align:left;border-radius:16px;border:2px solid ${on ? '#f3f1ea' : t.border + '88'};background:${on ? '#ffffff14' : '#ffffff06'};padding:16px;display:flex;flex-direction:column;gap:8px"><span class="muted mono" style="font-size:12px;font-weight:600">0${i + 1}</span><span style="font:700 19px/1.15 'Space Grotesk',sans-serif">${esc(n.title)}</span><span class="sub" style="font-size:13px;line-height:1.35">${esc(n.tool)}</span><span class="chip" style="margin-top:auto;background:${t.bg};color:${t.fg}">${esc(chip)}</span></button>`;
+  }).join('');
+
+  let d;
+  const platItem = PLATFORM.find((p) => p.id === plat);
+  if (platItem) d = { kicker: 'Platform', ...platItem.detail };
+  else {
+    const src = isPlug ? PLUG_DETAILS[sel] : data.details[sel];
+    const node = NODES.find((n) => n.id === sel);
+    d = { kicker: (isPlug ? 'Pull the plug · ' : (mode === 'n1' ? 'Night 1 · ' : 'Night 2 · ')) + node.title, ...src };
+  }
+  const facts = (d.facts || []).map(([k, v]) => `<div style="display:flex;flex-wrap:wrap;gap:4px 16px;padding:12px 0;border-bottom:1px solid #ffffff1c"><span class="muted" style="flex:0 0 180px;font-size:14px;line-height:1.45">${esc(k)}</span><span style="flex:1 1 280px;min-width:0;font-size:15px;line-height:1.45;overflow-wrap:anywhere">${esc(v)}</span></div>`).join('');
+  const code = d.code ? `<pre style="margin:0;background:#0b0a12;border:1px solid #b06bff55;border-radius:12px;padding:16px 18px;font:13px/1.6 'JetBrains Mono',monospace;color:#e7e2d6;white-space:pre-wrap;overflow-wrap:anywhere">${esc(d.code)}</pre>` : '';
+
+  const events = (isPlug
+    ? PLUG.slice(0, plug + 1).map((p, i) => ({ step: p.short, note: p.title, c: DOT[i === 1 || i === 2 ? 'bad' : (i === 4 ? 'skip' : 'ok')] }))
+    : data.events.map(([step, note, c]) => ({ step, note, c: DOT[c] })))
+    .map((e) => `<li style="display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.4"><span aria-hidden="true" style="flex:none;width:10px;height:10px;margin-top:5px;border-radius:3px;background:${e.c}"></span><span style="display:flex;flex-direction:column"><span class="mono" style="font-weight:600;font-size:13px">${esc(e.step)}</span><span class="sub">${esc(e.note)}</span></span></li>`).join('');
+
+  const plugBlock = !isPlug ? '' : `<section aria-label="Pull the plug, step by step" style="border:2px solid #ff7a8666;border-radius:20px;background:#1a0d14;padding:24px;display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center">
+<div style="display:flex;flex-direction:column;gap:6px;flex:1 1 420px"><span class="mono" style="color:#ff9aa3;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase">Pull the plug · step ${plug + 1} of ${PLUG.length}</span><h2 style="font-size:28px">${esc(step.title)}</h2><p style="margin:0;color:#d8d3e6;font-size:16px;line-height:1.5">${esc(step.text)}</p></div>
+<div style="display:flex;gap:10px"><button data-plug="prev" style="min-height:48px;padding:0 20px;border-radius:12px;border:1px solid #ffffff33;background:transparent;font-weight:600">← Back</button><button data-plug="next" style="min-height:48px;padding:0 22px;border-radius:12px;border:0;background:#e0b84a;color:#1a1205;font-weight:600">${plug === PLUG.length - 1 ? 'Start again' : 'Next step →'}</button></div>
+</div>
+<ol style="margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px">${PLUG.map((p, i) => { const cur = i === plug, past = i < plug; return `<li style="display:flex"><button data-step="${i}" ${cur ? 'aria-current="step"' : ''} style="flex:1;min-height:56px;text-align:left;padding:10px 12px;border-radius:10px;border:1px solid ${cur ? '#e0b84a' : '#ffffff22'};background:${cur ? '#e0b84a' : (past ? '#ffffff12' : 'transparent')};color:${cur ? '#1a1205' : (past ? '#f3f1ea' : '#a9a5ba')};font-size:13px;line-height:1.3">${esc(p.short)}</button></li>`; }).join('')}</ol>
+<div class="log">${step.log.map(([t, c]) => `<div style="color:${c}">${esc(t)}</div>`).join('')}</div>
+</section>`;
+
+  const platform = PLATFORM.map((p) => { const t = TONES[p.tone]; const on = plat === p.id; return `<button data-plat="${p.id}" aria-pressed="${on}" style="text-align:left;min-height:150px;border-radius:16px;border:2px solid ${on ? '#f3f1ea' : '#ffffff1f'};background:#ffffff08;padding:18px;display:flex;flex-direction:column;gap:8px"><span style="font:700 18px/1.2 'Space Grotesk',sans-serif">${esc(p.title)}</span><span class="sub" style="font-size:14px;line-height:1.45">${esc(p.text)}</span><span class="chip" style="margin-top:auto;background:${t.bg};color:${t.fg}">${esc(p.chip)}</span></button>`; }).join('');
+
+  const legend = [['#3dcc7a', 'Done'], ['#e0b84a', 'Done, with a catch'], ['#ff7a86', 'Failed or killed'], ['#5ee7ff', 'Skipped on resume'], ['#4a4660', 'Not reached yet']]
+    .map(([c, l]) => `<span><span aria-hidden="true" style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${c};margin-right:6px"></span>${l}</span>`).join('');
+
+  return `
+<header style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px">
+<div style="display:flex;flex-direction:column;gap:12px;flex:1 1 560px"><p class="kick">Night Shift · interactive workflow</p><h1>One night, step by step</h1><p class="sub" style="margin:0;font-size:18px;line-height:1.5;max-width:760px">An AI night crew that works through SonarQube tech debt while the team sleeps. Pick a real run, then click any stage. Every number comes from the runs, logs and messages of Dec 22–23, 2026.</p></div>
+<div role="tablist" aria-label="Choose a run" style="display:flex;flex-wrap:wrap;gap:8px;background:#ffffff0a;border:1px solid #ffffff1f;border-radius:14px;padding:6px">${modes}</div>
+</header>
+<section aria-label="Run summary" class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">${summary}</section>
+<section aria-label="Omega workflow stages" class="card" style="display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:baseline"><h2>The Omega workflow</h2><span class="muted" style="font-size:14px">Future AGI Omega 1.4.2 · checkpoint after every stage · click a stage</span></div>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">${nodes}</div>
+<div class="muted" style="display:flex;flex-wrap:wrap;gap:18px;font-size:13px">${legend}</div>
+</section>
+${plugBlock}
+<div style="display:flex;flex-wrap:wrap;gap:24px;align-items:stretch">
+<section aria-label="Stage details" style="flex:999 1 560px;min-width:0;border:1px solid #ffffff1f;border-radius:20px;background:#ffffff06;padding:28px;display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;flex-direction:column;gap:8px"><span class="mono" style="color:#e0b84a;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase">${esc(d.kicker)}</span><h2 style="font-size:32px;line-height:1.15">${esc(d.title)}</h2><p style="margin:0;color:#d8d3e6;font-size:17px;line-height:1.55">${esc(d.text)}</p></div>
+<div style="display:flex;flex-direction:column;border-top:1px solid #ffffff1c">${facts}</div>${code}
+</section>
+<aside aria-label="Omega memory" class="card" style="flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:14px"><h2 style="font-size:20px">Omega memory</h2><p class="muted" style="margin:0;font-size:14px;line-height:1.5">Hash-chained event log in state/. A restart reads it and continues from the last checkpoint.</p><ol style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px">${events}</ol></aside>
+</div>
+<section aria-label="Platform and schedule" style="display:flex;flex-direction:column;gap:16px">
+<h2>Where it runs, and what it costs</h2>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">${platform}</div>
+<div style="overflow-x:auto;border:1px solid #ffffff1f;border-radius:16px"><table>
+<caption class="muted" style="text-align:left;padding:14px 18px 0;font-size:13px">GitHub Actions scheduled runs (times in IST). Scheduled for 02:00, cron "0 2 * * *" plus hourly backups "0 3-7 * * *".</caption>
+<thead><tr><th scope="col">Run</th><th scope="col">Scheduled</th><th scope="col">Started</th><th scope="col">Result</th></tr></thead>
+<tbody><tr><td>#2 · Dec 22</td><td>02:00</td><td class="late">07:46 (5 h 46 m late)</td><td>Success, ended 13:37</td></tr>
+<tr><td>#3 · Dec 22 backup</td><td>03:00</td><td class="late">queued 08:15, ran ~13:37</td><td>"Publish morning reports" failed</td></tr>
+<tr><td>#4 · Dec 23</td><td>02:00</td><td class="late">06:06 (4 h 6 m late)</td><td>Ran; analysis exit 1, not merge-ready</td></tr></tbody></table></div>
+</section>
+<footer class="muted" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;border-top:1px solid #ffffff1c;padding-top:20px"><span>Nothing is ever auto-merged. A person decides in the morning.</span><span><a href="https://github.com/sb109201/NIGHTSHIFT_AI_AGENT_SONARQUBE">GitHub repo</a> · <a href="/">Morning reports</a></span></footer>`;
+}
+
+function render() {
+  const focused = document.activeElement;
+  const key = focused && ['mode', 'node', 'plat', 'step', 'plug'].map((k) => focused.dataset?.[k] !== undefined ? k + ':' + focused.dataset[k] : '').find(Boolean);
+  app.innerHTML = view();
+  if (key) { const [k, v] = key.split(':'); const el = app.querySelector(`[data-${k}="${v}"]`); if (el) el.focus(); }
+}
+
+app.addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  const ds = b.dataset;
+  if (ds.mode) Object.assign(state, { mode: ds.mode, plat: null, plug: 0 });
+  else if (ds.node) Object.assign(state, { sel: ds.node, plat: null });
+  else if (ds.plat) state.plat = state.plat === ds.plat ? null : ds.plat;
+  else if (ds.step) state.plug = Number(ds.step);
+  else if (ds.plug === 'next') state.plug = state.plug === PLUG.length - 1 ? 0 : state.plug + 1;
+  else if (ds.plug === 'prev') state.plug = Math.max(0, state.plug - 1);
+  render();
+});
+render();
+</script>
+<noscript><p style="color:#f3f1ea;padding:24px">This page needs JavaScript to click through the workflow.</p></noscript>
+</body>
+</html>
