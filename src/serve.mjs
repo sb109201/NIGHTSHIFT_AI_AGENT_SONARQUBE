@@ -42,6 +42,7 @@ a{color:#7CFFB2} li{margin:8px 0} p{color:#b7b3c7}
 <body><main>
 <h1>Night Shift morning reports</h1>
 <p>These are the last reports committed to the repo. This web service does not run a night shift.</p>
+${existsSync(join(ROOT, "morning-voice.m4a")) ? `<p>Voice note</p><audio controls preload="metadata" src="/morning-voice.m4a">This browser cannot play the voice note.</audio>` : ""}
 <ul>${items || "<li>No reports are in this deploy yet.</li>"}</ul>
 </main></body></html>`;
 }

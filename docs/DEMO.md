@@ -44,6 +44,7 @@ Point at, in this order:
 2. The counts: found, picked, fixed with the gate OK, failed, needs a person.
 3. Timeline: the SIGTERM stop and the resume.
 4. Quality gate card: merge-ready is "no" unless the gate says OK.
+5. Voice note on the morning report: press play. Scanner, Fixer, and Reporter each read one line.
 
 Say: "A fix only counts if Tirion changed the file, the quality gate is OK and the issue is closed. Tirion exiting 0 without a change is reported as a failure. A dry run says nothing was edited."
 
