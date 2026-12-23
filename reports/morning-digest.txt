@@ -1,20 +1,21 @@
-Subject: Night Shift live: 0 fixed (gate OK), 1 failed, 0 need a human
+Subject: Night Shift live: 0 fixed (gate OK), 0 failed, 0 need a human
 
-Shift 2026-12-22T02-16-50-184Z. Source: sonarqube:https://sonarcloud.io.
+Shift 2026-12-23T07-22-27-803Z. Source: sonarqube:https://sonarcloud.io.
+Overnight duty: started 2026-12-23T07:22:26.511Z, ended 2026-12-23T13:22:26.516Z (6 hours).
+The shift finished at 2026-12-23T07:22:30.627Z with 0 open SonarQube issues.
 Merge-ready: no. Nothing is auto-merged.
 
 Went wrong or needs a human:
-- Failed: `AaKZLgp6tbCtXUxgI3e8` javascript:S8786 at src/dashboard.mjs:417: Tirion edited the file, but sonar analysis failed (exit 1); not merge-ready
-- Not merge-ready: sonar analysis failed (exit 1)
+- nothing is recorded in the state files
 
 Changes Tirion made (check git diff before merging):
 - none: no edit is recorded in the state files
 
 Issues with no change:
-- javascript:S8786 at src/dashboard.mjs:417 [failed]
-  file: https://github.com/sb109201/NIGHTSHIFT_AI_AGENT_SONARQUBE/blob/main/src/dashboard.mjs#L417
-  SonarQube: https://sonarcloud.io/project/issues?id=sb109201_NIGHTSHIFT_AI_AGENT_SONARQUBE&open=AaKZLgp6tbCtXUxgI3e8
+- none
 
+Delivery: Slack and Discord were sent when the shift report finished. Email digest sent after the duty window ended (HTTP 200).
 Fixes are not committed. GitHub links show the file on main, not the uncommitted change.
-Dashboard: file:///home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-dashboard.html (on the machine that ran the shift)
-Logs: file:///home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/runs
+Dashboard: reports/morning-dashboard.html
+Written report: reports/morning-report.md
+Logs: runs/overnight.log

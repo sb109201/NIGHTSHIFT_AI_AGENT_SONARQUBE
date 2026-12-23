@@ -1,20 +1,6 @@
 {
-  "scannedAt": "2026-12-22T02:16:50.868Z",
+  "scannedAt": "2026-12-23T07:22:28.501Z",
   "source": "sonarqube:https://sonarcloud.io",
   "note": "read open issues for sb109201_NIGHTSHIFT_AI_AGENT_SONARQUBE",
-  "issues": [
-    {
-      "key": "AaKZLgp6tbCtXUxgI3e8",
-      "rule": "javascript:S8786",
-      "severity": "MAJOR",
-      "type": "CODE_SMELL",
-      "file": "src/dashboard.mjs",
-      "line": 417,
-      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
-      "tags": [
-        "performance",
-        "regex"
-      ]
-    }
-  ]
+  "issues": []
 }

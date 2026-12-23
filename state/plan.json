@@ -1,19 +1,5 @@
 {
-  "plannedAt": "2026-12-22T02:16:50.893Z",
-  "picked": [
-    {
-      "key": "AaKZLgp6tbCtXUxgI3e8",
-      "rule": "javascript:S8786",
-      "severity": "MAJOR",
-      "type": "CODE_SMELL",
-      "file": "src/dashboard.mjs",
-      "line": 417,
-      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
-      "tags": [
-        "performance",
-        "regex"
-      ]
-    }
-  ],
+  "plannedAt": "2026-12-23T07:22:28.552Z",
+  "picked": [],
   "skipped": []
 }

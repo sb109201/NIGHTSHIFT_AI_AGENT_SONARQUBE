@@ -1,6 +1,6 @@
-Night Shift 2026-12-22T02-16-50-184Z (live); source: sonarqube:https://sonarcloud.io
-Found 1, picked 1, fixed (gate OK) 0, failed 1, pending gate 0, needs a human 0, dry-run only 0.
+Night Shift 2026-12-23T07-22-27-803Z (live); source: sonarqube:https://sonarcloud.io
+Found 0, picked 0, fixed (gate OK) 0, failed 0, pending gate 0, needs a human 0, dry-run only 0.
 Merge-ready: no. Nothing is auto-merged.
-First problem: Failed: `AaKZLgp6tbCtXUxgI3e8` javascript:S8786 at src/dashboard.mjs:417: Tirion edited the file, but sonar analysis failed (exit 1); not merge-ready
+No failures or open items are recorded in the state files.
 Stops: 0, resumes: 0.
 Details: reports/morning-dashboard.html on the machine that ran the shift.
