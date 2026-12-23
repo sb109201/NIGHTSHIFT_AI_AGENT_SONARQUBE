@@ -1,13 +1,13 @@
-# Free daily 6-hour duty window. GitHub-hosted jobs on a public repo do not need a paid Render cron.
+# Free daily 6-hour duty window. cron-job.org starts this workflow at 02:00 IST with workflow_dispatch,
+# because GitHub schedule can start hours late. The GitHub 02:00 schedule is only a late fallback,
+# and it exits if a full night already started. If the shift process dies, the same job restarts it.
 # Scheduled runs only start after this file is on the default branch (main).
 name: overnight
+run-name: overnight ${{ github.event_name == 'workflow_dispatch' && 'dispatch' || github.event.schedule }}
 
 on:
   schedule:
     - cron: "0 2 * * *"
-      timezone: "Asia/Kolkata"
-    # If the 02:00 job dies, the next hour resumes the unfinished shift from published Omega memory.
-    - cron: "0 3-7 * * *"
       timezone: "Asia/Kolkata"
   workflow_dispatch:
 
@@ -20,20 +20,53 @@ jobs:
       cancel-in-progress: false
     permissions:
       contents: write
+      actions: read
     steps:
+      - name: Skip a second full night
+        id: gate
+        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && github.event.schedule == '0 2 * * *')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          hour="$(TZ=Asia/Kolkata date +%H)"
+          if [ "$hour" -lt 2 ]; then
+            night_start="$(TZ=Asia/Kolkata date -d 'yesterday 02:00' -u +%Y-%m-%dT%H:%M:%SZ)"
+          else
+            night_start="$(TZ=Asia/Kolkata date -d 'today 02:00' -u +%Y-%m-%dT%H:%M:%SZ)"
+          fi
+          runs="$(gh run list --workflow overnight.yml --limit 30 --json databaseId,displayTitle,createdAt)"
+          recent="$(printf '%s' "$runs" | jq --arg since "$night_start" --arg self "$GITHUB_RUN_ID" '
+            [.[]
+              | select((.databaseId | tostring) != $self)
+              | select(.createdAt >= $since)
+              | select(.displayTitle == "overnight dispatch" or .displayTitle == "overnight 0 2 * * *")
+            ] | length')"
+          if [ "$recent" != "0" ]; then
+            echo "A full overnight run already started since ${night_start}; skipping this second start."
+            echo "skip=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "No full overnight run since ${night_start}; this start will run the night."
+            echo "skip=0" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: actions/checkout@v4
+        if: steps.gate.outputs.skip != '1'
         with:
           persist-credentials: true
 
       - uses: actions/setup-node@v4
+        if: steps.gate.outputs.skip != '1'
         with:
           node-version: "22"
           cache: npm
 
       - name: Install dependencies
+        if: steps.gate.outputs.skip != '1'
         run: npm ci --ignore-scripts
 
       - name: Install Tirion CLI
+        if: steps.gate.outputs.skip != '1'
         env:
           # Pin the Linux x86_64 CLI. Bump the version, archive, and SHA-256 together.
           TIRION_VERSION: "0.5.0.983"
@@ -54,6 +87,7 @@ jobs:
           "$HOME/.local/bin/tirion" --version
 
       - name: Configure Tirion for live fixes
+        if: steps.gate.outputs.skip != '1'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
@@ -69,6 +103,7 @@ jobs:
           tirion config validate
 
       - name: Run the six-hour night shift
+        if: steps.gate.outputs.skip != '1'
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
           SONAR_ORGANIZATION: sb109201
@@ -85,26 +120,11 @@ jobs:
           # Stay under GitHub's 6-hour job cap (360 minutes).
           NIGHTSHIFT_FOR_MS: "21000000"
           NIGHTSHIFT_INTERVAL_MS: "600000"
-          NIGHTSHIFT_RESUME_ONLY: ${{ github.event_name == 'schedule' && github.event.schedule != '0 2 * * *' && '1' || '0' }}
+          NIGHTSHIFT_RESUME_ONLY: "0"
         run: |
           set -uo pipefail
           publish_checkpoint() {
-            git add -- reports state runs
-            if git diff --cached --quiet; then
-              return 0
-            fi
-            unexpected="$(git diff --cached --name-only | grep -Ev '^(reports|state|runs)/' || true)"
-            if [ -n "$unexpected" ]; then
-              echo "Refusing to publish files outside reports/, state/, and runs/."
-              printf '%s\n' "$unexpected"
-              return 1
-            fi
-            if git grep --cached -I -E 'hooks\.slack\.com/services/|discord(app)?\.com/api/webhooks/|ghp_[A-Za-z0-9]|github_pat_' -- reports state runs; then
-              echo "Refusing to publish reports that contain a secret."
-              return 1
-            fi
-            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Checkpoint overnight Omega memory."
-            git push origin HEAD:main
+            bash scripts/publish-overnight.sh "Checkpoint overnight Omega memory."
           }
           end=$((SECONDS + 21000))
           code=1
@@ -131,7 +151,7 @@ jobs:
           exit "$code"
 
       - name: Save Tirion edits
-        if: always()
+        if: always() && steps.gate.outputs.skip != '1'
         run: |
           set -euo pipefail
           mkdir -p runs
@@ -139,37 +159,11 @@ jobs:
           git status --short > runs/tirion-fixes.status
 
       - name: Publish morning reports
-        if: always()
-        run: |
-          set -euo pipefail
-          # Commit only the shift outputs. Tirion source edits stay uncommitted.
-          git add -- reports state runs
-          if git diff --cached --quiet; then
-            echo "No morning report changes to publish."
-            exit 0
-          fi
-          unexpected="$(git diff --cached --name-only | grep -Ev '^(reports|state|runs)/' || true)"
-          if [ -n "$unexpected" ]; then
-            echo "Refusing to publish files outside reports/, state/, and runs/."
-            printf '%s\n' "$unexpected"
-            exit 1
-          fi
-          if git grep --cached -I -E 'hooks\.slack\.com/services/|discord(app)?\.com/api/webhooks/|ghp_[A-Za-z0-9]|github_pat_' -- reports state runs; then
-            echo "Refusing to publish reports that contain a secret."
-            exit 1
-          fi
-          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Publish the overnight morning reports."
-          for attempt in 1 2 3; do
-            if git push origin HEAD:main; then
-              exit 0
-            fi
-            git pull --rebase --autostash origin main
-          done
-          echo "Could not push the morning reports to main."
-          exit 1
+        if: always() && steps.gate.outputs.skip != '1'
+        run: bash scripts/publish-overnight.sh "Publish the overnight morning reports."
 
       - name: Upload shift outputs
-        if: always()
+        if: always() && steps.gate.outputs.skip != '1'
         uses: actions/upload-artifact@v4
         with:
           name: nightshift-${{ github.run_id }}

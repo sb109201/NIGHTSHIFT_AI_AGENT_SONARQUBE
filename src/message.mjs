@@ -38,7 +38,9 @@ async function post(channel, url, text) {
       body: JSON.stringify(channel.body(text)),
       signal: AbortSignal.timeout(SEND_TIMEOUT_MS)
     });
-    return { channel: channel.name, ok: response.ok, detail: `HTTP ${response.status}` };
+    // Discord answers a successful webhook with 204. Any 2xx is delivered.
+    const ok = response.status >= 200 && response.status < 300;
+    return { channel: channel.name, ok, detail: ok ? "delivered" : `HTTP ${response.status}` };
   } catch (error) {
     // error.message can contain the URL, so only a fixed description is kept.
     return { channel: channel.name, ok: false, detail: error.name === "TimeoutError" ? "timed out" : "request failed" };
@@ -47,7 +49,7 @@ async function post(channel, url, text) {
 
 function describe(results) {
   if (!results.length) return "";
-  const parts = results.map((r) => (r.ok ? `sent to ${r.channel} (${r.detail})` : `NOT delivered to ${r.channel} (${r.detail})`));
+  const parts = results.map((r) => (r.ok ? `sent to ${r.channel}` : `NOT delivered to ${r.channel} (${r.detail})`));
   return `Chat message ${parts.join("; ")}.`;
 }
 

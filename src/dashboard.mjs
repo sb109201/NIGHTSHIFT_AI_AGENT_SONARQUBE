@@ -179,6 +179,21 @@ function stamp(iso) {
   return `${text.slice(0, 10)} ${text.slice(11, 16)} UTC`;
 }
 
+function logTag(raw) {
+  const open = raw.indexOf("[");
+  const close = open === -1 ? -1 : raw.indexOf("]", open + 1);
+  if (open === -1 || close === -1 || close === open + 1) return "shift";
+  return raw.slice(open + 1, close);
+}
+
+function stripLogPrefix(raw) {
+  const close = raw.indexOf("]");
+  if (close === -1) return raw;
+  let i = close + 1;
+  while (raw[i] === " ") i += 1;
+  return raw.slice(i);
+}
+
 function clock(iso) {
   const text = String(iso ?? "");
   return text.length >= 16 ? text.slice(11, 16) : text;
@@ -443,8 +458,8 @@ function nightLog(model) {
   const lines = [];
   for (const raw of readFileSync(file, "utf8").split("\n")) {
     if (!raw.trim() || raw.includes("checkpoint saved") || raw.includes(ROOT) || raw.includes("state:")) continue;
-    const tag = raw.match(/\[([^\]]+)\]/)?.[1] ?? "shift";
-    let message = clean(raw.replace(/^\S+\s+\[[^\]]+\]\s*/, ""));
+    const tag = logTag(raw);
+    let message = clean(stripLogPrefix(raw));
     if (tag === "reporter") message = "Morning report written from the saved shift.";
     if (!message) continue;
     lines.push({ time: clock(raw), tag, message, href: logHref(tag, message) });

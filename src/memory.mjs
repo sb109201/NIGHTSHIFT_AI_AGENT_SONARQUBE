@@ -77,11 +77,11 @@ export function observe(text, data = {}) {
   });
 }
 
-/** Write the JSON snapshot and the Omega memory record. Resume can use either copy. */
+/** Write the Omega memory record first, then the JSON snapshot. A kill after the JSON appears still leaves memory current. */
 export async function saveProgress(file, value) {
-  writeJson(file, value);
   const slot = slotOf(file);
   if (slot) await remember(slot, value);
+  writeJson(file, value);
 }
 
 /** Prefer the JSON snapshot; if it is gone, restore it from Omega memory. */

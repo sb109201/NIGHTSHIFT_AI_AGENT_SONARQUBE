@@ -34,6 +34,18 @@ export async function isIssueOpen(config, issueKey) {
   return !["CLOSED", "RESOLVED"].includes(issue.status) && issue.resolution !== "FIXED";
 }
 
+/** CI analysis cannot run while Automatic Analysis is on. Turn it off when the token can administer the project. */
+export async function disableAutomaticAnalysis(config) {
+  const { host, token, projectKey } = config.sonar;
+  const res = await fetch(`${host}/api/autoscan/activation`, {
+    method: "POST",
+    headers: { ...authHeaders(token), "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({ projectKey, enable: "false" }),
+    signal: AbortSignal.timeout(30_000)
+  });
+  return { ok: res.ok || res.status === 204, status: res.status };
+}
+
 /** Upload a local analysis with @sonar/scan (uses sonar-project.properties + token). */
 export function runSonarAnalysis(config, analysisCwd) {
   return new Promise((resolve) => {
@@ -109,18 +121,33 @@ export async function settleQualityGate(config, fixes, { analysisCwd, timeoutMs 
     return { merge, fixes };
   }
 
+  try {
+    const autoscan = await disableAutomaticAnalysis(config);
+    log("gate", autoscan.ok
+      ? "Automatic Analysis is off, so the CI quality gate can run"
+      : `could not turn off Automatic Analysis (HTTP ${autoscan.status})`);
+  } catch (error) {
+    log("gate", `could not turn off Automatic Analysis (${error.message})`);
+  }
+
   const analysis = await runSonarAnalysis(config, analysisCwd);
   if (analysis.code !== 0) {
+    const blocked = /Automatic Analysis is enabled/i.test(analysis.out);
+    const note = blocked
+      ? "Tirion edited the file, but SonarQube refused the CI scan because Automatic Analysis is enabled; not merge-ready"
+      : `Tirion edited the file, but sonar analysis failed (exit ${analysis.code}); not merge-ready`;
     for (const f of pending) {
       fixes[f.key] = {
         ...f,
         status: "failed",
-        note: `Tirion edited the file, but sonar analysis failed (exit ${analysis.code}); not merge-ready`,
+        note,
         gateOutput: analysis.out.trim().slice(-500),
         endedAt: new Date().toISOString()
       };
     }
-    merge.note = `sonar analysis failed (exit ${analysis.code})`;
+    merge.note = blocked
+      ? "sonar analysis failed because Automatic Analysis is enabled"
+      : `sonar analysis failed (exit ${analysis.code})`;
     await saveProgress(FILES.mergeReady, merge);
     return { merge, fixes };
   }

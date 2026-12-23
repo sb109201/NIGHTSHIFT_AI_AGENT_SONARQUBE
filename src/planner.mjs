@@ -7,6 +7,7 @@ import { join } from "node:path";
 import { FILES, ROOT } from "./config.mjs";
 import { settleQualityGate } from "./sonar-gate.mjs";
 import { loadProgress, saveProgress } from "./memory.mjs";
+import { restoreShiftOutputs, snapshotShiftOutputs } from "./protect.mjs";
 import { log, sleep } from "./store.mjs";
 
 const TERMINAL = new Set(["fixed", "failed", "needs_human", "dry_run"]);
@@ -53,6 +54,7 @@ const quote = (s) => (/^[\w@%+=:,./-]+$/.test(s) ? s : `'${s.replaceAll("'", "'\
 export function fixPrompt(issue) {
   return `Fix this SonarQube issue. Rule ${issue.rule} (${issue.severity} ${issue.type}) in ${issue.file} at line ${issue.line}: ${issue.message} ` +
     "Make the smallest local change that resolves it. Do not change behaviour or public API, do not touch other files, do not commit. " +
+    "Do not restore, reset, checkout, or edit runs/, state/, or reports/. " +
     "Reply with one line saying what you changed.";
 }
 
@@ -132,7 +134,13 @@ export async function runFixes(config) {
       await save();
       log("planner", `${issue.key}: running ${command}`);
       const hashBefore = fileHash(issue.file);
-      const result = await runTirion(config, issue);
+      const snapshot = snapshotShiftOutputs();
+      let result;
+      try {
+        result = await runTirion(config, issue);
+      } finally {
+        restoreShiftOutputs(snapshot);
+      }
       const changed = fileHash(issue.file) !== hashBefore;
       if (result.code === 0 && changed) {
         fixes[issue.key] = {
