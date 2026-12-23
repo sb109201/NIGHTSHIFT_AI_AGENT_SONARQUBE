@@ -35,13 +35,13 @@
             "report",
             "final"
           ],
-          "endedAt": "2026-12-22T02:20:17.409Z",
+          "endedAt": "2026-12-23T00:44:14.705Z",
           "lastStatus": "succeeded"
         }
       },
       "id": "mem_adf73017-0ec3-419f-abef-1ed3442126be",
       "createdAt": "2026-12-22T02:16:50.186Z",
-      "updatedAt": "2026-12-22T02:20:17.411Z"
+      "updatedAt": "2026-12-23T00:44:14.707Z"
     },
     {
       "scope": "workspace",
@@ -56,12 +56,12 @@
       "metadata": {
         "slot": "checkpoint",
         "payload": {
-          "workflowRunId": "workflow_run_5de8c778-caba-4127-bee9-338c804f40a2",
+          "workflowRunId": "workflow_run_ee32277f-302d-4a37-bc27-684c683a0596",
           "checkpoint": {
-            "id": "workflow_checkpoint_996de018-cd2b-42b3-9478-96636199f695",
+            "id": "workflow_checkpoint_20f49b9a-de69-4a16-b402-6bd1e142f5a9",
             "phase": "finished",
             "superstep": 5,
-            "createdAt": "2026-12-22T02:20:17.400Z",
+            "createdAt": "2026-12-23T00:44:14.693Z",
             "completedNodeIds": [
               "input",
               "scan",
@@ -88,14 +88,14 @@
             "nextNodeIds": [],
             "state": {
               "input": {
-                "shiftId": "2026-12-22T02-16-50-184Z"
+                "shiftId": "2026-12-23T00-37-17-711Z"
               },
               "nodes": {
                 "input": {
-                  "shiftId": "2026-12-22T02-16-50-184Z"
+                  "shiftId": "2026-12-23T00-37-17-711Z"
                 },
                 "scan": {
-                  "id": "tool_call_67aa3c48-f4b5-4022-956b-403c2810c6ef",
+                  "id": "tool_call_b0fdd8ee-190b-4fb8-a5bc-87b1de2600d9",
                   "name": "scanner",
                   "ok": true,
                   "content": {
@@ -104,11 +104,11 @@
                     "reused": false
                   },
                   "metadata": {
-                    "durationMs": 523
+                    "durationMs": 834
                   }
                 },
                 "plan": {
-                  "id": "tool_call_994be440-f11e-4d70-be9d-22d430291d32",
+                  "id": "tool_call_650eee2d-f1af-42b5-8994-d0b29be85814",
                   "name": "fixer_plan",
                   "ok": true,
                   "content": {
@@ -117,11 +117,11 @@
                     "reused": false
                   },
                   "metadata": {
-                    "durationMs": 7
+                    "durationMs": 10
                   }
                 },
                 "fix": {
-                  "id": "tool_call_44777d22-ff6b-49e1-845e-0b3756d85260",
+                  "id": "tool_call_7a4969ea-763e-4b11-b064-6461b30a4835",
                   "name": "fixer_fix",
                   "ok": true,
                   "content": {
@@ -131,11 +131,11 @@
                     }
                   },
                   "metadata": {
-                    "durationMs": 206132
+                    "durationMs": 414619
                   }
                 },
                 "report": {
-                  "id": "tool_call_28140db5-6977-4b9e-81a8-664d79339399",
+                  "id": "tool_call_1dbf456b-05a9-48ea-b719-bde1afb23eca",
                   "name": "report",
                   "ok": true,
                   "content": {
@@ -146,7 +146,7 @@
                     "needsHuman": 0
                   },
                   "metadata": {
-                    "durationMs": 326
+                    "durationMs": 416
                   }
                 },
                 "final": {
@@ -163,13 +163,13 @@
                   "kind": "input",
                   "status": "succeeded",
                   "superstep": 0,
-                  "startedAt": "2026-12-22T02:16:50.279Z",
-                  "endedAt": "2026-12-22T02:16:50.282Z",
+                  "startedAt": "2026-12-23T00:37:18.224Z",
+                  "endedAt": "2026-12-23T00:37:18.226Z",
                   "input": {
-                    "shiftId": "2026-12-22T02-16-50-184Z"
+                    "shiftId": "2026-12-23T00-37-17-711Z"
                   },
                   "output": {
-                    "shiftId": "2026-12-22T02-16-50-184Z"
+                    "shiftId": "2026-12-23T00-37-17-711Z"
                   }
                 },
                 {
@@ -177,13 +177,13 @@
                   "kind": "tool",
                   "status": "succeeded",
                   "superstep": 1,
-                  "startedAt": "2026-12-22T02:16:50.353Z",
-                  "endedAt": "2026-12-22T02:16:50.878Z",
+                  "startedAt": "2026-12-23T00:37:18.747Z",
+                  "endedAt": "2026-12-23T00:37:19.584Z",
                   "input": {
-                    "shiftId": "2026-12-22T02-16-50-184Z"
+                    "shiftId": "2026-12-23T00-37-17-711Z"
                   },
                   "output": {
-                    "id": "tool_call_67aa3c48-f4b5-4022-956b-403c2810c6ef",
+                    "id": "tool_call_b0fdd8ee-190b-4fb8-a5bc-87b1de2600d9",
                     "name": "scanner",
                     "ok": true,
                     "content": {
@@ -192,11 +192,11 @@
                       "reused": false
                     },
                     "metadata": {
-                      "durationMs": 523
+                      "durationMs": 834
                     }
                   },
                   "toolResult": {
-                    "id": "tool_call_67aa3c48-f4b5-4022-956b-403c2810c6ef",
+                    "id": "tool_call_b0fdd8ee-190b-4fb8-a5bc-87b1de2600d9",
                     "name": "scanner",
                     "ok": true,
                     "content": {
@@ -205,7 +205,7 @@
                       "reused": false
                     },
                     "metadata": {
-                      "durationMs": 523
+                      "durationMs": 834
                     }
                   }
                 },
@@ -214,10 +214,10 @@
                   "kind": "tool",
                   "status": "succeeded",
                   "superstep": 2,
-                  "startedAt": "2026-12-22T02:16:50.890Z",
-                  "endedAt": "2026-12-22T02:16:50.897Z",
+                  "startedAt": "2026-12-23T00:37:19.598Z",
+                  "endedAt": "2026-12-23T00:37:19.608Z",
                   "input": {
-                    "id": "tool_call_67aa3c48-f4b5-4022-956b-403c2810c6ef",
+                    "id": "tool_call_b0fdd8ee-190b-4fb8-a5bc-87b1de2600d9",
                     "name": "scanner",
                     "ok": true,
                     "content": {
@@ -226,11 +226,11 @@
                       "reused": false
                     },
                     "metadata": {
-                      "durationMs": 523
+                      "durationMs": 834
                     }
                   },
                   "output": {
-                    "id": "tool_call_994be440-f11e-4d70-be9d-22d430291d32",
+                    "id": "tool_call_650eee2d-f1af-42b5-8994-d0b29be85814",
                     "name": "fixer_plan",
                     "ok": true,
                     "content": {
@@ -239,11 +239,11 @@
                       "reused": false
                     },
                     "metadata": {
-                      "durationMs": 7
+                      "durationMs": 10
                     }
                   },
                   "toolResult": {
-                    "id": "tool_call_994be440-f11e-4d70-be9d-22d430291d32",
+                    "id": "tool_call_650eee2d-f1af-42b5-8994-d0b29be85814",
                     "name": "fixer_plan",
                     "ok": true,
                     "content": {
@@ -252,7 +252,7 @@
                       "reused": false
                     },
                     "metadata": {
-                      "durationMs": 7
+                      "durationMs": 10
                     }
                   }
                 },
@@ -261,10 +261,10 @@
                   "kind": "tool",
                   "status": "succeeded",
                   "superstep": 3,
-                  "startedAt": "2026-12-22T02:16:50.909Z",
-                  "endedAt": "2026-12-22T02:20:17.042Z",
+                  "startedAt": "2026-12-23T00:37:19.619Z",
+                  "endedAt": "2026-12-23T00:44:14.239Z",
                   "input": {
-                    "id": "tool_call_994be440-f11e-4d70-be9d-22d430291d32",
+                    "id": "tool_call_650eee2d-f1af-42b5-8994-d0b29be85814",
                     "name": "fixer_plan",
                     "ok": true,
                     "content": {
@@ -273,11 +273,11 @@
                       "reused": false
                     },
                     "metadata": {
-                      "durationMs": 7
+                      "durationMs": 10
                     }
                   },
                   "output": {
-                    "id": "tool_call_44777d22-ff6b-49e1-845e-0b3756d85260",
+                    "id": "tool_call_7a4969ea-763e-4b11-b064-6461b30a4835",
                     "name": "fixer_fix",
                     "ok": true,
                     "content": {
@@ -287,11 +287,11 @@
                       }
                     },
                     "metadata": {
-                      "durationMs": 206132
+                      "durationMs": 414619
                     }
                   },
                   "toolResult": {
-                    "id": "tool_call_44777d22-ff6b-49e1-845e-0b3756d85260",
+                    "id": "tool_call_7a4969ea-763e-4b11-b064-6461b30a4835",
                     "name": "fixer_fix",
                     "ok": true,
                     "content": {
@@ -301,7 +301,7 @@
                       }
                     },
                     "metadata": {
-                      "durationMs": 206132
+                      "durationMs": 414619
                     }
                   }
                 },
@@ -310,10 +310,10 @@
                   "kind": "tool",
                   "status": "succeeded",
                   "superstep": 4,
-                  "startedAt": "2026-12-22T02:20:17.052Z",
-                  "endedAt": "2026-12-22T02:20:17.379Z",
+                  "startedAt": "2026-12-23T00:44:14.252Z",
+                  "endedAt": "2026-12-23T00:44:14.668Z",
                   "input": {
-                    "id": "tool_call_44777d22-ff6b-49e1-845e-0b3756d85260",
+                    "id": "tool_call_7a4969ea-763e-4b11-b064-6461b30a4835",
                     "name": "fixer_fix",
                     "ok": true,
                     "content": {
@@ -323,11 +323,11 @@
                       }
                     },
                     "metadata": {
-                      "durationMs": 206132
+                      "durationMs": 414619
                     }
                   },
                   "output": {
-                    "id": "tool_call_28140db5-6977-4b9e-81a8-664d79339399",
+                    "id": "tool_call_1dbf456b-05a9-48ea-b719-bde1afb23eca",
                     "name": "report",
                     "ok": true,
                     "content": {
@@ -338,11 +338,11 @@
                       "needsHuman": 0
                     },
                     "metadata": {
-                      "durationMs": 326
+                      "durationMs": 416
                     }
                   },
                   "toolResult": {
-                    "id": "tool_call_28140db5-6977-4b9e-81a8-664d79339399",
+                    "id": "tool_call_1dbf456b-05a9-48ea-b719-bde1afb23eca",
                     "name": "report",
                     "ok": true,
                     "content": {
@@ -353,7 +353,7 @@
                       "needsHuman": 0
                     },
                     "metadata": {
-                      "durationMs": 326
+                      "durationMs": 416
                     }
                   }
                 },
@@ -362,8 +362,8 @@
                   "kind": "output",
                   "status": "succeeded",
                   "superstep": 5,
-                  "startedAt": "2026-12-22T02:20:17.389Z",
-                  "endedAt": "2026-12-22T02:20:17.390Z",
+                  "startedAt": "2026-12-23T00:44:14.681Z",
+                  "endedAt": "2026-12-23T00:44:14.682Z",
                   "input": {
                     "report": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-report.md",
                     "dashboard": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-dashboard.html",
@@ -387,7 +387,7 @@
       },
       "id": "mem_6b283666-57a7-45c0-8100-ca0527cd2d17",
       "createdAt": "2026-12-22T02:16:50.283Z",
-      "updatedAt": "2026-12-22T02:20:17.402Z"
+      "updatedAt": "2026-12-23T00:44:14.695Z"
     },
     {
       "scope": "workspace",
@@ -482,19 +482,19 @@
             "line": 417,
             "command": "tirion -C /home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE --prompt 'Fix this SonarQube issue. Rule javascript:S8786 (MAJOR CODE_SMELL) in src/dashboard.mjs at line 417: Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking. Make the smallest local change that resolves it. Do not change behaviour or public API, do not touch other files, do not commit. Reply with one line saying what you changed.' --mode build --access workspace --format text",
             "attempts": 1,
-            "startedAt": "2026-12-22T02:16:50.920Z",
+            "startedAt": "2026-12-23T00:37:19.632Z",
             "status": "failed",
             "exitCode": 0,
             "note": "Tirion edited the file, but sonar analysis failed (exit 1); not merge-ready",
-            "tirionOutput": ")?.[1] ?? \"shift\"; const dt = performance.now() - t0; console.log({ len: c.length, tag: a, ms: dt.toFixed(3) }); } '\nExcluded `[` from the negated character class in the tag-matching regex at line 417 of `src/dashboard.mjs` (`/\\[([^[\\]]+)\\]/` instead of `/\\[([^\\]]+)\\]/`) to eliminate super-linear backtracking while preserving tag extraction behavior.\ntirion: completed in 3m 17s, 15 tool calls, 4 files, gemini-4-hydrogen, 235,882 input and 5,851 output tokens, $0.17, session sess_f1e10fb25a6b5b19",
-            "gateOutput": "ain, type: long\n[INFO]  ScannerEngine: Create analysis (done) | time=462ms\n[INFO]  ScannerEngine: Load quality profiles\n[INFO]  ScannerEngine: Load quality profiles (done) | time=353ms\n[INFO]  ScannerEngine: Load active rules\n[INFO]  ScannerEngine: Load active rules (done) | time=499ms\n[ERROR] ScannerEngine: You are running CI analysis while Automatic Analysis is enabled. Please consider disabling one or the other.\n[ERROR] Bootstrapper: An error occurred: Error: Scanner engine failed with code 1",
-            "endedAt": "2026-12-22T02:20:16.975Z"
+            "tirionOutput": "ly `src/dashboard.mjs` modified) passed after restoring `runs/` and `state/`. In `npm test`, `scripts/pull-the-plug.mjs`, `scripts/platform-test.mjs`, and `scripts/solved-test.mjs` passed, while `scripts/crash-restart-test.mjs` failed on the unrelated Omega memory resume check (`FAIL finished fix restored from Omega memory was not redone`).\ntirion: completed in 6m 45s, 15 tool calls, 2 failed, 3 files, gemini-4-hydrogen, 322,553 input and 7,526 output tokens, $0.28, session sess_85e4e6d73182fb45",
+            "gateOutput": "ain, type: long\n[INFO]  ScannerEngine: Create analysis (done) | time=536ms\n[INFO]  ScannerEngine: Load quality profiles\n[INFO]  ScannerEngine: Load quality profiles (done) | time=365ms\n[INFO]  ScannerEngine: Load active rules\n[INFO]  ScannerEngine: Load active rules (done) | time=459ms\n[ERROR] ScannerEngine: You are running CI analysis while Automatic Analysis is enabled. Please consider disabling one or the other.\n[ERROR] Bootstrapper: An error occurred: Error: Scanner engine failed with code 1",
+            "endedAt": "2026-12-23T00:44:14.098Z"
           }
         }
       },
       "id": "mem_2e1e35cd-62fa-46dd-8525-8d4df305a493",
       "createdAt": "2026-12-22T02:16:50.921Z",
-      "updatedAt": "2026-12-22T02:20:17.040Z"
+      "updatedAt": "2026-12-23T00:44:14.236Z"
     },
     {
       "scope": "workspace",
@@ -509,7 +509,7 @@
       "metadata": {
         "slot": "mergeReady",
         "payload": {
-          "checkedAt": "2026-12-22T02:20:08.459Z",
+          "checkedAt": "2026-12-23T00:44:05.304Z",
           "ready": false,
           "gate": null,
           "note": "sonar analysis failed (exit 1)",
@@ -518,7 +518,7 @@
       },
       "id": "mem_c1317f02-2a4d-4f8d-9f12-b0b68abb022c",
       "createdAt": "2026-12-22T02:20:16.975Z",
-      "updatedAt": "2026-12-22T02:20:16.975Z"
+      "updatedAt": "2026-12-23T00:44:14.100Z"
     }
   ],
   "blocks": [],
@@ -5375,6 +5375,3184 @@
               "final"
             ],
             "endedAt": "2026-12-22T02:20:17.409Z",
+            "lastStatus": "succeeded"
+          }
+        }
+      }
+    },
+    {
+      "id": "memop_e653ebb4-d48c-4098-a54c-33b92b61527e",
+      "kind": "record.update",
+      "createdAt": "2026-12-23T00:44:05.300Z",
+      "memoryId": "mem_2e1e35cd-62fa-46dd-8525-8d4df305a493",
+      "before": {
+        "id": "mem_2e1e35cd-62fa-46dd-8525-8d4df305a493",
+        "kind": "working",
+        "scope": "workspace",
+        "workspaceId": "nightshift",
+        "content": "nightshift fixes",
+        "tags": [
+          "nightshift",
+          "slot:fixes"
+        ],
+        "importance": 1,
+        "createdAt": "2026-12-22T02:16:50.921Z",
+        "updatedAt": "2026-12-22T02:20:17.040Z",
+        "metadata": {
+          "slot": "fixes",
+          "payload": {
+            "AaKZLgp6tbCtXUxgI3e8": {
+              "key": "AaKZLgp6tbCtXUxgI3e8",
+              "rule": "javascript:S8786",
+              "file": "src/dashboard.mjs",
+              "line": 417,
+              "command": "tirion -C /home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE --prompt 'Fix this SonarQube issue. Rule javascript:S8786 (MAJOR CODE_SMELL) in src/dashboard.mjs at line 417: Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking. Make the smallest local change that resolves it. Do not change behaviour or public API, do not touch other files, do not commit. Reply with one line saying what you changed.' --mode build --access workspace --format text",
+              "attempts": 1,
+              "startedAt": "2026-12-22T02:16:50.920Z",
+              "status": "failed",
+              "exitCode": 0,
+              "note": "Tirion edited the file, but sonar analysis failed (exit 1); not merge-ready",
+              "tirionOutput": ")?.[1] ?? \"shift\"; const dt = performance.now() - t0; console.log({ len: c.length, tag: a, ms: dt.toFixed(3) }); } '\nExcluded `[` from the negated character class in the tag-matching regex at line 417 of `src/dashboard.mjs` (`/\\[([^[\\]]+)\\]/` instead of `/\\[([^\\]]+)\\]/`) to eliminate super-linear backtracking while preserving tag extraction behavior.\ntirion: completed in 3m 17s, 15 tool calls, 4 files, gemini-4-hydrogen, 235,882 input and 5,851 output tokens, $0.17, session sess_f1e10fb25a6b5b19",
+              "gateOutput": "ain, type: long\n[INFO]  ScannerEngine: Create analysis (done) | time=462ms\n[INFO]  ScannerEngine: Load quality profiles\n[INFO]  ScannerEngine: Load quality profiles (done) | time=353ms\n[INFO]  ScannerEngine: Load active rules\n[INFO]  ScannerEngine: Load active rules (done) | time=499ms\n[ERROR] ScannerEngine: You are running CI analysis while Automatic Analysis is enabled. Please consider disabling one or the other.\n[ERROR] Bootstrapper: An error occurred: Error: Scanner engine failed with code 1",
+              "endedAt": "2026-12-22T02:20:16.975Z"
+            }
+          }
+        }
+      },
+      "after": {
+        "id": "mem_2e1e35cd-62fa-46dd-8525-8d4df305a493",
+        "kind": "working",
+        "scope": "workspace",
+        "workspaceId": "nightshift",
+        "content": "nightshift fixes",
+        "tags": [
+          "nightshift",
+          "slot:fixes"
+        ],
+        "importance": 1,
+        "createdAt": "2026-12-22T02:16:50.921Z",
+        "updatedAt": "2026-12-23T00:44:05.207Z",
+        "metadata": {
+          "slot": "fixes",
+          "payload": {
+            "AaKZLgp6tbCtXUxgI3e8": {
+              "key": "AaKZLgp6tbCtXUxgI3e8",
+              "rule": "javascript:S8786",
+              "file": "src/dashboard.mjs",
+              "line": 417,
+              "command": "tirion -C /home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE --prompt 'Fix this SonarQube issue. Rule javascript:S8786 (MAJOR CODE_SMELL) in src/dashboard.mjs at line 417: Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking. Make the smallest local change that resolves it. Do not change behaviour or public API, do not touch other files, do not commit. Reply with one line saying what you changed.' --mode build --access workspace --format text",
+              "attempts": 1,
+              "startedAt": "2026-12-23T00:37:19.632Z",
+              "status": "edited_pending_gate",
+              "exitCode": 0,
+              "note": "Tirion edited the file; waiting for SonarQube quality gate before merge-ready",
+              "tirionOutput": "ly `src/dashboard.mjs` modified) passed after restoring `runs/` and `state/`. In `npm test`, `scripts/pull-the-plug.mjs`, `scripts/platform-test.mjs`, and `scripts/solved-test.mjs` passed, while `scripts/crash-restart-test.mjs` failed on the unrelated Omega memory resume check (`FAIL finished fix restored from Omega memory was not redone`).\ntirion: completed in 6m 45s, 15 tool calls, 2 failed, 3 files, gemini-4-hydrogen, 322,553 input and 7,526 output tokens, $0.28, session sess_85e4e6d73182fb45"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "memop_004f20e1-6911-4adf-a802-fe6cfd702bd3",
+      "kind": "record.update",
+      "createdAt": "2026-12-23T00:44:14.170Z",
+      "memoryId": "mem_c1317f02-2a4d-4f8d-9f12-b0b68abb022c",
+      "before": {
+        "id": "mem_c1317f02-2a4d-4f8d-9f12-b0b68abb022c",
+        "kind": "working",
+        "scope": "workspace",
+        "workspaceId": "nightshift",
+        "content": "nightshift mergeReady",
+        "tags": [
+          "nightshift",
+          "slot:mergeReady"
+        ],
+        "importance": 1,
+        "createdAt": "2026-12-22T02:20:16.975Z",
+        "updatedAt": "2026-12-22T02:20:16.975Z",
+        "metadata": {
+          "slot": "mergeReady",
+          "payload": {
+            "checkedAt": "2026-12-22T02:20:08.459Z",
+            "ready": false,
+            "gate": null,
+            "note": "sonar analysis failed (exit 1)",
+            "allowedKeys": []
+          }
+        }
+      },
+      "after": {
+        "id": "mem_c1317f02-2a4d-4f8d-9f12-b0b68abb022c",
+        "kind": "working",
+        "scope": "workspace",
+        "workspaceId": "nightshift",
+        "content": "nightshift mergeReady",
+        "tags": [
+          "nightshift",
+          "slot:mergeReady"
+        ],
+        "importance": 1,
+        "createdAt": "2026-12-22T02:20:16.975Z",
+        "updatedAt": "2026-12-23T00:44:14.100Z",
+        "metadata": {
+          "slot": "mergeReady",
+          "payload": {
+            "checkedAt": "2026-12-23T00:44:05.304Z",
+            "ready": false,
+            "gate": null,
+            "note": "sonar analysis failed (exit 1)",
+            "allowedKeys": []
+          }
+        }
+      }
+    },
+    {
+      "id": "memop_67a59fba-0d4e-453f-9031-dd3a5839424c",
+      "kind": "record.update",
+      "createdAt": "2026-12-23T00:44:14.237Z",
+      "memoryId": "mem_2e1e35cd-62fa-46dd-8525-8d4df305a493",
+      "before": {
+        "id": "mem_2e1e35cd-62fa-46dd-8525-8d4df305a493",
+        "kind": "working",
+        "scope": "workspace",
+        "workspaceId": "nightshift",
+        "content": "nightshift fixes",
+        "tags": [
+          "nightshift",
+          "slot:fixes"
+        ],
+        "importance": 1,
+        "createdAt": "2026-12-22T02:16:50.921Z",
+        "updatedAt": "2026-12-23T00:44:05.207Z",
+        "metadata": {
+          "slot": "fixes",
+          "payload": {
+            "AaKZLgp6tbCtXUxgI3e8": {
+              "key": "AaKZLgp6tbCtXUxgI3e8",
+              "rule": "javascript:S8786",
+              "file": "src/dashboard.mjs",
+              "line": 417,
+              "command": "tirion -C /home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE --prompt 'Fix this SonarQube issue. Rule javascript:S8786 (MAJOR CODE_SMELL) in src/dashboard.mjs at line 417: Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking. Make the smallest local change that resolves it. Do not change behaviour or public API, do not touch other files, do not commit. Reply with one line saying what you changed.' --mode build --access workspace --format text",
+              "attempts": 1,
+              "startedAt": "2026-12-23T00:37:19.632Z",
+              "status": "edited_pending_gate",
+              "exitCode": 0,
+              "note": "Tirion edited the file; waiting for SonarQube quality gate before merge-ready",
+              "tirionOutput": "ly `src/dashboard.mjs` modified) passed after restoring `runs/` and `state/`. In `npm test`, `scripts/pull-the-plug.mjs`, `scripts/platform-test.mjs`, and `scripts/solved-test.mjs` passed, while `scripts/crash-restart-test.mjs` failed on the unrelated Omega memory resume check (`FAIL finished fix restored from Omega memory was not redone`).\ntirion: completed in 6m 45s, 15 tool calls, 2 failed, 3 files, gemini-4-hydrogen, 322,553 input and 7,526 output tokens, $0.28, session sess_85e4e6d73182fb45"
+            }
+          }
+        }
+      },
+      "after": {
+        "id": "mem_2e1e35cd-62fa-46dd-8525-8d4df305a493",
+        "kind": "working",
+        "scope": "workspace",
+        "workspaceId": "nightshift",
+        "content": "nightshift fixes",
+        "tags": [
+          "nightshift",
+          "slot:fixes"
+        ],
+        "importance": 1,
+        "createdAt": "2026-12-22T02:16:50.921Z",
+        "updatedAt": "2026-12-23T00:44:14.236Z",
+        "metadata": {
+          "slot": "fixes",
+          "payload": {
+            "AaKZLgp6tbCtXUxgI3e8": {
+              "key": "AaKZLgp6tbCtXUxgI3e8",
+              "rule": "javascript:S8786",
+              "file": "src/dashboard.mjs",
+              "line": 417,
+              "command": "tirion -C /home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE --prompt 'Fix this SonarQube issue. Rule javascript:S8786 (MAJOR CODE_SMELL) in src/dashboard.mjs at line 417: Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking. Make the smallest local change that resolves it. Do not change behaviour or public API, do not touch other files, do not commit. Reply with one line saying what you changed.' --mode build --access workspace --format text",
+              "attempts": 1,
+              "startedAt": "2026-12-23T00:37:19.632Z",
+              "status": "failed",
+              "exitCode": 0,
+              "note": "Tirion edited the file, but sonar analysis failed (exit 1); not merge-ready",
+              "tirionOutput": "ly `src/dashboard.mjs` modified) passed after restoring `runs/` and `state/`. In `npm test`, `scripts/pull-the-plug.mjs`, `scripts/platform-test.mjs`, and `scripts/solved-test.mjs` passed, while `scripts/crash-restart-test.mjs` failed on the unrelated Omega memory resume check (`FAIL finished fix restored from Omega memory was not redone`).\ntirion: completed in 6m 45s, 15 tool calls, 2 failed, 3 files, gemini-4-hydrogen, 322,553 input and 7,526 output tokens, $0.28, session sess_85e4e6d73182fb45",
+              "gateOutput": "ain, type: long\n[INFO]  ScannerEngine: Create analysis (done) | time=536ms\n[INFO]  ScannerEngine: Load quality profiles\n[INFO]  ScannerEngine: Load quality profiles (done) | time=365ms\n[INFO]  ScannerEngine: Load active rules\n[INFO]  ScannerEngine: Load active rules (done) | time=459ms\n[ERROR] ScannerEngine: You are running CI analysis while Automatic Analysis is enabled. Please consider disabling one or the other.\n[ERROR] Bootstrapper: An error occurred: Error: Scanner engine failed with code 1",
+              "endedAt": "2026-12-23T00:44:14.098Z"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "memop_13271cb8-9b29-4dc9-b6b1-42c34578ec4b",
+      "kind": "record.update",
+      "createdAt": "2026-12-23T00:44:14.243Z",
+      "memoryId": "mem_6b283666-57a7-45c0-8100-ca0527cd2d17",
+      "before": {
+        "id": "mem_6b283666-57a7-45c0-8100-ca0527cd2d17",
+        "kind": "working",
+        "scope": "workspace",
+        "workspaceId": "nightshift",
+        "content": "nightshift checkpoint",
+        "tags": [
+          "nightshift",
+          "slot:checkpoint"
+        ],
+        "importance": 1,
+        "createdAt": "2026-12-22T02:16:50.283Z",
+        "updatedAt": "2026-12-22T02:20:17.402Z",
+        "metadata": {
+          "slot": "checkpoint",
+          "payload": {
+            "workflowRunId": "workflow_run_5de8c778-caba-4127-bee9-338c804f40a2",
+            "checkpoint": {
+              "id": "workflow_checkpoint_996de018-cd2b-42b3-9478-96636199f695",
+              "phase": "finished",
+              "superstep": 5,
+              "createdAt": "2026-12-22T02:20:17.400Z",
+              "completedNodeIds": [
+                "input",
+                "scan",
+                "plan",
+                "fix",
+                "report",
+                "final"
+              ],
+              "scheduledNodeIds": [
+                "input",
+                "scan",
+                "plan",
+                "fix",
+                "report",
+                "final"
+              ],
+              "matchedEdgeIds": [
+                "input-scan",
+                "scan-plan",
+                "plan-fix",
+                "fix-report",
+                "report-final"
+              ],
+              "nextNodeIds": [],
+              "state": {
+                "input": {
+                  "shiftId": "2026-12-22T02-16-50-184Z"
+                },
+                "nodes": {
+                  "input": {
+                    "shiftId": "2026-12-22T02-16-50-184Z"
+                  },
+                  "scan": {
+                    "id": "tool_call_67aa3c48-f4b5-4022-956b-403c2810c6ef",
+                    "name": "scanner",
+                    "ok": true,
+                    "content": {
+                      "source": "sonarqube:https://sonarcloud.io",
+                      "count": 1,
+                      "reused": false
+                    },
+                    "metadata": {
+                      "durationMs": 523
+                    }
+                  },
+                  "plan": {
+                    "id": "tool_call_994be440-f11e-4d70-be9d-22d430291d32",
+                    "name": "fixer_plan",
+                    "ok": true,
+                    "content": {
+                      "picked": 1,
+                      "skipped": 0,
+                      "reused": false
+                    },
+                    "metadata": {
+                      "durationMs": 7
+                    }
+                  },
+                  "fix": {
+                    "id": "tool_call_44777d22-ff6b-49e1-845e-0b3756d85260",
+                    "name": "fixer_fix",
+                    "ok": true,
+                    "content": {
+                      "handled": 1,
+                      "counts": {
+                        "failed": 1
+                      }
+                    },
+                    "metadata": {
+                      "durationMs": 206132
+                    }
+                  },
+                  "report": {
+                    "id": "tool_call_28140db5-6977-4b9e-81a8-664d79339399",
+                    "name": "report",
+                    "ok": true,
+                    "content": {
+                      "report": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-report.md",
+                      "dashboard": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-dashboard.html",
+                      "fixed": 0,
+                      "failed": 1,
+                      "needsHuman": 0
+                    },
+                    "metadata": {
+                      "durationMs": 326
+                    }
+                  },
+                  "final": {
+                    "report": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-report.md",
+                    "dashboard": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-dashboard.html",
+                    "fixed": 0,
+                    "failed": 1,
+                    "needsHuman": 0
+                  }
+                },
+                "steps": [
+                  {
+                    "nodeId": "input",
+                    "kind": "input",
+                    "status": "succeeded",
+                    "superstep": 0,
+                    "startedAt": "2026-12-22T02:16:50.279Z",
+                    "endedAt": "2026-12-22T02:16:50.282Z",
+                    "input": {
+                      "shiftId": "2026-12-22T02-16-50-184Z"
+                    },
+                    "output": {
+                      "shiftId": "2026-12-22T02-16-50-184Z"
+                    }
+                  },
+                  {
+                    "nodeId": "scan",
+                    "kind": "tool",
+                    "status": "succeeded",
+                    "superstep": 1,
+                    "startedAt": "2026-12-22T02:16:50.353Z",
+                    "endedAt": "2026-12-22T02:16:50.878Z",
+                    "input": {
+                      "shiftId": "2026-12-22T02-16-50-184Z"
+                    },
+                    "output": {
+                      "id": "tool_call_67aa3c48-f4b5-4022-956b-403c2810c6ef",
+                      "name": "scanner",
+                      "ok": true,
+                      "content": {
+                        "source": "sonarqube:https://sonarcloud.io",
+                        "count": 1,
+                        "reused": false
+                      },
+                      "metadata": {
+                        "durationMs": 523
+                      }
+                    },
+                    "toolResult": {
+                      "id": "tool_call_67aa3c48-f4b5-4022-956b-403c2810c6ef",
+                      "name": "scanner",
+                      "ok": true,
+                      "content": {
+                        "source": "sonarqube:https://sonarcloud.io",
+                        "count": 1,
+                        "reused": false
+                      },
+                      "metadata": {
+                        "durationMs": 523
+                      }
+                    }
+                  },
+                  {
+                    "nodeId": "plan",
+                    "kind": "tool",
+                    "status": "succeeded",
+                    "superstep": 2,
+                    "startedAt": "2026-12-22T02:16:50.890Z",
+                    "endedAt": "2026-12-22T02:16:50.897Z",
+                    "input": {
+                      "id": "tool_call_67aa3c48-f4b5-4022-956b-403c2810c6ef",
+                      "name": "scanner",
+                      "ok": true,
+                      "content": {
+                        "source": "sonarqube:https://sonarcloud.io",
+                        "count": 1,
+                        "reused": false
+                      },
+                      "metadata": {
+                        "durationMs": 523
+                      }
+                    },
+                    "output": {
+                      "id": "tool_call_994be440-f11e-4d70-be9d-22d430291d32",
+                      "name": "fixer_plan",
+                      "ok": true,
+                      "content": {
+                        "picked": 1,
+                        "skipped": 0,
+                        "reused": false
+                      },
+                      "metadata": {
+                        "durationMs": 7
+                      }
+                    },
+                    "toolResult": {
+                      "id": "tool_call_994be440-f11e-4d70-be9d-22d430291d32",
+                      "name": "fixer_plan",
+                      "ok": true,
+                      "content": {
+                        "picked": 1,
+                        "skipped": 0,
+                        "reused": false
+                      },
+                      "metadata": {
+                        "durationMs": 7
+                      }
+                    }
+                  },
+                  {
+                    "nodeId": "fix",
+                    "kind": "tool",
+                    "status": "succeeded",
+                    "superstep": 3,
+                    "startedAt": "2026-12-22T02:16:50.909Z",
+                    "endedAt": "2026-12-22T02:20:17.042Z",
+                    "input": {
+                      "id": "tool_call_994be440-f11e-4d70-be9d-22d430291d32",
+                      "name": "fixer_plan",
+                      "ok": true,
+                      "content": {
+                        "picked": 1,
+                        "skipped": 0,
+                        "reused": false
+                      },
+                      "metadata": {
+                        "durationMs": 7
+                      }
+                    },
+                    "output": {
+                      "id": "tool_call_44777d22-ff6b-49e1-845e-0b3756d85260",
+                      "name": "fixer_fix",
+                      "ok": true,
+                      "content": {
+                        "handled": 1,
+                        "counts": {
+                          "failed": 1
+                        }
+                      },
+                      "metadata": {
+                        "durationMs": 206132
+                      }
+                    },
+                    "toolResult": {
+                      "id": "tool_call_44777d22-ff6b-49e1-845e-0b3756d85260",
+                      "name": "fixer_fix",
+                      "ok": true,
+                      "content": {
+                        "handled": 1,
+                        "counts": {
+                          "failed": 1
+                        }
+                      },
+                      "metadata": {
+                        "durationMs": 206132
+                      }
+                    }
+                  },
+                  {
+                    "nodeId": "report",
+                    "kind": "tool",
+                    "status": "succeeded",
+                    "superstep": 4,
+                    "startedAt": "2026-12-22T02:20:17.052Z",
+                    "endedAt": "2026-12-22T02:20:17.379Z",
+                    "input": {
+                      "id": "tool_call_44777d22-ff6b-49e1-845e-0b3756d85260",
+                      "name": "fixer_fix",
+                      "ok": true,
+                      "content": {
+                        "handled": 1,
+                        "counts": {
+                          "failed": 1
+                        }
+                      },
+                      "metadata": {
+                        "durationMs": 206132
+                      }
+                    },
+                    "output": {
+                      "id": "tool_call_28140db5-6977-4b9e-81a8-664d79339399",
+                      "name": "report",
+                      "ok": true,
+                      "content": {
+                        "report": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-report.md",
+                        "dashboard": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-dashboard.html",
+                        "fixed": 0,
+                        "failed": 1,
+                        "needsHuman": 0
+                      },
+                      "metadata": {
+                        "durationMs": 326
+                      }
+                    },
+                    "toolResult": {
+                      "id": "tool_call_28140db5-6977-4b9e-81a8-664d79339399",
+                      "name": "report",
+                      "ok": true,
+                      "content": {
+                        "report": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-report.md",
+                        "dashboard": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-dashboard.html",
+                        "fixed": 0,
+                        "failed": 1,
+                        "needsHuman": 0
+                      },
+                      "metadata": {
+                        "durationMs": 326
+                      }
+                    }
+                  },
+                  {
+                    "nodeId": "final",
+                    "kind": "output",
+                    "status": "succeeded",
+                    "superstep": 5,
+                    "startedAt": "2026-12-22T02:20:17.389Z",
+                    "endedAt": "2026-12-22T02:20:17.390Z",
+                    "input": {
+                      "report": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-report.md",
+                      "dashboard": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-dashboard.html",
+                      "fixed": 0,
+                      "failed": 1,
+                      "needsHuman": 0
+                    },
+                    "output": {
+                      "report": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-report.md",
+                      "dashboard": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-dashboard.html",
+                      "fixed": 0,
+                      "failed": 1,
+                      "needsHuman": 0
+                    }
+                  }
+                ]
+              },
+              "graphFingerprint": "017bb5ed79e8884c62b0f8895cab6bf80a68bf0b766b6de0a98f4942a6c733d9"
+            }
+          }
+        }
+      },
+      "after": {
+        "id": "mem_6b283666-57a7-45c0-8100-ca0527cd2d17",
+        "kind": "working",
+        "scope": "workspace",
+        "workspaceId": "nightshift",
+        "content": "nightshift checkpoint",
+        "tags": [
+          "nightshift",
+          "slot:checkpoint"
+        ],
+        "importance": 1,
+        "createdAt": "2026-12-22T02:16:50.283Z",
+        "updatedAt": "2026-12-23T00:44:14.242Z",
+        "metadata": {
+          "slot": "checkpoint",
+          "payload": {
+            "workflowRunId": "workflow_run_ee32277f-302d-4a37-bc27-684c683a0596",
+            "checkpoint": {
+              "id": "workflow_checkpoint_ef5988e6-06d9-4356-bfb0-bb860227166f",
+              "phase": "after_superstep",
+              "superstep": 3,
+              "createdAt": "2026-12-23T00:44:14.240Z",
+              "completedNodeIds": [
+                "input",
+                "scan",
+                "plan",
+                "fix"
+              ],
+              "scheduledNodeIds": [
+                "input",
+                "scan",
+                "plan",
+                "fix"
+              ],
+              "matchedEdgeIds": [
+                "input-scan",
+                "scan-plan",
+                "plan-fix",
+                "fix-report"
+              ],
+              "nextNodeIds": [
+                "report"
+              ],
+              "state": {
+                "input": {
+                  "shiftId": "2026-12-23T00-37-17-711Z"
+                },
+                "nodes": {
+                  "input": {
+                    "shiftId": "2026-12-23T00-37-17-711Z"
+                  },
+                  "scan": {
+                    "id": "tool_call_b0fdd8ee-190b-4fb8-a5bc-87b1de2600d9",
+                    "name": "scanner",
+                    "ok": true,
+                    "content": {
+                      "source": "sonarqube:https://sonarcloud.io",
+                      "count": 1,
+                      "reused": false
+                    },
+                    "metadata": {
+                      "durationMs": 834
+                    }
+                  },
+                  "plan": {
+                    "id": "tool_call_650eee2d-f1af-42b5-8994-d0b29be85814",
+                    "name": "fixer_plan",
+                    "ok": true,
+                    "content": {
+                      "picked": 1,
+                      "skipped": 0,
+                      "reused": false
+                    },
+                    "metadata": {
+                      "durationMs": 10
+                    }
+                  },
+                  "fix": {
+                    "id": "tool_call_7a4969ea-763e-4b11-b064-6461b30a4835",
+                    "name": "fixer_fix",
+                    "ok": true,
+                    "content": {
+                      "handled": 1,
+                      "counts": {
+                        "failed": 1
+                      }
+                    },
+                    "metadata": {
+                      "durationMs": 414619
+                    }
+                  }
+                },
+                "steps": [
+                  {
+                    "nodeId": "input",
+                    "kind": "input",
+                    "status": "succeeded",
+                    "superstep": 0,
+                    "startedAt": "2026-12-23T00:37:18.224Z",
+                    "endedAt": "2026-12-23T00:37:18.226Z",
+                    "input": {
+                      "shiftId": "2026-12-23T00-37-17-711Z"
+                    },
+                    "output": {
+                      "shiftId": "2026-12-23T00-37-17-711Z"
+                    }
+                  },
+                  {
+                    "nodeId": "scan",
+                    "kind": "tool",
+                    "status": "succeeded",
+                    "superstep": 1,
+                    "startedAt": "2026-12-23T00:37:18.747Z",
+                    "endedAt": "2026-12-23T00:37:19.584Z",
+                    "input": {
+                      "shiftId": "2026-12-23T00-37-17-711Z"
+                    },
+                    "output": {
+                      "id": "tool_call_b0fdd8ee-190b-4fb8-a5bc-87b1de2600d9",
+                      "name": "scanner",
+                      "ok": true,
+                      "content": {
+                        "source": "sonarqube:https://sonarcloud.io",
+                        "count": 1,
+                        "reused": false
+                      },
+                      "metadata": {
+                        "durationMs": 834
+                      }
+                    },
+                    "toolResult": {
+                      "id": "tool_call_b0fdd8ee-190b-4fb8-a5bc-87b1de2600d9",
+                      "name": "scanner",
+                      "ok": true,
+                      "content": {
+                        "source": "sonarqube:https://sonarcloud.io",
+                        "count": 1,
+                        "reused": false
+                      },
+                      "metadata": {
+                        "durationMs": 834
+                      }
+                    }
+                  },
+                  {
+                    "nodeId": "plan",
+                    "kind": "tool",
+                    "status": "succeeded",
+                    "superstep": 2,
+                    "startedAt": "2026-12-23T00:37:19.598Z",
+                    "endedAt": "2026-12-23T00:37:19.608Z",
+                    "input": {
+                      "id": "tool_call_b0fdd8ee-190b-4fb8-a5bc-87b1de2600d9",
+                      "name": "scanner",
+                      "ok": true,
+                      "content": {
+                        "source": "sonarqube:https://sonarcloud.io",
+                        "count": 1,
+                        "reused": false
+                      },
+                      "metadata": {
+                        "durationMs": 834
+                      }
+                    },
+                    "output": {
+                      "id": "tool_call_650eee2d-f1af-42b5-8994-d0b29be85814",
+                      "name": "fixer_plan",
+                      "ok": true,
+                      "content": {
+                        "picked": 1,
+                        "skipped": 0,
+                        "reused": false
+                      },
+                      "metadata": {
+                        "durationMs": 10
+                      }
+                    },
+                    "toolResult": {
+                      "id": "tool_call_650eee2d-f1af-42b5-8994-d0b29be85814",
+                      "name": "fixer_plan",
+                      "ok": true,
+                      "content": {
+                        "picked": 1,
+                        "skipped": 0,
+                        "reused": false
+                      },
+                      "metadata": {
+                        "durationMs": 10
+                      }
+                    }
+                  },
+                  {
+                    "nodeId": "fix",
+                    "kind": "tool",
+                    "status": "succeeded",
+                    "superstep": 3,
+                    "startedAt": "2026-12-23T00:37:19.619Z",
+                    "endedAt": "2026-12-23T00:44:14.239Z",
+                    "input": {
+                      "id": "tool_call_650eee2d-f1af-42b5-8994-d0b29be85814",
+                      "name": "fixer_plan",
+                      "ok": true,
+                      "content": {
+                        "picked": 1,
+                        "skipped": 0,
+                        "reused": false
+                      },
+                      "metadata": {
+                        "durationMs": 10
+                      }
+                    },
+                    "output": {
+                      "id": "tool_call_7a4969ea-763e-4b11-b064-6461b30a4835",
+                      "name": "fixer_fix",
+                      "ok": true,
+                      "content": {
+                        "handled": 1,
+                        "counts": {
+                          "failed": 1
+                        }
+                      },
+                      "metadata": {
+                        "durationMs": 414619
+                      }
+                    },
+                    "toolResult": {
+                      "id": "tool_call_7a4969ea-763e-4b11-b064-6461b30a4835",
+                      "name": "fixer_fix",
+                      "ok": true,
+                      "content": {
+                        "handled": 1,
+                        "counts": {
+                          "failed": 1
+                        }
+                      },
+                      "metadata": {
+                        "durationMs": 414619
+                      }
+                    }
+                  }
+                ]
+              },
+              "graphFingerprint": "017bb5ed79e8884c62b0f8895cab6bf80a68bf0b766b6de0a98f4942a6c733d9"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "memop_9d3d181a-0d83-465c-bfda-4aeda053d7d0",
+      "kind": "record.update",
+      "createdAt": "2026-12-23T00:44:14.248Z",
+      "memoryId": "mem_adf73017-0ec3-419f-abef-1ed3442126be",
+      "before": {
+        "id": "mem_adf73017-0ec3-419f-abef-1ed3442126be",
+        "kind": "working",
+        "scope": "workspace",
+        "workspaceId": "nightshift",
+        "content": "nightshift shift",
+        "tags": [
+          "nightshift",
+          "slot:shift"
+        ],
+        "importance": 1,
+        "createdAt": "2026-12-22T02:16:50.186Z",
+        "updatedAt": "2026-12-22T02:20:17.411Z",
+        "metadata": {
+          "slot": "shift",
+          "payload": {
+            "runId": "2026-12-22T02-16-50-184Z",
+            "status": "finished",
+            "live": true,
+            "startedAt": "2026-12-22T02:16:50.184Z",
+            "starts": [
+              {
+                "at": "2026-12-22T02:16:50.184Z",
+                "pid": 2409,
+                "mode": "fresh",
+                "live": true
+              }
+            ],
+            "signals": [],
+            "completedSteps": [
+              "input",
+              "scan",
+              "plan",
+              "fix",
+              "report",
+              "final"
+            ],
+            "endedAt": "2026-12-22T02:20:17.409Z",
+            "lastStatus": "succeeded"
+          }
+        }
+      },
+      "after": {
+        "id": "mem_adf73017-0ec3-419f-abef-1ed3442126be",
+        "kind": "working",
+        "scope": "workspace",
+        "workspaceId": "nightshift",
+        "content": "nightshift shift",
+        "tags": [
+          "nightshift",
+          "slot:shift"
+        ],
+        "importance": 1,
+        "createdAt": "2026-12-22T02:16:50.186Z",
+        "updatedAt": "2026-12-23T00:44:14.247Z",
+        "metadata": {
+          "slot": "shift",
+          "payload": {
+            "runId": "2026-12-22T02-16-50-184Z",
+            "status": "finished",
+            "live": true,
+            "startedAt": "2026-12-22T02:16:50.184Z",
+            "starts": [
+              {
+                "at": "2026-12-22T02:16:50.184Z",
+                "pid": 2409,
+                "mode": "fresh",
+                "live": true
+              }
+            ],
+            "signals": [],
+            "completedSteps": [
+              "input",
+              "scan",
+              "plan",
+              "fix"
+            ],
+            "endedAt": "2026-12-22T02:20:17.409Z",
+            "lastStatus": "succeeded"
+          }
+        }
+      }
+    },
+    {
+      "id": "memop_6f1c365a-48a1-48c9-989e-d9067532e44f",
+      "kind": "record.update",
+      "createdAt": "2026-12-23T00:44:14.671Z",
+      "memoryId": "mem_6b283666-57a7-45c0-8100-ca0527cd2d17",
+      "before": {
+        "id": "mem_6b283666-57a7-45c0-8100-ca0527cd2d17",
+        "kind": "working",
+        "scope": "workspace",
+        "workspaceId": "nightshift",
+        "content": "nightshift checkpoint",
+        "tags": [
+          "nightshift",
+          "slot:checkpoint"
+        ],
+        "importance": 1,
+        "createdAt": "2026-12-22T02:16:50.283Z",
+        "updatedAt": "2026-12-23T00:44:14.242Z",
+        "metadata": {
+          "slot": "checkpoint",
+          "payload": {
+            "workflowRunId": "workflow_run_ee32277f-302d-4a37-bc27-684c683a0596",
+            "checkpoint": {
+              "id": "workflow_checkpoint_ef5988e6-06d9-4356-bfb0-bb860227166f",
+              "phase": "after_superstep",
+              "superstep": 3,
+              "createdAt": "2026-12-23T00:44:14.240Z",
+              "completedNodeIds": [
+                "input",
+                "scan",
+                "plan",
+                "fix"
+              ],
+              "scheduledNodeIds": [
+                "input",
+                "scan",
+                "plan",
+                "fix"
+              ],
+              "matchedEdgeIds": [
+                "input-scan",
+                "scan-plan",
+                "plan-fix",
+                "fix-report"
+              ],
+              "nextNodeIds": [
+                "report"
+              ],
+              "state": {
+                "input": {
+                  "shiftId": "2026-12-23T00-37-17-711Z"
+                },
+                "nodes": {
+                  "input": {
+                    "shiftId": "2026-12-23T00-37-17-711Z"
+                  },
+                  "scan": {
+                    "id": "tool_call_b0fdd8ee-190b-4fb8-a5bc-87b1de2600d9",
+                    "name": "scanner",
+                    "ok": true,
+                    "content": {
+                      "source": "sonarqube:https://sonarcloud.io",
+                      "count": 1,
+                      "reused": false
+                    },
+                    "metadata": {
+                      "durationMs": 834
+                    }
+                  },
+                  "plan": {
+                    "id": "tool_call_650eee2d-f1af-42b5-8994-d0b29be85814",
+                    "name": "fixer_plan",
+                    "ok": true,
+                    "content": {
+                      "picked": 1,
+                      "skipped": 0,
+                      "reused": false
+                    },
+                    "metadata": {
+                      "durationMs": 10
+                    }
+                  },
+                  "fix": {
+                    "id": "tool_call_7a4969ea-763e-4b11-b064-6461b30a4835",
+                    "name": "fixer_fix",
+                    "ok": true,
+                    "content": {
+                      "handled": 1,
+                      "counts": {
+                        "failed": 1
+                      }
+                    },
+                    "metadata": {
+                      "durationMs": 414619
+                    }
+                  }
+                },
+                "steps": [
+                  {
+                    "nodeId": "input",
+                    "kind": "input",
+                    "status": "succeeded",
+                    "superstep": 0,
+                    "startedAt": "2026-12-23T00:37:18.224Z",
+                    "endedAt": "2026-12-23T00:37:18.226Z",
+                    "input": {
+                      "shiftId": "2026-12-23T00-37-17-711Z"
+                    },
+                    "output": {
+                      "shiftId": "2026-12-23T00-37-17-711Z"
+                    }
+                  },
+                  {
+                    "nodeId": "scan",
+                    "kind": "tool",
+                    "status": "succeeded",
+                    "superstep": 1,
+                    "startedAt": "2026-12-23T00:37:18.747Z",
+                    "endedAt": "2026-12-23T00:37:19.584Z",
+                    "input": {
+                      "shiftId": "2026-12-23T00-37-17-711Z"
+                    },
+                    "output": {
+                      "id": "tool_call_b0fdd8ee-190b-4fb8-a5bc-87b1de2600d9",
+                      "name": "scanner",
+                      "ok": true,
+                      "content": {
+                        "source": "sonarqube:https://sonarcloud.io",
+                        "count": 1,
+                        "reused": false
+                      },
+                      "metadata": {
+                        "durationMs": 834
+                      }
+                    },
+                    "toolResult": {
+                      "id": "tool_call_b0fdd8ee-190b-4fb8-a5bc-87b1de2600d9",
+                      "name": "scanner",
+                      "ok": true,
+                      "content": {
+                        "source": "sonarqube:https://sonarcloud.io",
+                        "count": 1,
+                        "reused": false
+                      },
+                      "metadata": {
+                        "durationMs": 834
+                      }
+                    }
+                  },
+                  {
+                    "nodeId": "plan",
+                    "kind": "tool",
+                    "status": "succeeded",
+                    "superstep": 2,
+                    "startedAt": "2026-12-23T00:37:19.598Z",
+                    "endedAt": "2026-12-23T00:37:19.608Z",
+                    "input": {
+                      "id": "tool_call_b0fdd8ee-190b-4fb8-a5bc-87b1de2600d9",
+                      "name": "scanner",
+                      "ok": true,
+                      "content": {
+                        "source": "sonarqube:https://sonarcloud.io",
+                        "count": 1,
+                        "reused": false
+                      },
+                      "metadata": {
+                        "durationMs": 834
+                      }
+                    },
+                    "output": {
+                      "id": "tool_call_650eee2d-f1af-42b5-8994-d0b29be85814",
+                      "name": "fixer_plan",
+                      "ok": true,
+                      "content": {
+                        "picked": 1,
+                        "skipped": 0,
+                        "reused": false
+                      },
+                      "metadata": {
+                        "durationMs": 10
+                      }
+                    },
+                    "toolResult": {
+                      "id": "tool_call_650eee2d-f1af-42b5-8994-d0b29be85814",
+                      "name": "fixer_plan",
+                      "ok": true,
+                      "content": {
+                        "picked": 1,
+                        "skipped": 0,
+                        "reused": false
+                      },
+                      "metadata": {
+                        "durationMs": 10
+                      }
+                    }
+                  },
+                  {
+                    "nodeId": "fix",
+                    "kind": "tool",
+                    "status": "succeeded",
+                    "superstep": 3,
+                    "startedAt": "2026-12-23T00:37:19.619Z",
+                    "endedAt": "2026-12-23T00:44:14.239Z",
+                    "input": {
+                      "id": "tool_call_650eee2d-f1af-42b5-8994-d0b29be85814",
+                      "name": "fixer_plan",
+                      "ok": true,
+                      "content": {
+                        "picked": 1,
+                        "skipped": 0,
+                        "reused": false
+                      },
+                      "metadata": {
+                        "durationMs": 10
+                      }
+                    },
+                    "output": {
+                      "id": "tool_call_7a4969ea-763e-4b11-b064-6461b30a4835",
+                      "name": "fixer_fix",
+                      "ok": true,
+                      "content": {
+                        "handled": 1,
+                        "counts": {
+                          "failed": 1
+                        }
+                      },
+                      "metadata": {
+                        "durationMs": 414619
+                      }
+                    },
+                    "toolResult": {
+                      "id": "tool_call_7a4969ea-763e-4b11-b064-6461b30a4835",
+                      "name": "fixer_fix",
+                      "ok": true,
+                      "content": {
+                        "handled": 1,
+                        "counts": {
+                          "failed": 1
+                        }
+                      },
+                      "metadata": {
+                        "durationMs": 414619
+                      }
+                    }
+                  }
+                ]
+              },
+              "graphFingerprint": "017bb5ed79e8884c62b0f8895cab6bf80a68bf0b766b6de0a98f4942a6c733d9"
+            }
+          }
+        }
+      },
+      "after": {
+        "id": "mem_6b283666-57a7-45c0-8100-ca0527cd2d17",
+        "kind": "working",
+        "scope": "workspace",
+        "workspaceId": "nightshift",
+        "content": "nightshift checkpoint",
+        "tags": [
+          "nightshift",
+          "slot:checkpoint"
+        ],
+        "importance": 1,
+        "createdAt": "2026-12-22T02:16:50.283Z",
+        "updatedAt": "2026-12-23T00:44:14.671Z",
+        "metadata": {
+          "slot": "checkpoint",
+          "payload": {
+            "workflowRunId": "workflow_run_ee32277f-302d-4a37-bc27-684c683a0596",
+            "checkpoint": {
+              "id": "workflow_checkpoint_76533a40-7684-41fc-8698-885431d2174a",
+              "phase": "after_superstep",
+              "superstep": 4,
+              "createdAt": "2026-12-23T00:44:14.668Z",
+              "completedNodeIds": [
+                "input",
+                "scan",
+                "plan",
+                "fix",
+                "report"
+              ],
+              "scheduledNodeIds": [
+                "input",
+                "scan",
+                "plan",
+                "fix",
+                "report"
+              ],
+              "matchedEdgeIds": [
+                "input-scan",
+                "scan-plan",
+                "plan-fix",
+                "fix-report",
+                "report-final"
+              ],
+              "nextNodeIds": [
+                "final"
+              ],
+              "state": {
+                "input": {
+                  "shiftId": "2026-12-23T00-37-17-711Z"
+                },
+                "nodes": {
+                  "input": {
+                    "shiftId": "2026-12-23T00-37-17-711Z"
+                  },
+                  "scan": {
+                    "id": "tool_call_b0fdd8ee-190b-4fb8-a5bc-87b1de2600d9",
+                    "name": "scanner",
+                    "ok": true,
+                    "content": {
+                      "source": "sonarqube:https://sonarcloud.io",
+                      "count": 1,
+                      "reused": false
+                    },
+                    "metadata": {
+                      "durationMs": 834
+                    }
+                  },
+                  "plan": {
+                    "id": "tool_call_650eee2d-f1af-42b5-8994-d0b29be85814",
+                    "name": "fixer_plan",
+                    "ok": true,
+                    "content": {
+                      "picked": 1,
+                      "skipped": 0,
+                      "reused": false
+                    },
+                    "metadata": {
+                      "durationMs": 10
+                    }
+                  },
+                  "fix": {
+                    "id": "tool_call_7a4969ea-763e-4b11-b064-6461b30a4835",
+                    "name": "fixer_fix",
+                    "ok": true,
+                    "content": {
+                      "handled": 1,
+                      "counts": {
+                        "failed": 1
+                      }
+                    },
+                    "metadata": {
+                      "durationMs": 414619
+                    }
+                  },
+                  "report": {
+                    "id": "tool_call_1dbf456b-05a9-48ea-b719-bde1afb23eca",
+                    "name": "report",
+                    "ok": true,
+                    "content": {
+                      "report": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-report.md",
+                      "dashboard": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-dashboard.html",
+                      "fixed": 0,
+                      "failed": 1,
+                      "needsHuman": 0
+                    },
+                    "metadata": {
+                      "durationMs": 416
+                    }
+                  }
+                },
+                "steps": [
+                  {
+                    "nodeId": "input",
+                    "kind": "input",
+                    "status": "succeeded",
+                    "superstep": 0,
+                    "startedAt": "2026-12-23T00:37:18.224Z",
+                    "endedAt": "2026-12-23T00:37:18.226Z",
+                    "input": {
+                      "shiftId": "2026-12-23T00-37-17-711Z"
+                    },
+                    "output": {
+                      "shiftId": "2026-12-23T00-37-17-711Z"
+                    }
+                  },
+                  {
+                    "nodeId": "scan",
+                    "kind": "tool",
+                    "status": "succeeded",
+                    "superstep": 1,
+                    "startedAt": "2026-12-23T00:37:18.747Z",
+                    "endedAt": "2026-12-23T00:37:19.584Z",
+                    "input": {
+                      "shiftId": "2026-12-23T00-37-17-711Z"
+                    },
+                    "output": {
+                      "id": "tool_call_b0fdd8ee-190b-4fb8-a5bc-87b1de2600d9",
+                      "name": "scanner",
+                      "ok": true,
+                      "content": {
+                        "source": "sonarqube:https://sonarcloud.io",
+                        "count": 1,
+                        "reused": false
+                      },
+                      "metadata": {
+                        "durationMs": 834
+                      }
+                    },
+                    "toolResult": {
+                      "id": "tool_call_b0fdd8ee-190b-4fb8-a5bc-87b1de2600d9",
+                      "name": "scanner",
+                      "ok": true,
+                      "content": {
+                        "source": "sonarqube:https://sonarcloud.io",
+                        "count": 1,
+                        "reused": false
+                      },
+                      "metadata": {
+                        "durationMs": 834
+                      }
+                    }
+                  },
+                  {
+                    "nodeId": "plan",
+                    "kind": "tool",
+                    "status": "succeeded",
+                    "superstep": 2,
+                    "startedAt": "2026-12-23T00:37:19.598Z",
+                    "endedAt": "2026-12-23T00:37:19.608Z",
+                    "input": {
+                      "id": "tool_call_b0fdd8ee-190b-4fb8-a5bc-87b1de2600d9",
+                      "name": "scanner",
+                      "ok": true,
+                      "content": {
+                        "source": "sonarqube:https://sonarcloud.io",
+                        "count": 1,
+                        "reused": false
+                      },
+                      "metadata": {
+                        "durationMs": 834
+                      }
+                    },
+                    "output": {
+                      "id": "tool_call_650eee2d-f1af-42b5-8994-d0b29be85814",
+                      "name": "fixer_plan",
+                      "ok": true,
+                      "content": {
+                        "picked": 1,
+                        "skipped": 0,
+                        "reused": false
+                      },
+                      "metadata": {
+                        "durationMs": 10
+                      }
+                    },
+                    "toolResult": {
+                      "id": "tool_call_650eee2d-f1af-42b5-8994-d0b29be85814",
+                      "name": "fixer_plan",
+                      "ok": true,
+                      "content": {
+                        "picked": 1,
+                        "skipped": 0,
+                        "reused": false
+                      },
+                      "metadata": {
+                        "durationMs": 10
+                      }
+                    }
+                  },
+                  {
+                    "nodeId": "fix",
+                    "kind": "tool",
+                    "status": "succeeded",
+                    "superstep": 3,
+                    "startedAt": "2026-12-23T00:37:19.619Z",
+                    "endedAt": "2026-12-23T00:44:14.239Z",
+                    "input": {
+                      "id": "tool_call_650eee2d-f1af-42b5-8994-d0b29be85814",
+                      "name": "fixer_plan",
+                      "ok": true,
+                      "content": {
+                        "picked": 1,
+                        "skipped": 0,
+                        "reused": false
+                      },
+                      "metadata": {
+                        "durationMs": 10
+                      }
+                    },
+                    "output": {
+                      "id": "tool_call_7a4969ea-763e-4b11-b064-6461b30a4835",
+                      "name": "fixer_fix",
+                      "ok": true,
+                      "content": {
+                        "handled": 1,
+                        "counts": {
+                          "failed": 1
+                        }
+                      },
+                      "metadata": {
+                        "durationMs": 414619
+                      }
+                    },
+                    "toolResult": {
+                      "id": "tool_call_7a4969ea-763e-4b11-b064-6461b30a4835",
+                      "name": "fixer_fix",
+                      "ok": true,
+                      "content": {
+                        "handled": 1,
+                        "counts": {
+                          "failed": 1
+                        }
+                      },
+                      "metadata": {
+                        "durationMs": 414619
+                      }
+                    }
+                  },
+                  {
+                    "nodeId": "report",
+                    "kind": "tool",
+                    "status": "succeeded",
+                    "superstep": 4,
+                    "startedAt": "2026-12-23T00:44:14.252Z",
+                    "endedAt": "2026-12-23T00:44:14.668Z",
+                    "input": {
+                      "id": "tool_call_7a4969ea-763e-4b11-b064-6461b30a4835",
+                      "name": "fixer_fix",
+                      "ok": true,
+                      "content": {
+                        "handled": 1,
+                        "counts": {
+                          "failed": 1
+                        }
+                      },
+                      "metadata": {
+                        "durationMs": 414619
+                      }
+                    },
+                    "output": {
+                      "id": "tool_call_1dbf456b-05a9-48ea-b719-bde1afb23eca",
+                      "name": "report",
+                      "ok": true,
+                      "content": {
+                        "report": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-report.md",
+                        "dashboard": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-dashboard.html",
+                        "fixed": 0,
+                        "failed": 1,
+                        "needsHuman": 0
+                      },
+                      "metadata": {
+                        "durationMs": 416
+                      }
+                    },
+                    "toolResult": {
+                      "id": "tool_call_1dbf456b-05a9-48ea-b719-bde1afb23eca",
+                      "name": "report",
+                      "ok": true,
+                      "content": {
+                        "report": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-report.md",
+                        "dashboard": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-dashboard.html",
+                        "fixed": 0,
+                        "failed": 1,
+                        "needsHuman": 0
+                      },
+                      "metadata": {
+                        "durationMs": 416
+                      }
+                    }
+                  }
+                ]
+              },
+              "graphFingerprint": "017bb5ed79e8884c62b0f8895cab6bf80a68bf0b766b6de0a98f4942a6c733d9"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "memop_5df6ff53-e072-4257-8835-c3a224432558",
+      "kind": "record.update",
+      "createdAt": "2026-12-23T00:44:14.677Z",
+      "memoryId": "mem_adf73017-0ec3-419f-abef-1ed3442126be",
+      "before": {
+        "id": "mem_adf73017-0ec3-419f-abef-1ed3442126be",
+        "kind": "working",
+        "scope": "workspace",
+        "workspaceId": "nightshift",
+        "content": "nightshift shift",
+        "tags": [
+          "nightshift",
+          "slot:shift"
+        ],
+        "importance": 1,
+        "createdAt": "2026-12-22T02:16:50.186Z",
+        "updatedAt": "2026-12-23T00:44:14.247Z",
+        "metadata": {
+          "slot": "shift",
+          "payload": {
+            "runId": "2026-12-22T02-16-50-184Z",
+            "status": "finished",
+            "live": true,
+            "startedAt": "2026-12-22T02:16:50.184Z",
+            "starts": [
+              {
+                "at": "2026-12-22T02:16:50.184Z",
+                "pid": 2409,
+                "mode": "fresh",
+                "live": true
+              }
+            ],
+            "signals": [],
+            "completedSteps": [
+              "input",
+              "scan",
+              "plan",
+              "fix"
+            ],
+            "endedAt": "2026-12-22T02:20:17.409Z",
+            "lastStatus": "succeeded"
+          }
+        }
+      },
+      "after": {
+        "id": "mem_adf73017-0ec3-419f-abef-1ed3442126be",
+        "kind": "working",
+        "scope": "workspace",
+        "workspaceId": "nightshift",
+        "content": "nightshift shift",
+        "tags": [
+          "nightshift",
+          "slot:shift"
+        ],
+        "importance": 1,
+        "createdAt": "2026-12-22T02:16:50.186Z",
+        "updatedAt": "2026-12-23T00:44:14.676Z",
+        "metadata": {
+          "slot": "shift",
+          "payload": {
+            "runId": "2026-12-22T02-16-50-184Z",
+            "status": "finished",
+            "live": true,
+            "startedAt": "2026-12-22T02:16:50.184Z",
+            "starts": [
+              {
+                "at": "2026-12-22T02:16:50.184Z",
+                "pid": 2409,
+                "mode": "fresh",
+                "live": true
+              }
+            ],
+            "signals": [],
+            "completedSteps": [
+              "input",
+              "scan",
+              "plan",
+              "fix",
+              "report"
+            ],
+            "endedAt": "2026-12-22T02:20:17.409Z",
+            "lastStatus": "succeeded"
+          }
+        }
+      }
+    },
+    {
+      "id": "memop_d94fdaf1-6f36-4fa2-aa52-96daf23215d0",
+      "kind": "record.update",
+      "createdAt": "2026-12-23T00:44:14.684Z",
+      "memoryId": "mem_6b283666-57a7-45c0-8100-ca0527cd2d17",
+      "before": {
+        "id": "mem_6b283666-57a7-45c0-8100-ca0527cd2d17",
+        "kind": "working",
+        "scope": "workspace",
+        "workspaceId": "nightshift",
+        "content": "nightshift checkpoint",
+        "tags": [
+          "nightshift",
+          "slot:checkpoint"
+        ],
+        "importance": 1,
+        "createdAt": "2026-12-22T02:16:50.283Z",
+        "updatedAt": "2026-12-23T00:44:14.671Z",
+        "metadata": {
+          "slot": "checkpoint",
+          "payload": {
+            "workflowRunId": "workflow_run_ee32277f-302d-4a37-bc27-684c683a0596",
+            "checkpoint": {
+              "id": "workflow_checkpoint_76533a40-7684-41fc-8698-885431d2174a",
+              "phase": "after_superstep",
+              "superstep": 4,
+              "createdAt": "2026-12-23T00:44:14.668Z",
+              "completedNodeIds": [
+                "input",
+                "scan",
+                "plan",
+                "fix",
+                "report"
+              ],
+              "scheduledNodeIds": [
+                "input",
+                "scan",
+                "plan",
+                "fix",
+                "report"
+              ],
+              "matchedEdgeIds": [
+                "input-scan",
+                "scan-plan",
+                "plan-fix",
+                "fix-report",
+                "report-final"
+              ],
+              "nextNodeIds": [
+                "final"
+              ],
+              "state": {
+                "input": {
+                  "shiftId": "2026-12-23T00-37-17-711Z"
+                },
+                "nodes": {
+                  "input": {
+                    "shiftId": "2026-12-23T00-37-17-711Z"
+                  },
+                  "scan": {
+                    "id": "tool_call_b0fdd8ee-190b-4fb8-a5bc-87b1de2600d9",
+                    "name": "scanner",
+                    "ok": true,
+                    "content": {
+                      "source": "sonarqube:https://sonarcloud.io",
+                      "count": 1,
+                      "reused": false
+                    },
+                    "metadata": {
+                      "durationMs": 834
+                    }
+                  },
+                  "plan": {
+                    "id": "tool_call_650eee2d-f1af-42b5-8994-d0b29be85814",
+                    "name": "fixer_plan",
+                    "ok": true,
+                    "content": {
+                      "picked": 1,
+                      "skipped": 0,
+                      "reused": false
+                    },
+                    "metadata": {
+                      "durationMs": 10
+                    }
+                  },
+                  "fix": {
+                    "id": "tool_call_7a4969ea-763e-4b11-b064-6461b30a4835",
+                    "name": "fixer_fix",
+                    "ok": true,
+                    "content": {
+                      "handled": 1,
+                      "counts": {
+                        "failed": 1
+                      }
+                    },
+                    "metadata": {
+                      "durationMs": 414619
+                    }
+                  },
+                  "report": {
+                    "id": "tool_call_1dbf456b-05a9-48ea-b719-bde1afb23eca",
+                    "name": "report",
+                    "ok": true,
+                    "content": {
+                      "report": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-report.md",
+                      "dashboard": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-dashboard.html",
+                      "fixed": 0,
+                      "failed": 1,
+                      "needsHuman": 0
+                    },
+                    "metadata": {
+                      "durationMs": 416
+                    }
+                  }
+                },
+                "steps": [
+                  {
+                    "nodeId": "input",
+                    "kind": "input",
+                    "status": "succeeded",
+                    "superstep": 0,
+                    "startedAt": "2026-12-23T00:37:18.224Z",
+                    "endedAt": "2026-12-23T00:37:18.226Z",
+                    "input": {
+                      "shiftId": "2026-12-23T00-37-17-711Z"
+                    },
+                    "output": {
+                      "shiftId": "2026-12-23T00-37-17-711Z"
+                    }
+                  },
+                  {
+                    "nodeId": "scan",
+                    "kind": "tool",
+                    "status": "succeeded",
+                    "superstep": 1,
+                    "startedAt": "2026-12-23T00:37:18.747Z",
+                    "endedAt": "2026-12-23T00:37:19.584Z",
+                    "input": {
+                      "shiftId": "2026-12-23T00-37-17-711Z"
+                    },
+                    "output": {
+                      "id": "tool_call_b0fdd8ee-190b-4fb8-a5bc-87b1de2600d9",
+                      "name": "scanner",
+                      "ok": true,
+                      "content": {
+                        "source": "sonarqube:https://sonarcloud.io",
+                        "count": 1,
+                        "reused": false
+                      },
+                      "metadata": {
+                        "durationMs": 834
+                      }
+                    },
+                    "toolResult": {
+                      "id": "tool_call_b0fdd8ee-190b-4fb8-a5bc-87b1de2600d9",
+                      "name": "scanner",
+                      "ok": true,
+                      "content": {
+                        "source": "sonarqube:https://sonarcloud.io",
+                        "count": 1,
+                        "reused": false
+                      },
+                      "metadata": {
+                        "durationMs": 834
+                      }
+                    }
+                  },
+                  {
+                    "nodeId": "plan",
+                    "kind": "tool",
+                    "status": "succeeded",
+                    "superstep": 2,
+                    "startedAt": "2026-12-23T00:37:19.598Z",
+                    "endedAt": "2026-12-23T00:37:19.608Z",
+                    "input": {
+                      "id": "tool_call_b0fdd8ee-190b-4fb8-a5bc-87b1de2600d9",
+                      "name": "scanner",
+                      "ok": true,
+                      "content": {
+                        "source": "sonarqube:https://sonarcloud.io",
+                        "count": 1,
+                        "reused": false
+                      },
+                      "metadata": {
+                        "durationMs": 834
+                      }
+                    },
+                    "output": {
+                      "id": "tool_call_650eee2d-f1af-42b5-8994-d0b29be85814",
+                      "name": "fixer_plan",
+                      "ok": true,
+                      "content": {
+                        "picked": 1,
+                        "skipped": 0,
+                        "reused": false
+                      },
+                      "metadata": {
+                        "durationMs": 10
+                      }
+                    },
+                    "toolResult": {
+                      "id": "tool_call_650eee2d-f1af-42b5-8994-d0b29be85814",
+                      "name": "fixer_plan",
+                      "ok": true,
+                      "content": {
+                        "picked": 1,
+                        "skipped": 0,
+                        "reused": false
+                      },
+                      "metadata": {
+                        "durationMs": 10
+                      }
+                    }
+                  },
+                  {
+                    "nodeId": "fix",
+                    "kind": "tool",
+                    "status": "succeeded",
+                    "superstep": 3,
+                    "startedAt": "2026-12-23T00:37:19.619Z",
+                    "endedAt": "2026-12-23T00:44:14.239Z",
+                    "input": {
+                      "id": "tool_call_650eee2d-f1af-42b5-8994-d0b29be85814",
+                      "name": "fixer_plan",
+                      "ok": true,
+                      "content": {
+                        "picked": 1,
+                        "skipped": 0,
+                        "reused": false
+                      },
+                      "metadata": {
+                        "durationMs": 10
+                      }
+                    },
+                    "output": {
+                      "id": "tool_call_7a4969ea-763e-4b11-b064-6461b30a4835",
+                      "name": "fixer_fix",
+                      "ok": true,
+                      "content": {
+                        "handled": 1,
+                        "counts": {
+                          "failed": 1
+                        }
+                      },
+                      "metadata": {
+                        "durationMs": 414619
+                      }
+                    },
+                    "toolResult": {
+                      "id": "tool_call_7a4969ea-763e-4b11-b064-6461b30a4835",
+                      "name": "fixer_fix",
+                      "ok": true,
+                      "content": {
+                        "handled": 1,
+                        "counts": {
+                          "failed": 1
+                        }
+                      },
+                      "metadata": {
+                        "durationMs": 414619
+                      }
+                    }
+                  },
+                  {
+                    "nodeId": "report",
+                    "kind": "tool",
+                    "status": "succeeded",
+                    "superstep": 4,
+                    "startedAt": "2026-12-23T00:44:14.252Z",
+                    "endedAt": "2026-12-23T00:44:14.668Z",
+                    "input": {
+                      "id": "tool_call_7a4969ea-763e-4b11-b064-6461b30a4835",
+                      "name": "fixer_fix",
+                      "ok": true,
+                      "content": {
+                        "handled": 1,
+                        "counts": {
+                          "failed": 1
+                        }
+                      },
+                      "metadata": {
+                        "durationMs": 414619
+                      }
+                    },
+                    "output": {
+                      "id": "tool_call_1dbf456b-05a9-48ea-b719-bde1afb23eca",
+                      "name": "report",
+                      "ok": true,
+                      "content": {
+                        "report": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-report.md",
+                        "dashboard": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-dashboard.html",
+                        "fixed": 0,
+                        "failed": 1,
+                        "needsHuman": 0
+                      },
+                      "metadata": {
+                        "durationMs": 416
+                      }
+                    },
+                    "toolResult": {
+                      "id": "tool_call_1dbf456b-05a9-48ea-b719-bde1afb23eca",
+                      "name": "report",
+                      "ok": true,
+                      "content": {
+                        "report": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-report.md",
+                        "dashboard": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-dashboard.html",
+                        "fixed": 0,
+                        "failed": 1,
+                        "needsHuman": 0
+                      },
+                      "metadata": {
+                        "durationMs": 416
+                      }
+                    }
+                  }
+                ]
+              },
+              "graphFingerprint": "017bb5ed79e8884c62b0f8895cab6bf80a68bf0b766b6de0a98f4942a6c733d9"
+            }
+          }
+        }
+      },
+      "after": {
+        "id": "mem_6b283666-57a7-45c0-8100-ca0527cd2d17",
+        "kind": "working",
+        "scope": "workspace",
+        "workspaceId": "nightshift",
+        "content": "nightshift checkpoint",
+        "tags": [
+          "nightshift",
+          "slot:checkpoint"
+        ],
+        "importance": 1,
+        "createdAt": "2026-12-22T02:16:50.283Z",
+        "updatedAt": "2026-12-23T00:44:14.683Z",
+        "metadata": {
+          "slot": "checkpoint",
+          "payload": {
+            "workflowRunId": "workflow_run_ee32277f-302d-4a37-bc27-684c683a0596",
+            "checkpoint": {
+              "id": "workflow_checkpoint_23424319-16ef-4eef-9151-90f841cc8596",
+              "phase": "after_superstep",
+              "superstep": 5,
+              "createdAt": "2026-12-23T00:44:14.682Z",
+              "completedNodeIds": [
+                "input",
+                "scan",
+                "plan",
+                "fix",
+                "report",
+                "final"
+              ],
+              "scheduledNodeIds": [
+                "input",
+                "scan",
+                "plan",
+                "fix",
+                "report",
+                "final"
+              ],
+              "matchedEdgeIds": [
+                "input-scan",
+                "scan-plan",
+                "plan-fix",
+                "fix-report",
+                "report-final"
+              ],
+              "nextNodeIds": [],
+              "state": {
+                "input": {
+                  "shiftId": "2026-12-23T00-37-17-711Z"
+                },
+                "nodes": {
+                  "input": {
+                    "shiftId": "2026-12-23T00-37-17-711Z"
+                  },
+                  "scan": {
+                    "id": "tool_call_b0fdd8ee-190b-4fb8-a5bc-87b1de2600d9",
+                    "name": "scanner",
+                    "ok": true,
+                    "content": {
+                      "source": "sonarqube:https://sonarcloud.io",
+                      "count": 1,
+                      "reused": false
+                    },
+                    "metadata": {
+                      "durationMs": 834
+                    }
+                  },
+                  "plan": {
+                    "id": "tool_call_650eee2d-f1af-42b5-8994-d0b29be85814",
+                    "name": "fixer_plan",
+                    "ok": true,
+                    "content": {
+                      "picked": 1,
+                      "skipped": 0,
+                      "reused": false
+                    },
+                    "metadata": {
+                      "durationMs": 10
+                    }
+                  },
+                  "fix": {
+                    "id": "tool_call_7a4969ea-763e-4b11-b064-6461b30a4835",
+                    "name": "fixer_fix",
+                    "ok": true,
+                    "content": {
+                      "handled": 1,
+                      "counts": {
+                        "failed": 1
+                      }
+                    },
+                    "metadata": {
+                      "durationMs": 414619
+                    }
+                  },
+                  "report": {
+                    "id": "tool_call_1dbf456b-05a9-48ea-b719-bde1afb23eca",
+                    "name": "report",
+                    "ok": true,
+                    "content": {
+                      "report": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-report.md",
+                      "dashboard": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-dashboard.html",
+                      "fixed": 0,
+                      "failed": 1,
+                      "needsHuman": 0
+                    },
+                    "metadata": {
+                      "durationMs": 416
+                    }
+                  },
+                  "final": {
+                    "report": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-report.md",
+                    "dashboard": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-dashboard.html",
+                    "fixed": 0,
+                    "failed": 1,
+                    "needsHuman": 0
+                  }
+                },
+                "steps": [
+                  {
+                    "nodeId": "input",
+                    "kind": "input",
+                    "status": "succeeded",
+                    "superstep": 0,
+                    "startedAt": "2026-12-23T00:37:18.224Z",
+                    "endedAt": "2026-12-23T00:37:18.226Z",
+                    "input": {
+                      "shiftId": "2026-12-23T00-37-17-711Z"
+                    },
+                    "output": {
+                      "shiftId": "2026-12-23T00-37-17-711Z"
+                    }
+                  },
+                  {
+                    "nodeId": "scan",
+                    "kind": "tool",
+                    "status": "succeeded",
+                    "superstep": 1,
+                    "startedAt": "2026-12-23T00:37:18.747Z",
+                    "endedAt": "2026-12-23T00:37:19.584Z",
+                    "input": {
+                      "shiftId": "2026-12-23T00-37-17-711Z"
+                    },
+                    "output": {
+                      "id": "tool_call_b0fdd8ee-190b-4fb8-a5bc-87b1de2600d9",
+                      "name": "scanner",
+                      "ok": true,
+                      "content": {
+                        "source": "sonarqube:https://sonarcloud.io",
+                        "count": 1,
+                        "reused": false
+                      },
+                      "metadata": {
+                        "durationMs": 834
+                      }
+                    },
+                    "toolResult": {
+                      "id": "tool_call_b0fdd8ee-190b-4fb8-a5bc-87b1de2600d9",
+                      "name": "scanner",
+                      "ok": true,
+                      "content": {
+                        "source": "sonarqube:https://sonarcloud.io",
+                        "count": 1,
+                        "reused": false
+                      },
+                      "metadata": {
+                        "durationMs": 834
+                      }
+                    }
+                  },
+                  {
+                    "nodeId": "plan",
+                    "kind": "tool",
+                    "status": "succeeded",
+                    "superstep": 2,
+                    "startedAt": "2026-12-23T00:37:19.598Z",
+                    "endedAt": "2026-12-23T00:37:19.608Z",
+                    "input": {
+                      "id": "tool_call_b0fdd8ee-190b-4fb8-a5bc-87b1de2600d9",
+                      "name": "scanner",
+                      "ok": true,
+                      "content": {
+                        "source": "sonarqube:https://sonarcloud.io",
+                        "count": 1,
+                        "reused": false
+                      },
+                      "metadata": {
+                        "durationMs": 834
+                      }
+                    },
+                    "output": {
+                      "id": "tool_call_650eee2d-f1af-42b5-8994-d0b29be85814",
+                      "name": "fixer_plan",
+                      "ok": true,
+                      "content": {
+                        "picked": 1,
+                        "skipped": 0,
+                        "reused": false
+                      },
+                      "metadata": {
+                        "durationMs": 10
+                      }
+                    },
+                    "toolResult": {
+                      "id": "tool_call_650eee2d-f1af-42b5-8994-d0b29be85814",
+                      "name": "fixer_plan",
+                      "ok": true,
+                      "content": {
+                        "picked": 1,
+                        "skipped": 0,
+                        "reused": false
+                      },
+                      "metadata": {
+                        "durationMs": 10
+                      }
+                    }
+                  },
+                  {
+                    "nodeId": "fix",
+                    "kind": "tool",
+                    "status": "succeeded",
+                    "superstep": 3,
+                    "startedAt": "2026-12-23T00:37:19.619Z",
+                    "endedAt": "2026-12-23T00:44:14.239Z",
+                    "input": {
+                      "id": "tool_call_650eee2d-f1af-42b5-8994-d0b29be85814",
+                      "name": "fixer_plan",
+                      "ok": true,
+                      "content": {
+                        "picked": 1,
+                        "skipped": 0,
+                        "reused": false
+                      },
+                      "metadata": {
+                        "durationMs": 10
+                      }
+                    },
+                    "output": {
+                      "id": "tool_call_7a4969ea-763e-4b11-b064-6461b30a4835",
+                      "name": "fixer_fix",
+                      "ok": true,
+                      "content": {
+                        "handled": 1,
+                        "counts": {
+                          "failed": 1
+                        }
+                      },
+                      "metadata": {
+                        "durationMs": 414619
+                      }
+                    },
+                    "toolResult": {
+                      "id": "tool_call_7a4969ea-763e-4b11-b064-6461b30a4835",
+                      "name": "fixer_fix",
+                      "ok": true,
+                      "content": {
+                        "handled": 1,
+                        "counts": {
+                          "failed": 1
+                        }
+                      },
+                      "metadata": {
+                        "durationMs": 414619
+                      }
+                    }
+                  },
+                  {
+                    "nodeId": "report",
+                    "kind": "tool",
+                    "status": "succeeded",
+                    "superstep": 4,
+                    "startedAt": "2026-12-23T00:44:14.252Z",
+                    "endedAt": "2026-12-23T00:44:14.668Z",
+                    "input": {
+                      "id": "tool_call_7a4969ea-763e-4b11-b064-6461b30a4835",
+                      "name": "fixer_fix",
+                      "ok": true,
+                      "content": {
+                        "handled": 1,
+                        "counts": {
+                          "failed": 1
+                        }
+                      },
+                      "metadata": {
+                        "durationMs": 414619
+                      }
+                    },
+                    "output": {
+                      "id": "tool_call_1dbf456b-05a9-48ea-b719-bde1afb23eca",
+                      "name": "report",
+                      "ok": true,
+                      "content": {
+                        "report": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-report.md",
+                        "dashboard": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-dashboard.html",
+                        "fixed": 0,
+                        "failed": 1,
+                        "needsHuman": 0
+                      },
+                      "metadata": {
+                        "durationMs": 416
+                      }
+                    },
+                    "toolResult": {
+                      "id": "tool_call_1dbf456b-05a9-48ea-b719-bde1afb23eca",
+                      "name": "report",
+                      "ok": true,
+                      "content": {
+                        "report": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-report.md",
+                        "dashboard": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-dashboard.html",
+                        "fixed": 0,
+                        "failed": 1,
+                        "needsHuman": 0
+                      },
+                      "metadata": {
+                        "durationMs": 416
+                      }
+                    }
+                  },
+                  {
+                    "nodeId": "final",
+                    "kind": "output",
+                    "status": "succeeded",
+                    "superstep": 5,
+                    "startedAt": "2026-12-23T00:44:14.681Z",
+                    "endedAt": "2026-12-23T00:44:14.682Z",
+                    "input": {
+                      "report": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-report.md",
+                      "dashboard": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-dashboard.html",
+                      "fixed": 0,
+                      "failed": 1,
+                      "needsHuman": 0
+                    },
+                    "output": {
+                      "report": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-report.md",
+                      "dashboard": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-dashboard.html",
+                      "fixed": 0,
+                      "failed": 1,
+                      "needsHuman": 0
+                    }
+                  }
+                ]
+              },
+              "graphFingerprint": "017bb5ed79e8884c62b0f8895cab6bf80a68bf0b766b6de0a98f4942a6c733d9"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "memop_e61c820d-cb85-4ba7-8861-a6490af1ab8d",
+      "kind": "record.update",
+      "createdAt": "2026-12-23T00:44:14.689Z",
+      "memoryId": "mem_adf73017-0ec3-419f-abef-1ed3442126be",
+      "before": {
+        "id": "mem_adf73017-0ec3-419f-abef-1ed3442126be",
+        "kind": "working",
+        "scope": "workspace",
+        "workspaceId": "nightshift",
+        "content": "nightshift shift",
+        "tags": [
+          "nightshift",
+          "slot:shift"
+        ],
+        "importance": 1,
+        "createdAt": "2026-12-22T02:16:50.186Z",
+        "updatedAt": "2026-12-23T00:44:14.676Z",
+        "metadata": {
+          "slot": "shift",
+          "payload": {
+            "runId": "2026-12-22T02-16-50-184Z",
+            "status": "finished",
+            "live": true,
+            "startedAt": "2026-12-22T02:16:50.184Z",
+            "starts": [
+              {
+                "at": "2026-12-22T02:16:50.184Z",
+                "pid": 2409,
+                "mode": "fresh",
+                "live": true
+              }
+            ],
+            "signals": [],
+            "completedSteps": [
+              "input",
+              "scan",
+              "plan",
+              "fix",
+              "report"
+            ],
+            "endedAt": "2026-12-22T02:20:17.409Z",
+            "lastStatus": "succeeded"
+          }
+        }
+      },
+      "after": {
+        "id": "mem_adf73017-0ec3-419f-abef-1ed3442126be",
+        "kind": "working",
+        "scope": "workspace",
+        "workspaceId": "nightshift",
+        "content": "nightshift shift",
+        "tags": [
+          "nightshift",
+          "slot:shift"
+        ],
+        "importance": 1,
+        "createdAt": "2026-12-22T02:16:50.186Z",
+        "updatedAt": "2026-12-23T00:44:14.688Z",
+        "metadata": {
+          "slot": "shift",
+          "payload": {
+            "runId": "2026-12-22T02-16-50-184Z",
+            "status": "finished",
+            "live": true,
+            "startedAt": "2026-12-22T02:16:50.184Z",
+            "starts": [
+              {
+                "at": "2026-12-22T02:16:50.184Z",
+                "pid": 2409,
+                "mode": "fresh",
+                "live": true
+              }
+            ],
+            "signals": [],
+            "completedSteps": [
+              "input",
+              "scan",
+              "plan",
+              "fix",
+              "report",
+              "final"
+            ],
+            "endedAt": "2026-12-22T02:20:17.409Z",
+            "lastStatus": "succeeded"
+          }
+        }
+      }
+    },
+    {
+      "id": "memop_ee4b5b21-9459-4348-9ba9-32b59cee8062",
+      "kind": "record.update",
+      "createdAt": "2026-12-23T00:44:14.696Z",
+      "memoryId": "mem_6b283666-57a7-45c0-8100-ca0527cd2d17",
+      "before": {
+        "id": "mem_6b283666-57a7-45c0-8100-ca0527cd2d17",
+        "kind": "working",
+        "scope": "workspace",
+        "workspaceId": "nightshift",
+        "content": "nightshift checkpoint",
+        "tags": [
+          "nightshift",
+          "slot:checkpoint"
+        ],
+        "importance": 1,
+        "createdAt": "2026-12-22T02:16:50.283Z",
+        "updatedAt": "2026-12-23T00:44:14.683Z",
+        "metadata": {
+          "slot": "checkpoint",
+          "payload": {
+            "workflowRunId": "workflow_run_ee32277f-302d-4a37-bc27-684c683a0596",
+            "checkpoint": {
+              "id": "workflow_checkpoint_23424319-16ef-4eef-9151-90f841cc8596",
+              "phase": "after_superstep",
+              "superstep": 5,
+              "createdAt": "2026-12-23T00:44:14.682Z",
+              "completedNodeIds": [
+                "input",
+                "scan",
+                "plan",
+                "fix",
+                "report",
+                "final"
+              ],
+              "scheduledNodeIds": [
+                "input",
+                "scan",
+                "plan",
+                "fix",
+                "report",
+                "final"
+              ],
+              "matchedEdgeIds": [
+                "input-scan",
+                "scan-plan",
+                "plan-fix",
+                "fix-report",
+                "report-final"
+              ],
+              "nextNodeIds": [],
+              "state": {
+                "input": {
+                  "shiftId": "2026-12-23T00-37-17-711Z"
+                },
+                "nodes": {
+                  "input": {
+                    "shiftId": "2026-12-23T00-37-17-711Z"
+                  },
+                  "scan": {
+                    "id": "tool_call_b0fdd8ee-190b-4fb8-a5bc-87b1de2600d9",
+                    "name": "scanner",
+                    "ok": true,
+                    "content": {
+                      "source": "sonarqube:https://sonarcloud.io",
+                      "count": 1,
+                      "reused": false
+                    },
+                    "metadata": {
+                      "durationMs": 834
+                    }
+                  },
+                  "plan": {
+                    "id": "tool_call_650eee2d-f1af-42b5-8994-d0b29be85814",
+                    "name": "fixer_plan",
+                    "ok": true,
+                    "content": {
+                      "picked": 1,
+                      "skipped": 0,
+                      "reused": false
+                    },
+                    "metadata": {
+                      "durationMs": 10
+                    }
+                  },
+                  "fix": {
+                    "id": "tool_call_7a4969ea-763e-4b11-b064-6461b30a4835",
+                    "name": "fixer_fix",
+                    "ok": true,
+                    "content": {
+                      "handled": 1,
+                      "counts": {
+                        "failed": 1
+                      }
+                    },
+                    "metadata": {
+                      "durationMs": 414619
+                    }
+                  },
+                  "report": {
+                    "id": "tool_call_1dbf456b-05a9-48ea-b719-bde1afb23eca",
+                    "name": "report",
+                    "ok": true,
+                    "content": {
+                      "report": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-report.md",
+                      "dashboard": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-dashboard.html",
+                      "fixed": 0,
+                      "failed": 1,
+                      "needsHuman": 0
+                    },
+                    "metadata": {
+                      "durationMs": 416
+                    }
+                  },
+                  "final": {
+                    "report": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-report.md",
+                    "dashboard": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-dashboard.html",
+                    "fixed": 0,
+                    "failed": 1,
+                    "needsHuman": 0
+                  }
+                },
+                "steps": [
+                  {
+                    "nodeId": "input",
+                    "kind": "input",
+                    "status": "succeeded",
+                    "superstep": 0,
+                    "startedAt": "2026-12-23T00:37:18.224Z",
+                    "endedAt": "2026-12-23T00:37:18.226Z",
+                    "input": {
+                      "shiftId": "2026-12-23T00-37-17-711Z"
+                    },
+                    "output": {
+                      "shiftId": "2026-12-23T00-37-17-711Z"
+                    }
+                  },
+                  {
+                    "nodeId": "scan",
+                    "kind": "tool",
+                    "status": "succeeded",
+                    "superstep": 1,
+                    "startedAt": "2026-12-23T00:37:18.747Z",
+                    "endedAt": "2026-12-23T00:37:19.584Z",
+                    "input": {
+                      "shiftId": "2026-12-23T00-37-17-711Z"
+                    },
+                    "output": {
+                      "id": "tool_call_b0fdd8ee-190b-4fb8-a5bc-87b1de2600d9",
+                      "name": "scanner",
+                      "ok": true,
+                      "content": {
+                        "source": "sonarqube:https://sonarcloud.io",
+                        "count": 1,
+                        "reused": false
+                      },
+                      "metadata": {
+                        "durationMs": 834
+                      }
+                    },
+                    "toolResult": {
+                      "id": "tool_call_b0fdd8ee-190b-4fb8-a5bc-87b1de2600d9",
+                      "name": "scanner",
+                      "ok": true,
+                      "content": {
+                        "source": "sonarqube:https://sonarcloud.io",
+                        "count": 1,
+                        "reused": false
+                      },
+                      "metadata": {
+                        "durationMs": 834
+                      }
+                    }
+                  },
+                  {
+                    "nodeId": "plan",
+                    "kind": "tool",
+                    "status": "succeeded",
+                    "superstep": 2,
+                    "startedAt": "2026-12-23T00:37:19.598Z",
+                    "endedAt": "2026-12-23T00:37:19.608Z",
+                    "input": {
+                      "id": "tool_call_b0fdd8ee-190b-4fb8-a5bc-87b1de2600d9",
+                      "name": "scanner",
+                      "ok": true,
+                      "content": {
+                        "source": "sonarqube:https://sonarcloud.io",
+                        "count": 1,
+                        "reused": false
+                      },
+                      "metadata": {
+                        "durationMs": 834
+                      }
+                    },
+                    "output": {
+                      "id": "tool_call_650eee2d-f1af-42b5-8994-d0b29be85814",
+                      "name": "fixer_plan",
+                      "ok": true,
+                      "content": {
+                        "picked": 1,
+                        "skipped": 0,
+                        "reused": false
+                      },
+                      "metadata": {
+                        "durationMs": 10
+                      }
+                    },
+                    "toolResult": {
+                      "id": "tool_call_650eee2d-f1af-42b5-8994-d0b29be85814",
+                      "name": "fixer_plan",
+                      "ok": true,
+                      "content": {
+                        "picked": 1,
+                        "skipped": 0,
+                        "reused": false
+                      },
+                      "metadata": {
+                        "durationMs": 10
+                      }
+                    }
+                  },
+                  {
+                    "nodeId": "fix",
+                    "kind": "tool",
+                    "status": "succeeded",
+                    "superstep": 3,
+                    "startedAt": "2026-12-23T00:37:19.619Z",
+                    "endedAt": "2026-12-23T00:44:14.239Z",
+                    "input": {
+                      "id": "tool_call_650eee2d-f1af-42b5-8994-d0b29be85814",
+                      "name": "fixer_plan",
+                      "ok": true,
+                      "content": {
+                        "picked": 1,
+                        "skipped": 0,
+                        "reused": false
+                      },
+                      "metadata": {
+                        "durationMs": 10
+                      }
+                    },
+                    "output": {
+                      "id": "tool_call_7a4969ea-763e-4b11-b064-6461b30a4835",
+                      "name": "fixer_fix",
+                      "ok": true,
+                      "content": {
+                        "handled": 1,
+                        "counts": {
+                          "failed": 1
+                        }
+                      },
+                      "metadata": {
+                        "durationMs": 414619
+                      }
+                    },
+                    "toolResult": {
+                      "id": "tool_call_7a4969ea-763e-4b11-b064-6461b30a4835",
+                      "name": "fixer_fix",
+                      "ok": true,
+                      "content": {
+                        "handled": 1,
+                        "counts": {
+                          "failed": 1
+                        }
+                      },
+                      "metadata": {
+                        "durationMs": 414619
+                      }
+                    }
+                  },
+                  {
+                    "nodeId": "report",
+                    "kind": "tool",
+                    "status": "succeeded",
+                    "superstep": 4,
+                    "startedAt": "2026-12-23T00:44:14.252Z",
+                    "endedAt": "2026-12-23T00:44:14.668Z",
+                    "input": {
+                      "id": "tool_call_7a4969ea-763e-4b11-b064-6461b30a4835",
+                      "name": "fixer_fix",
+                      "ok": true,
+                      "content": {
+                        "handled": 1,
+                        "counts": {
+                          "failed": 1
+                        }
+                      },
+                      "metadata": {
+                        "durationMs": 414619
+                      }
+                    },
+                    "output": {
+                      "id": "tool_call_1dbf456b-05a9-48ea-b719-bde1afb23eca",
+                      "name": "report",
+                      "ok": true,
+                      "content": {
+                        "report": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-report.md",
+                        "dashboard": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-dashboard.html",
+                        "fixed": 0,
+                        "failed": 1,
+                        "needsHuman": 0
+                      },
+                      "metadata": {
+                        "durationMs": 416
+                      }
+                    },
+                    "toolResult": {
+                      "id": "tool_call_1dbf456b-05a9-48ea-b719-bde1afb23eca",
+                      "name": "report",
+                      "ok": true,
+                      "content": {
+                        "report": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-report.md",
+                        "dashboard": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-dashboard.html",
+                        "fixed": 0,
+                        "failed": 1,
+                        "needsHuman": 0
+                      },
+                      "metadata": {
+                        "durationMs": 416
+                      }
+                    }
+                  },
+                  {
+                    "nodeId": "final",
+                    "kind": "output",
+                    "status": "succeeded",
+                    "superstep": 5,
+                    "startedAt": "2026-12-23T00:44:14.681Z",
+                    "endedAt": "2026-12-23T00:44:14.682Z",
+                    "input": {
+                      "report": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-report.md",
+                      "dashboard": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-dashboard.html",
+                      "fixed": 0,
+                      "failed": 1,
+                      "needsHuman": 0
+                    },
+                    "output": {
+                      "report": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-report.md",
+                      "dashboard": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-dashboard.html",
+                      "fixed": 0,
+                      "failed": 1,
+                      "needsHuman": 0
+                    }
+                  }
+                ]
+              },
+              "graphFingerprint": "017bb5ed79e8884c62b0f8895cab6bf80a68bf0b766b6de0a98f4942a6c733d9"
+            }
+          }
+        }
+      },
+      "after": {
+        "id": "mem_6b283666-57a7-45c0-8100-ca0527cd2d17",
+        "kind": "working",
+        "scope": "workspace",
+        "workspaceId": "nightshift",
+        "content": "nightshift checkpoint",
+        "tags": [
+          "nightshift",
+          "slot:checkpoint"
+        ],
+        "importance": 1,
+        "createdAt": "2026-12-22T02:16:50.283Z",
+        "updatedAt": "2026-12-23T00:44:14.695Z",
+        "metadata": {
+          "slot": "checkpoint",
+          "payload": {
+            "workflowRunId": "workflow_run_ee32277f-302d-4a37-bc27-684c683a0596",
+            "checkpoint": {
+              "id": "workflow_checkpoint_20f49b9a-de69-4a16-b402-6bd1e142f5a9",
+              "phase": "finished",
+              "superstep": 5,
+              "createdAt": "2026-12-23T00:44:14.693Z",
+              "completedNodeIds": [
+                "input",
+                "scan",
+                "plan",
+                "fix",
+                "report",
+                "final"
+              ],
+              "scheduledNodeIds": [
+                "input",
+                "scan",
+                "plan",
+                "fix",
+                "report",
+                "final"
+              ],
+              "matchedEdgeIds": [
+                "input-scan",
+                "scan-plan",
+                "plan-fix",
+                "fix-report",
+                "report-final"
+              ],
+              "nextNodeIds": [],
+              "state": {
+                "input": {
+                  "shiftId": "2026-12-23T00-37-17-711Z"
+                },
+                "nodes": {
+                  "input": {
+                    "shiftId": "2026-12-23T00-37-17-711Z"
+                  },
+                  "scan": {
+                    "id": "tool_call_b0fdd8ee-190b-4fb8-a5bc-87b1de2600d9",
+                    "name": "scanner",
+                    "ok": true,
+                    "content": {
+                      "source": "sonarqube:https://sonarcloud.io",
+                      "count": 1,
+                      "reused": false
+                    },
+                    "metadata": {
+                      "durationMs": 834
+                    }
+                  },
+                  "plan": {
+                    "id": "tool_call_650eee2d-f1af-42b5-8994-d0b29be85814",
+                    "name": "fixer_plan",
+                    "ok": true,
+                    "content": {
+                      "picked": 1,
+                      "skipped": 0,
+                      "reused": false
+                    },
+                    "metadata": {
+                      "durationMs": 10
+                    }
+                  },
+                  "fix": {
+                    "id": "tool_call_7a4969ea-763e-4b11-b064-6461b30a4835",
+                    "name": "fixer_fix",
+                    "ok": true,
+                    "content": {
+                      "handled": 1,
+                      "counts": {
+                        "failed": 1
+                      }
+                    },
+                    "metadata": {
+                      "durationMs": 414619
+                    }
+                  },
+                  "report": {
+                    "id": "tool_call_1dbf456b-05a9-48ea-b719-bde1afb23eca",
+                    "name": "report",
+                    "ok": true,
+                    "content": {
+                      "report": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-report.md",
+                      "dashboard": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-dashboard.html",
+                      "fixed": 0,
+                      "failed": 1,
+                      "needsHuman": 0
+                    },
+                    "metadata": {
+                      "durationMs": 416
+                    }
+                  },
+                  "final": {
+                    "report": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-report.md",
+                    "dashboard": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-dashboard.html",
+                    "fixed": 0,
+                    "failed": 1,
+                    "needsHuman": 0
+                  }
+                },
+                "steps": [
+                  {
+                    "nodeId": "input",
+                    "kind": "input",
+                    "status": "succeeded",
+                    "superstep": 0,
+                    "startedAt": "2026-12-23T00:37:18.224Z",
+                    "endedAt": "2026-12-23T00:37:18.226Z",
+                    "input": {
+                      "shiftId": "2026-12-23T00-37-17-711Z"
+                    },
+                    "output": {
+                      "shiftId": "2026-12-23T00-37-17-711Z"
+                    }
+                  },
+                  {
+                    "nodeId": "scan",
+                    "kind": "tool",
+                    "status": "succeeded",
+                    "superstep": 1,
+                    "startedAt": "2026-12-23T00:37:18.747Z",
+                    "endedAt": "2026-12-23T00:37:19.584Z",
+                    "input": {
+                      "shiftId": "2026-12-23T00-37-17-711Z"
+                    },
+                    "output": {
+                      "id": "tool_call_b0fdd8ee-190b-4fb8-a5bc-87b1de2600d9",
+                      "name": "scanner",
+                      "ok": true,
+                      "content": {
+                        "source": "sonarqube:https://sonarcloud.io",
+                        "count": 1,
+                        "reused": false
+                      },
+                      "metadata": {
+                        "durationMs": 834
+                      }
+                    },
+                    "toolResult": {
+                      "id": "tool_call_b0fdd8ee-190b-4fb8-a5bc-87b1de2600d9",
+                      "name": "scanner",
+                      "ok": true,
+                      "content": {
+                        "source": "sonarqube:https://sonarcloud.io",
+                        "count": 1,
+                        "reused": false
+                      },
+                      "metadata": {
+                        "durationMs": 834
+                      }
+                    }
+                  },
+                  {
+                    "nodeId": "plan",
+                    "kind": "tool",
+                    "status": "succeeded",
+                    "superstep": 2,
+                    "startedAt": "2026-12-23T00:37:19.598Z",
+                    "endedAt": "2026-12-23T00:37:19.608Z",
+                    "input": {
+                      "id": "tool_call_b0fdd8ee-190b-4fb8-a5bc-87b1de2600d9",
+                      "name": "scanner",
+                      "ok": true,
+                      "content": {
+                        "source": "sonarqube:https://sonarcloud.io",
+                        "count": 1,
+                        "reused": false
+                      },
+                      "metadata": {
+                        "durationMs": 834
+                      }
+                    },
+                    "output": {
+                      "id": "tool_call_650eee2d-f1af-42b5-8994-d0b29be85814",
+                      "name": "fixer_plan",
+                      "ok": true,
+                      "content": {
+                        "picked": 1,
+                        "skipped": 0,
+                        "reused": false
+                      },
+                      "metadata": {
+                        "durationMs": 10
+                      }
+                    },
+                    "toolResult": {
+                      "id": "tool_call_650eee2d-f1af-42b5-8994-d0b29be85814",
+                      "name": "fixer_plan",
+                      "ok": true,
+                      "content": {
+                        "picked": 1,
+                        "skipped": 0,
+                        "reused": false
+                      },
+                      "metadata": {
+                        "durationMs": 10
+                      }
+                    }
+                  },
+                  {
+                    "nodeId": "fix",
+                    "kind": "tool",
+                    "status": "succeeded",
+                    "superstep": 3,
+                    "startedAt": "2026-12-23T00:37:19.619Z",
+                    "endedAt": "2026-12-23T00:44:14.239Z",
+                    "input": {
+                      "id": "tool_call_650eee2d-f1af-42b5-8994-d0b29be85814",
+                      "name": "fixer_plan",
+                      "ok": true,
+                      "content": {
+                        "picked": 1,
+                        "skipped": 0,
+                        "reused": false
+                      },
+                      "metadata": {
+                        "durationMs": 10
+                      }
+                    },
+                    "output": {
+                      "id": "tool_call_7a4969ea-763e-4b11-b064-6461b30a4835",
+                      "name": "fixer_fix",
+                      "ok": true,
+                      "content": {
+                        "handled": 1,
+                        "counts": {
+                          "failed": 1
+                        }
+                      },
+                      "metadata": {
+                        "durationMs": 414619
+                      }
+                    },
+                    "toolResult": {
+                      "id": "tool_call_7a4969ea-763e-4b11-b064-6461b30a4835",
+                      "name": "fixer_fix",
+                      "ok": true,
+                      "content": {
+                        "handled": 1,
+                        "counts": {
+                          "failed": 1
+                        }
+                      },
+                      "metadata": {
+                        "durationMs": 414619
+                      }
+                    }
+                  },
+                  {
+                    "nodeId": "report",
+                    "kind": "tool",
+                    "status": "succeeded",
+                    "superstep": 4,
+                    "startedAt": "2026-12-23T00:44:14.252Z",
+                    "endedAt": "2026-12-23T00:44:14.668Z",
+                    "input": {
+                      "id": "tool_call_7a4969ea-763e-4b11-b064-6461b30a4835",
+                      "name": "fixer_fix",
+                      "ok": true,
+                      "content": {
+                        "handled": 1,
+                        "counts": {
+                          "failed": 1
+                        }
+                      },
+                      "metadata": {
+                        "durationMs": 414619
+                      }
+                    },
+                    "output": {
+                      "id": "tool_call_1dbf456b-05a9-48ea-b719-bde1afb23eca",
+                      "name": "report",
+                      "ok": true,
+                      "content": {
+                        "report": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-report.md",
+                        "dashboard": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-dashboard.html",
+                        "fixed": 0,
+                        "failed": 1,
+                        "needsHuman": 0
+                      },
+                      "metadata": {
+                        "durationMs": 416
+                      }
+                    },
+                    "toolResult": {
+                      "id": "tool_call_1dbf456b-05a9-48ea-b719-bde1afb23eca",
+                      "name": "report",
+                      "ok": true,
+                      "content": {
+                        "report": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-report.md",
+                        "dashboard": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-dashboard.html",
+                        "fixed": 0,
+                        "failed": 1,
+                        "needsHuman": 0
+                      },
+                      "metadata": {
+                        "durationMs": 416
+                      }
+                    }
+                  },
+                  {
+                    "nodeId": "final",
+                    "kind": "output",
+                    "status": "succeeded",
+                    "superstep": 5,
+                    "startedAt": "2026-12-23T00:44:14.681Z",
+                    "endedAt": "2026-12-23T00:44:14.682Z",
+                    "input": {
+                      "report": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-report.md",
+                      "dashboard": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-dashboard.html",
+                      "fixed": 0,
+                      "failed": 1,
+                      "needsHuman": 0
+                    },
+                    "output": {
+                      "report": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-report.md",
+                      "dashboard": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-dashboard.html",
+                      "fixed": 0,
+                      "failed": 1,
+                      "needsHuman": 0
+                    }
+                  }
+                ]
+              },
+              "graphFingerprint": "017bb5ed79e8884c62b0f8895cab6bf80a68bf0b766b6de0a98f4942a6c733d9"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "memop_2d4bb047-9367-483e-a060-f66331795123",
+      "kind": "record.update",
+      "createdAt": "2026-12-23T00:44:14.700Z",
+      "memoryId": "mem_adf73017-0ec3-419f-abef-1ed3442126be",
+      "before": {
+        "id": "mem_adf73017-0ec3-419f-abef-1ed3442126be",
+        "kind": "working",
+        "scope": "workspace",
+        "workspaceId": "nightshift",
+        "content": "nightshift shift",
+        "tags": [
+          "nightshift",
+          "slot:shift"
+        ],
+        "importance": 1,
+        "createdAt": "2026-12-22T02:16:50.186Z",
+        "updatedAt": "2026-12-23T00:44:14.688Z",
+        "metadata": {
+          "slot": "shift",
+          "payload": {
+            "runId": "2026-12-22T02-16-50-184Z",
+            "status": "finished",
+            "live": true,
+            "startedAt": "2026-12-22T02:16:50.184Z",
+            "starts": [
+              {
+                "at": "2026-12-22T02:16:50.184Z",
+                "pid": 2409,
+                "mode": "fresh",
+                "live": true
+              }
+            ],
+            "signals": [],
+            "completedSteps": [
+              "input",
+              "scan",
+              "plan",
+              "fix",
+              "report",
+              "final"
+            ],
+            "endedAt": "2026-12-22T02:20:17.409Z",
+            "lastStatus": "succeeded"
+          }
+        }
+      },
+      "after": {
+        "id": "mem_adf73017-0ec3-419f-abef-1ed3442126be",
+        "kind": "working",
+        "scope": "workspace",
+        "workspaceId": "nightshift",
+        "content": "nightshift shift",
+        "tags": [
+          "nightshift",
+          "slot:shift"
+        ],
+        "importance": 1,
+        "createdAt": "2026-12-22T02:16:50.186Z",
+        "updatedAt": "2026-12-23T00:44:14.700Z",
+        "metadata": {
+          "slot": "shift",
+          "payload": {
+            "runId": "2026-12-22T02-16-50-184Z",
+            "status": "finished",
+            "live": true,
+            "startedAt": "2026-12-22T02:16:50.184Z",
+            "starts": [
+              {
+                "at": "2026-12-22T02:16:50.184Z",
+                "pid": 2409,
+                "mode": "fresh",
+                "live": true
+              }
+            ],
+            "signals": [],
+            "completedSteps": [
+              "input",
+              "scan",
+              "plan",
+              "fix",
+              "report",
+              "final"
+            ],
+            "endedAt": "2026-12-22T02:20:17.409Z",
+            "lastStatus": "succeeded"
+          }
+        }
+      }
+    },
+    {
+      "id": "memop_54a048a5-e8f4-4865-bb5b-11bb25dff138",
+      "kind": "record.update",
+      "createdAt": "2026-12-23T00:44:14.707Z",
+      "memoryId": "mem_adf73017-0ec3-419f-abef-1ed3442126be",
+      "before": {
+        "id": "mem_adf73017-0ec3-419f-abef-1ed3442126be",
+        "kind": "working",
+        "scope": "workspace",
+        "workspaceId": "nightshift",
+        "content": "nightshift shift",
+        "tags": [
+          "nightshift",
+          "slot:shift"
+        ],
+        "importance": 1,
+        "createdAt": "2026-12-22T02:16:50.186Z",
+        "updatedAt": "2026-12-23T00:44:14.700Z",
+        "metadata": {
+          "slot": "shift",
+          "payload": {
+            "runId": "2026-12-22T02-16-50-184Z",
+            "status": "finished",
+            "live": true,
+            "startedAt": "2026-12-22T02:16:50.184Z",
+            "starts": [
+              {
+                "at": "2026-12-22T02:16:50.184Z",
+                "pid": 2409,
+                "mode": "fresh",
+                "live": true
+              }
+            ],
+            "signals": [],
+            "completedSteps": [
+              "input",
+              "scan",
+              "plan",
+              "fix",
+              "report",
+              "final"
+            ],
+            "endedAt": "2026-12-22T02:20:17.409Z",
+            "lastStatus": "succeeded"
+          }
+        }
+      },
+      "after": {
+        "id": "mem_adf73017-0ec3-419f-abef-1ed3442126be",
+        "kind": "working",
+        "scope": "workspace",
+        "workspaceId": "nightshift",
+        "content": "nightshift shift",
+        "tags": [
+          "nightshift",
+          "slot:shift"
+        ],
+        "importance": 1,
+        "createdAt": "2026-12-22T02:16:50.186Z",
+        "updatedAt": "2026-12-23T00:44:14.707Z",
+        "metadata": {
+          "slot": "shift",
+          "payload": {
+            "runId": "2026-12-22T02-16-50-184Z",
+            "status": "finished",
+            "live": true,
+            "startedAt": "2026-12-22T02:16:50.184Z",
+            "starts": [
+              {
+                "at": "2026-12-22T02:16:50.184Z",
+                "pid": 2409,
+                "mode": "fresh",
+                "live": true
+              }
+            ],
+            "signals": [],
+            "completedSteps": [
+              "input",
+              "scan",
+              "plan",
+              "fix",
+              "report",
+              "final"
+            ],
+            "endedAt": "2026-12-23T00:44:14.705Z",
             "lastStatus": "succeeded"
           }
         }

@@ -1,10 +1,10 @@
 {
-  "workflowRunId": "workflow_run_5de8c778-caba-4127-bee9-338c804f40a2",
+  "workflowRunId": "workflow_run_ee32277f-302d-4a37-bc27-684c683a0596",
   "checkpoint": {
-    "id": "workflow_checkpoint_996de018-cd2b-42b3-9478-96636199f695",
+    "id": "workflow_checkpoint_20f49b9a-de69-4a16-b402-6bd1e142f5a9",
     "phase": "finished",
     "superstep": 5,
-    "createdAt": "2026-12-22T02:20:17.400Z",
+    "createdAt": "2026-12-23T00:44:14.693Z",
     "completedNodeIds": [
       "input",
       "scan",
@@ -31,14 +31,14 @@
     "nextNodeIds": [],
     "state": {
       "input": {
-        "shiftId": "2026-12-22T02-16-50-184Z"
+        "shiftId": "2026-12-23T00-37-17-711Z"
       },
       "nodes": {
         "input": {
-          "shiftId": "2026-12-22T02-16-50-184Z"
+          "shiftId": "2026-12-23T00-37-17-711Z"
         },
         "scan": {
-          "id": "tool_call_67aa3c48-f4b5-4022-956b-403c2810c6ef",
+          "id": "tool_call_b0fdd8ee-190b-4fb8-a5bc-87b1de2600d9",
           "name": "scanner",
           "ok": true,
           "content": {
@@ -47,11 +47,11 @@
             "reused": false
           },
           "metadata": {
-            "durationMs": 523
+            "durationMs": 834
           }
         },
         "plan": {
-          "id": "tool_call_994be440-f11e-4d70-be9d-22d430291d32",
+          "id": "tool_call_650eee2d-f1af-42b5-8994-d0b29be85814",
           "name": "fixer_plan",
           "ok": true,
           "content": {
@@ -60,11 +60,11 @@
             "reused": false
           },
           "metadata": {
-            "durationMs": 7
+            "durationMs": 10
           }
         },
         "fix": {
-          "id": "tool_call_44777d22-ff6b-49e1-845e-0b3756d85260",
+          "id": "tool_call_7a4969ea-763e-4b11-b064-6461b30a4835",
           "name": "fixer_fix",
           "ok": true,
           "content": {
@@ -74,11 +74,11 @@
             }
           },
           "metadata": {
-            "durationMs": 206132
+            "durationMs": 414619
           }
         },
         "report": {
-          "id": "tool_call_28140db5-6977-4b9e-81a8-664d79339399",
+          "id": "tool_call_1dbf456b-05a9-48ea-b719-bde1afb23eca",
           "name": "report",
           "ok": true,
           "content": {
@@ -89,7 +89,7 @@
             "needsHuman": 0
           },
           "metadata": {
-            "durationMs": 326
+            "durationMs": 416
           }
         },
         "final": {
@@ -106,13 +106,13 @@
           "kind": "input",
           "status": "succeeded",
           "superstep": 0,
-          "startedAt": "2026-12-22T02:16:50.279Z",
-          "endedAt": "2026-12-22T02:16:50.282Z",
+          "startedAt": "2026-12-23T00:37:18.224Z",
+          "endedAt": "2026-12-23T00:37:18.226Z",
           "input": {
-            "shiftId": "2026-12-22T02-16-50-184Z"
+            "shiftId": "2026-12-23T00-37-17-711Z"
           },
           "output": {
-            "shiftId": "2026-12-22T02-16-50-184Z"
+            "shiftId": "2026-12-23T00-37-17-711Z"
           }
         },
         {
@@ -120,13 +120,13 @@
           "kind": "tool",
           "status": "succeeded",
           "superstep": 1,
-          "startedAt": "2026-12-22T02:16:50.353Z",
-          "endedAt": "2026-12-22T02:16:50.878Z",
+          "startedAt": "2026-12-23T00:37:18.747Z",
+          "endedAt": "2026-12-23T00:37:19.584Z",
           "input": {
-            "shiftId": "2026-12-22T02-16-50-184Z"
+            "shiftId": "2026-12-23T00-37-17-711Z"
           },
           "output": {
-            "id": "tool_call_67aa3c48-f4b5-4022-956b-403c2810c6ef",
+            "id": "tool_call_b0fdd8ee-190b-4fb8-a5bc-87b1de2600d9",
             "name": "scanner",
             "ok": true,
             "content": {
@@ -135,11 +135,11 @@
               "reused": false
             },
             "metadata": {
-              "durationMs": 523
+              "durationMs": 834
             }
           },
           "toolResult": {
-            "id": "tool_call_67aa3c48-f4b5-4022-956b-403c2810c6ef",
+            "id": "tool_call_b0fdd8ee-190b-4fb8-a5bc-87b1de2600d9",
             "name": "scanner",
             "ok": true,
             "content": {
@@ -148,7 +148,7 @@
               "reused": false
             },
             "metadata": {
-              "durationMs": 523
+              "durationMs": 834
             }
           }
         },
@@ -157,10 +157,10 @@
           "kind": "tool",
           "status": "succeeded",
           "superstep": 2,
-          "startedAt": "2026-12-22T02:16:50.890Z",
-          "endedAt": "2026-12-22T02:16:50.897Z",
+          "startedAt": "2026-12-23T00:37:19.598Z",
+          "endedAt": "2026-12-23T00:37:19.608Z",
           "input": {
-            "id": "tool_call_67aa3c48-f4b5-4022-956b-403c2810c6ef",
+            "id": "tool_call_b0fdd8ee-190b-4fb8-a5bc-87b1de2600d9",
             "name": "scanner",
             "ok": true,
             "content": {
@@ -169,11 +169,11 @@
               "reused": false
             },
             "metadata": {
-              "durationMs": 523
+              "durationMs": 834
             }
           },
           "output": {
-            "id": "tool_call_994be440-f11e-4d70-be9d-22d430291d32",
+            "id": "tool_call_650eee2d-f1af-42b5-8994-d0b29be85814",
             "name": "fixer_plan",
             "ok": true,
             "content": {
@@ -182,11 +182,11 @@
               "reused": false
             },
             "metadata": {
-              "durationMs": 7
+              "durationMs": 10
             }
           },
           "toolResult": {
-            "id": "tool_call_994be440-f11e-4d70-be9d-22d430291d32",
+            "id": "tool_call_650eee2d-f1af-42b5-8994-d0b29be85814",
             "name": "fixer_plan",
             "ok": true,
             "content": {
@@ -195,7 +195,7 @@
               "reused": false
             },
             "metadata": {
-              "durationMs": 7
+              "durationMs": 10
             }
           }
         },
@@ -204,10 +204,10 @@
           "kind": "tool",
           "status": "succeeded",
           "superstep": 3,
-          "startedAt": "2026-12-22T02:16:50.909Z",
-          "endedAt": "2026-12-22T02:20:17.042Z",
+          "startedAt": "2026-12-23T00:37:19.619Z",
+          "endedAt": "2026-12-23T00:44:14.239Z",
           "input": {
-            "id": "tool_call_994be440-f11e-4d70-be9d-22d430291d32",
+            "id": "tool_call_650eee2d-f1af-42b5-8994-d0b29be85814",
             "name": "fixer_plan",
             "ok": true,
             "content": {
@@ -216,11 +216,11 @@
               "reused": false
             },
             "metadata": {
-              "durationMs": 7
+              "durationMs": 10
             }
           },
           "output": {
-            "id": "tool_call_44777d22-ff6b-49e1-845e-0b3756d85260",
+            "id": "tool_call_7a4969ea-763e-4b11-b064-6461b30a4835",
             "name": "fixer_fix",
             "ok": true,
             "content": {
@@ -230,11 +230,11 @@
               }
             },
             "metadata": {
-              "durationMs": 206132
+              "durationMs": 414619
             }
           },
           "toolResult": {
-            "id": "tool_call_44777d22-ff6b-49e1-845e-0b3756d85260",
+            "id": "tool_call_7a4969ea-763e-4b11-b064-6461b30a4835",
             "name": "fixer_fix",
             "ok": true,
             "content": {
@@ -244,7 +244,7 @@
               }
             },
             "metadata": {
-              "durationMs": 206132
+              "durationMs": 414619
             }
           }
         },
@@ -253,10 +253,10 @@
           "kind": "tool",
           "status": "succeeded",
           "superstep": 4,
-          "startedAt": "2026-12-22T02:20:17.052Z",
-          "endedAt": "2026-12-22T02:20:17.379Z",
+          "startedAt": "2026-12-23T00:44:14.252Z",
+          "endedAt": "2026-12-23T00:44:14.668Z",
           "input": {
-            "id": "tool_call_44777d22-ff6b-49e1-845e-0b3756d85260",
+            "id": "tool_call_7a4969ea-763e-4b11-b064-6461b30a4835",
             "name": "fixer_fix",
             "ok": true,
             "content": {
@@ -266,11 +266,11 @@
               }
             },
             "metadata": {
-              "durationMs": 206132
+              "durationMs": 414619
             }
           },
           "output": {
-            "id": "tool_call_28140db5-6977-4b9e-81a8-664d79339399",
+            "id": "tool_call_1dbf456b-05a9-48ea-b719-bde1afb23eca",
             "name": "report",
             "ok": true,
             "content": {
@@ -281,11 +281,11 @@
               "needsHuman": 0
             },
             "metadata": {
-              "durationMs": 326
+              "durationMs": 416
             }
           },
           "toolResult": {
-            "id": "tool_call_28140db5-6977-4b9e-81a8-664d79339399",
+            "id": "tool_call_1dbf456b-05a9-48ea-b719-bde1afb23eca",
             "name": "report",
             "ok": true,
             "content": {
@@ -296,7 +296,7 @@
               "needsHuman": 0
             },
             "metadata": {
-              "durationMs": 326
+              "durationMs": 416
             }
           }
         },
@@ -305,8 +305,8 @@
           "kind": "output",
           "status": "succeeded",
           "superstep": 5,
-          "startedAt": "2026-12-22T02:20:17.389Z",
-          "endedAt": "2026-12-22T02:20:17.390Z",
+          "startedAt": "2026-12-23T00:44:14.681Z",
+          "endedAt": "2026-12-23T00:44:14.682Z",
           "input": {
             "report": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-report.md",
             "dashboard": "/home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE/reports/morning-dashboard.html",
