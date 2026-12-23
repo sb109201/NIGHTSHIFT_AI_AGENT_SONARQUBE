@@ -12,10 +12,12 @@ const TYPES = {
   ".txt": "text/plain; charset=utf-8",
   ".md": "text/plain; charset=utf-8",
   ".m4a": "audio/mp4",
-  ".json": "application/json; charset=utf-8"
+  ".json": "application/json; charset=utf-8",
+  ".png": "image/png"
 };
 
 const LINKS = [
+  ["workflow.html", "Interactive workflow", "Click through a real night and the pull-the-plug test, stage by stage."],
   ["morning-dashboard.html", "Morning dashboard", "Issues, quality gate, pipeline steps and timeline for the last shift."],
   ["morning-comic.html", "Night recap", "The shift told as a short illustrated story."],
   ["morning-report.md", "Morning report", "The full written report, in Markdown."],
