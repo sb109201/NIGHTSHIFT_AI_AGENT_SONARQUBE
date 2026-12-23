@@ -112,6 +112,7 @@ Or run the automated version. It uses a scratch folder and checks that the scann
 
 ```sh
 npm test                                # SIGTERM resume, crash restart, Omega memory restore
+npm run coverage                        # same tests, and writes coverage/lcov.info for SonarQube
 node scripts/pull-the-plug.mjs --hard   # SIGKILL, no handler runs
 ```
 
