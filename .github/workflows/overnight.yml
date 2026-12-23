@@ -138,11 +138,47 @@ jobs:
           git diff > runs/tirion-fixes.patch
           git status --short > runs/tirion-fixes.status
 
+      - name: Commit Tirion edits on a review branch
+        # Tirion's own GitHub account authors these commits, so Tirion is credited once a person merges one into main.
+        # Set the repo variables TIRION_GIT_NAME and TIRION_GIT_EMAIL (the account's noreply address) to turn this on.
+        # The commit goes to tirion/fixes-<run id>, never to main, and the working tree is left as it was.
+        if: always()
+        env:
+          TIRION_GIT_NAME: ${{ vars.TIRION_GIT_NAME }}
+          TIRION_GIT_EMAIL: ${{ vars.TIRION_GIT_EMAIL }}
+        run: |
+          set -euo pipefail
+          if [ -z "${TIRION_GIT_NAME}" ] || [ -z "${TIRION_GIT_EMAIL}" ]; then
+            echo "TIRION_GIT_NAME or TIRION_GIT_EMAIL is not set; Tirion edits stay in runs/tirion-fixes.patch only."
+            exit 0
+          fi
+          # Build the commit in a separate index so the publish step below still sees only reports/, state/, runs/.
+          export GIT_INDEX_FILE="$RUNNER_TEMP/tirion-index"
+          git read-tree HEAD
+          git add -A -- . ':(exclude)reports' ':(exclude)state' ':(exclude)runs'
+          tree="$(git write-tree)"
+          if [ "$tree" = "$(git rev-parse 'HEAD^{tree}')" ]; then
+            echo "Tirion made no source edits this shift."
+            exit 0
+          fi
+          if git diff --cached -G 'hooks\.slack\.com/services/|discord(app)?\.com/api/webhooks/|ghp_[A-Za-z0-9]|github_pat_' --name-only HEAD | grep -q .; then
+            echo "Refusing to commit Tirion edits that contain a secret."
+            exit 1
+          fi
+          git diff --cached --stat HEAD
+          branch="tirion/fixes-${GITHUB_RUN_ID}"
+          commit="$(GIT_AUTHOR_NAME="$TIRION_GIT_NAME" GIT_AUTHOR_EMAIL="$TIRION_GIT_EMAIL" \
+            GIT_COMMITTER_NAME="$TIRION_GIT_NAME" GIT_COMMITTER_EMAIL="$TIRION_GIT_EMAIL" \
+            git commit-tree "$tree" -p HEAD -m "Fix SonarQube issues from overnight run ${GITHUB_RUN_ID}." \
+            -m "Edited by Tirion during the night shift. Review before merging: nothing is auto-merged.")"
+          git push origin "$commit:refs/heads/$branch"
+          echo "Pushed Tirion's edits to $branch for review."
+
       - name: Publish morning reports
         if: always()
         run: |
           set -euo pipefail
-          # Commit only the shift outputs. Tirion source edits stay uncommitted.
+          # Commit only the shift outputs. Tirion source edits never go to main from here (see the review-branch step).
           git add -- reports state runs
           if git diff --cached --quiet; then
             echo "No morning report changes to publish."
