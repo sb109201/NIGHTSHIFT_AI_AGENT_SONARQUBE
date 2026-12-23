@@ -14,10 +14,11 @@
     "pull-the-plug": "node scripts/pull-the-plug.mjs",
     "crash-restart": "node scripts/crash-restart-test.mjs",
     "overnight": "node --env-file-if-exists=.env scripts/overnight.mjs",
+    "dispatch:overnight": "node --env-file-if-exists=.env scripts/dispatch-overnight.mjs",
     "platform": "node --env-file-if-exists=.env scripts/platform.mjs",
     "platform:demo": "node --env-file-if-exists=.env scripts/platform.mjs demo",
     "test:platform": "node scripts/platform-test.mjs",
-    "test": "node scripts/pull-the-plug.mjs && node scripts/crash-restart-test.mjs && node scripts/platform-test.mjs && node scripts/solved-test.mjs"
+    "test": "node scripts/protect-test.mjs && node scripts/pull-the-plug.mjs && node scripts/crash-restart-test.mjs && node scripts/platform-test.mjs && node scripts/solved-test.mjs"
   },
   "dependencies": {
     "@future-agi/omega-core": "1.4.2",

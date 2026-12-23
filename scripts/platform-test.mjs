@@ -231,7 +231,7 @@ const chat = createServer((req, res) => { req.on("data", () => {}); req.on("end"
 await new Promise((r) => chat.listen(0, "127.0.0.1", r));
 process.env.SLACK_WEBHOOK_URL = `http://127.0.0.1:${chat.address().port}/hook`;
 await writeIntelReport(full);
-check(hook.length === 1 && /sent to Slack \(HTTP 204\)/.test(readFileSync(PF.mdReport, "utf8")), "with a webhook set and items needing attention, one Slack message is sent and the report says so");
+check(hook.length === 1 && /sent to Slack/.test(readFileSync(PF.mdReport, "utf8")) && !/HTTP 204/.test(readFileSync(PF.mdReport, "utf8")), "with a webhook set and items needing attention, one Slack message is sent and the report says so");
 const quiet = { ...full, findings: full.findings.filter((f) => f.importance === "low"), tasks: full.tasks };
 rmSync(join(dirname(PF.approvals), "approvals.json"), { force: true });
 await writeIntelReport(quiet);
