@@ -1,5 +1,5 @@
 Scanner here. I found 1 issue.
-Fixer here. I picked 0. 0 fixed with the quality gate OK. This was a dry run, so nothing was edited.
-Reporter here. Trouble first: 1 need a human.
+Fixer here. I picked 1. 0 fixed with the quality gate OK. Tirion edited files in this shift. Check git diff before merging.
+Reporter here. Trouble first: 1 failed.
 Merge ready: no. Nothing is auto merged. The shift had 0 stops and 0 resumes.
 Full details are in the morning dashboard.

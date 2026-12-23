@@ -1,19 +1,19 @@
 {
-  "scannedAt": "2026-12-19T12:41:06.936Z",
+  "scannedAt": "2026-12-22T02:16:50.868Z",
   "source": "sonarqube:https://sonarcloud.io",
   "note": "read open issues for sb109201_NIGHTSHIFT_AI_AGENT_SONARQUBE",
   "issues": [
     {
-      "key": "AaKON7RvZGT9RyziurIe",
-      "rule": "javascript:S4036",
-      "severity": "MINOR",
-      "type": "VULNERABILITY",
-      "file": "src/digest.mjs",
-      "line": 16,
-      "message": "Make sure the \"PATH\" variable only contains fixed, unwriteable directories.",
+      "key": "AaKZLgp6tbCtXUxgI3e8",
+      "rule": "javascript:S8786",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "file": "src/dashboard.mjs",
+      "line": 417,
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
       "tags": [
-        "cwe",
-        "former-hotspot"
+        "performance",
+        "regex"
       ]
     }
   ]

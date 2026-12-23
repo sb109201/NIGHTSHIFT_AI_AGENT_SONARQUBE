@@ -10,4 +10,8 @@ node_modules/
 .tirion/
 .agents/
 *.tmp
+*.lock
+*.key
+*.reads.jsonl
+reports/*.m4a
 .DS_Store

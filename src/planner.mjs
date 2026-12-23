@@ -6,7 +6,8 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { FILES, ROOT } from "./config.mjs";
 import { settleQualityGate } from "./sonar-gate.mjs";
-import { log, readJson, sleep, writeJson } from "./store.mjs";
+import { loadProgress, saveProgress } from "./memory.mjs";
+import { log, sleep } from "./store.mjs";
 
 const TERMINAL = new Set(["fixed", "failed", "needs_human", "dry_run"]);
 
@@ -26,13 +27,13 @@ export function skipReason(issue) {
   return null;
 }
 
-export function runPlanner(config) {
-  const existing = readJson(FILES.plan);
+export async function runPlanner(config) {
+  const existing = await loadProgress(FILES.plan);
   if (existing) {
     log("planner", `reusing saved plan: ${existing.picked.length} picked, ${existing.skipped.length} skipped`);
     return { picked: existing.picked.length, skipped: existing.skipped.length, reused: true };
   }
-  const { issues } = readJson(FILES.issues, { issues: [] });
+  const { issues } = await loadProgress(FILES.issues, { issues: [] });
   const picked = [];
   const skipped = [];
   for (const issue of issues) {
@@ -41,7 +42,7 @@ export function runPlanner(config) {
     else if (picked.length >= config.maxFixes) skipped.push({ key: issue.key, rule: issue.rule, reason: `over the limit of ${config.maxFixes} fixes per night` });
     else picked.push(issue);
   }
-  writeJson(FILES.plan, { plannedAt: new Date().toISOString(), picked, skipped });
+  await saveProgress(FILES.plan, { plannedAt: new Date().toISOString(), picked, skipped });
   log("planner", `picked ${picked.length} of ${issues.length} issues; skipped ${skipped.length}`);
   for (const s of skipped) log("planner", `  skip ${s.key} (${s.rule}): ${s.reason}`);
   return { picked: picked.length, skipped: skipped.length, reused: false };
@@ -95,9 +96,9 @@ const fileHash = (file) => {
  * A fix is only "fixed" (merge-ready) after Tirion edits and the SonarQube quality gate passes with the issue closed.
  */
 export async function runFixes(config) {
-  const { picked = [] } = readJson(FILES.plan, {});
-  const fixes = readJson(FILES.fixes, {});
-  const save = () => writeJson(FILES.fixes, fixes);
+  const { picked = [] } = await loadProgress(FILES.plan, {});
+  const fixes = await loadProgress(FILES.fixes, {});
+  const save = () => saveProgress(FILES.fixes, fixes);
   const tirion = tirionAvailable(config);
   log("planner", `tirion: ${tirion.ok ? `available (${tirion.detail})` : `unavailable (${tirion.detail})`}; mode: ${config.live ? "live" : "dry run (Tirion is not asked to edit)"}`);
   let done = 0;
@@ -128,7 +129,7 @@ export async function runFixes(config) {
       log("planner", `${issue.key}: dry run, would run: ${command}`);
     } else {
       fixes[issue.key] = { ...entry, status: "started" };
-      save();
+      await save();
       log("planner", `${issue.key}: running ${command}`);
       const hashBefore = fileHash(issue.file);
       const result = await runTirion(config, issue);
@@ -153,7 +154,7 @@ export async function runFixes(config) {
       }
       log("planner", `${issue.key}: ${fixes[issue.key].status} (${fixes[issue.key].note})`);
     }
-    save();
+    await save();
     done += 1;
     if (config.stepDelayMs) await sleep(config.stepDelayMs);
   }
@@ -162,7 +163,7 @@ export async function runFixes(config) {
     log("planner", "settling SonarQube quality gate (no merge until it passes)");
     const settled = await settleQualityGate(config, fixes, { analysisCwd: ROOT });
     Object.assign(fixes, settled.fixes);
-    save();
+    await save();
   }
 
   const counts = Object.values(fixes).reduce((acc, f) => ({ ...acc, [f.status]: (acc[f.status] ?? 0) + 1 }), {});

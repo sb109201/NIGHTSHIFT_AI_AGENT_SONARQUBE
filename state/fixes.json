@@ -1,0 +1,17 @@
+{
+  "AaKZLgp6tbCtXUxgI3e8": {
+    "key": "AaKZLgp6tbCtXUxgI3e8",
+    "rule": "javascript:S8786",
+    "file": "src/dashboard.mjs",
+    "line": 417,
+    "command": "tirion -C /home/runner/work/NIGHTSHIFT_AI_AGENT_SONARQUBE/NIGHTSHIFT_AI_AGENT_SONARQUBE --prompt 'Fix this SonarQube issue. Rule javascript:S8786 (MAJOR CODE_SMELL) in src/dashboard.mjs at line 417: Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking. Make the smallest local change that resolves it. Do not change behaviour or public API, do not touch other files, do not commit. Reply with one line saying what you changed.' --mode build --access workspace --format text",
+    "attempts": 1,
+    "startedAt": "2026-12-23T00:37:19.632Z",
+    "status": "failed",
+    "exitCode": 0,
+    "note": "Tirion edited the file, but sonar analysis failed (exit 1); not merge-ready",
+    "tirionOutput": "ly `src/dashboard.mjs` modified) passed after restoring `runs/` and `state/`. In `npm test`, `scripts/pull-the-plug.mjs`, `scripts/platform-test.mjs`, and `scripts/solved-test.mjs` passed, while `scripts/crash-restart-test.mjs` failed on the unrelated Omega memory resume check (`FAIL finished fix restored from Omega memory was not redone`).\ntirion: completed in 6m 45s, 15 tool calls, 2 failed, 3 files, gemini-4-hydrogen, 322,553 input and 7,526 output tokens, $0.28, session sess_85e4e6d73182fb45",
+    "gateOutput": "ain, type: long\n[INFO]  ScannerEngine: Create analysis (done) | time=536ms\n[INFO]  ScannerEngine: Load quality profiles\n[INFO]  ScannerEngine: Load quality profiles (done) | time=365ms\n[INFO]  ScannerEngine: Load active rules\n[INFO]  ScannerEngine: Load active rules (done) | time=459ms\n[ERROR] ScannerEngine: You are running CI analysis while Automatic Analysis is enabled. Please consider disabling one or the other.\n[ERROR] Bootstrapper: An error occurred: Error: Scanner engine failed with code 1",
+    "endedAt": "2026-12-23T00:44:14.098Z"
+  }
+}

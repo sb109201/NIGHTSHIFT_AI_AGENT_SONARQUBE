@@ -17,7 +17,7 @@ const TYPES = {
 
 const LINKS = [
   ["morning-dashboard.html", "Morning dashboard"],
-  ["morning-comic.html", "Comic recap"],
+  ["morning-comic.html", "Night recap"],
   ["morning-report.md", "Morning report"],
   ["morning-digest.txt", "Email digest"],
   ["morning-voice.txt", "Voice note script"],

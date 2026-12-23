@@ -1,12 +1,13 @@
 // The Omega workflow: input -> scan -> plan -> fix -> report -> output. Omega saves a checkpoint after every
-// step (superstep); the checkpoint saver below writes it to state/checkpoint.json before the next step starts.
+// step (superstep); the checkpoint saver below writes it to Omega memory and state/checkpoint.json before the next step starts.
 import { AgentWorkflowRunner, OmegaRuntime, ToolRegistry, defineWorkflow, inputStep, outputStep, toolStep } from "@future-agi/omega-core";
 import { tool } from "@future-agi/omega-sdk";
 import { FILES } from "./config.mjs";
 import { runScanner } from "./scanner.mjs";
 import { runFixes, runPlanner } from "./planner.mjs";
 import { runReporter } from "./reporter.mjs";
-import { log, readJson, writeJson } from "./store.mjs";
+import { observe, saveProgress } from "./memory.mjs";
+import { log, readJson } from "./store.mjs";
 
 export const STEPS = ["scan", "plan", "fix", "report"];
 
@@ -43,7 +44,7 @@ export function nightShiftWorkflow() {
 export function createRunner(config, { onStep } = {}) {
   const tools = new ToolRegistry();
   for (const definition of createTools(config)) tools.register(definition);
-  const onEvent = (event) => {
+  const onEvent = async (event) => {
     if (event.kind === "workflow.step.started") {
       onStep?.(event.nodeId);
       log("workflow", `step ${event.nodeId} started`);
@@ -53,10 +54,11 @@ export function createRunner(config, { onStep } = {}) {
     } else if (event.kind === "workflow.step.failed") {
       log("workflow", `step ${event.nodeId} FAILED: ${event.error}`);
     } else if (event.kind === "workflow.checkpointed") {
-      writeJson(FILES.checkpoint, { workflowRunId: event.workflowRunId, checkpoint: event.checkpoint });
+      await saveProgress(FILES.checkpoint, { workflowRunId: event.workflowRunId, checkpoint: event.checkpoint });
       const shift = readJson(FILES.shift, {});
       shift.completedSteps = event.checkpoint.completedNodeIds;
-      writeJson(FILES.shift, shift);
+      await saveProgress(FILES.shift, shift);
+      observe("checkpoint saved", { superstep: event.checkpoint.superstep, next: event.checkpoint.nextNodeIds });
       log("workflow", `checkpoint saved: superstep ${event.checkpoint.superstep}, next [${event.checkpoint.nextNodeIds.join(", ")}]`);
     }
   };

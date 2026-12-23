@@ -51,6 +51,7 @@ check(Object.keys(after).length === 3, "all 3 picked issues are handled");
 const key = Object.keys(before)[0];
 check(after[key].startedAt === before[key].startedAt, `finished fix ${key} was not redone`);
 check(json("shift.json").status === "finished", "shift is marked finished");
+check(existsSync(join(root, "state", "omega-memory.json")), "Omega memory saved the shift");
 check(existsSync(join(root, "reports", "morning-report.md")), "morning report written");
 check(/resumed/.test(readFileSync(join(root, "reports", "morning-report.md"), "utf8")), "report mentions the resume");
 console.log(process.exitCode ? "pull-the-plug test FAILED" : "pull-the-plug test passed");
