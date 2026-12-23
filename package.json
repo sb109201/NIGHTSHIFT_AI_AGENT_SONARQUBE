@@ -5,7 +5,9 @@
   "type": "module",
   "private": true,
   "license": "MIT",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "start": "node --env-file-if-exists=.env src/boot.mjs",
     "shift": "node --env-file-if-exists=.env src/watch.mjs",
@@ -18,12 +20,16 @@
     "platform": "node --env-file-if-exists=.env scripts/platform.mjs",
     "platform:demo": "node --env-file-if-exists=.env scripts/platform.mjs demo",
     "test:platform": "node scripts/platform-test.mjs",
-    "test": "node scripts/protect-test.mjs && node scripts/pull-the-plug.mjs && node scripts/crash-restart-test.mjs && node scripts/platform-test.mjs && node scripts/solved-test.mjs"
+    "test": "node scripts/protect-test.mjs && node scripts/coverage-test.mjs && node scripts/pull-the-plug.mjs && node scripts/crash-restart-test.mjs && node scripts/platform-test.mjs && node scripts/solved-test.mjs",
+    "coverage": "c8 --reporter=lcov --reporter=text --report-dir=coverage npm test"
   },
   "dependencies": {
     "@future-agi/omega-core": "1.4.2",
     "@future-agi/omega-memory": "1.4.2",
     "@future-agi/omega-sdk": "1.4.2",
     "@sonar/scan": "5.1.0"
+  },
+  "devDependencies": {
+    "c8": "^12.0.0"
   }
 }
