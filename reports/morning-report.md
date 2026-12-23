@@ -26,5 +26,5 @@ Issues found: 1. Picked for auto-fix: 1. Fixed (gate OK): 0. Failed: 1. Pending 
 - Nothing is auto-merged. Merge only what `state/merge-ready.json` marks ready.
 - This report only states what the state files show.
 - Chat message sent to Slack (HTTP 200); sent to Discord (HTTP 204). Nothing else was sent.
-- Voice note script was written to disk; no audio was made (the say command is not available here).
+- Voice note audio was written to disk. The dashboard can play it; it was not sent.
 - Comic recap was written to disk; it was not sent anywhere.

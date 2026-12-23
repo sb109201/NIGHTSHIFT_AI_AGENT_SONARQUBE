@@ -49,7 +49,7 @@ export async function deliverVoice(model) {
   rmSync(FILES.voice, { force: true }); // never leave an older shift's audio next to this shift's script
   try {
     await run("say", ["-o", FILES.voice, "-f", FILES.voiceScript], { timeout: SAY_TIMEOUT_MS });
-    return { file: FILES.voice, line: "Voice note audio was written to disk; it was not played or sent." };
+    return { file: FILES.voice, line: "Voice note audio was written to disk. The dashboard can play it; it was not sent." };
   } catch {
     rmSync(FILES.voice, { force: true }); // a half-written file must not look like a finished note
     return { file: FILES.voiceScript, line: "Voice note script was written to disk; no audio was made (the say command is not available here)." };

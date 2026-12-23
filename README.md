@@ -80,7 +80,7 @@ Optional chat message: put `SLACK_WEBHOOK_URL`, `DISCORD_WEBHOOK_URL` and/or `GO
 
 Night recap: the report step always writes `reports/morning-comic.html`, a tap-through morning story. Tap, swipe, or use the arrow keys. Hold to pause. Chapters opens the story index. The story leads with what needs you, then the Scanner, the Fixer, open notes, a tappable timeline, earlier nights from `runs/shift-*.log`, badges, merge-ready, and a closing poster whose counts jump back to the matching card. Earlier-night lines come only from those logs. An unfixed issue note appears only after a tap. There are no URLs, prompts, or tokens. The title and colours follow the numbers, a night with trouble is never called a win, and local demo issues and dry runs are labelled as such. Open it with `open reports/morning-comic.html`. It is a static page and is never sent anywhere.
 
-Voice note: the report step always writes `reports/morning-voice.txt`, a short script where the Scanner, Fixer and Reporter each read one line (counts, trouble first, merge-ready, stops and resumes; no issue text, URLs or tokens). Where the macOS `say` command exists it also renders `reports/morning-voice.m4a`; open it with `open reports/morning-voice.m4a`. Nothing is played aloud or sent anywhere, and the report says whether audio was made. Elsewhere only the script is written.
+Voice note: the report step always writes `reports/morning-voice.txt`, a short script where the Scanner, Fixer and Reporter each read one line (counts, trouble first, merge-ready, stops and resumes; no issue text, URLs or tokens). Where the macOS `say` command exists it also renders `reports/morning-voice.m4a`. The morning dashboard shows a player on the morning report and a Voice note page with the spoken script. Press play to hear it. Nothing plays by itself and nothing is sent anywhere. The report says whether audio was made. Elsewhere only the script is written, and the dashboard shows that script.
 
 Email digest: the report step always writes `reports/morning-digest.txt`: a subject line, what went wrong, then one entry per attempted issue with a GitHub link to the file and line, and a SonarQube issue link when the issues came from SonarQube. It is emailed through [Resend](https://resend.com) only when `RESEND_API_KEY`, `DIGEST_EMAIL_TO` (comma-separated) and `DIGEST_EMAIL_FROM` are all set in `.env`; the reports say it was sent only after Resend answers 2xx, and a failed send never fails the shift. Fixes are never committed, so GitHub links point at the file on the current branch, not at the uncommitted change; use `git diff` or push a branch first. The dashboard and log links are `file://` paths on the machine that ran the shift. If a shift is killed after the send but before it is checkpointed, the resumed shift sends again.
 
@@ -93,7 +93,7 @@ Email digest: the report step always writes `reports/morning-digest.txt`: a subj
 - `reports/morning-message.txt` optional six-line chat message (see above).
 - `reports/morning-digest.txt` the email digest, with links to every attempted issue.
 - `reports/morning-comic.html` the tap-through night recap.
-- `reports/morning-voice.txt` the voice note script, and `reports/morning-voice.m4a` its audio (macOS only; not committed).
+- `reports/morning-voice.txt` the voice note script, and `reports/morning-voice.m4a` its audio (macOS only). The dashboard plays that audio.
 
 `runs/`, `state/`, and `reports/` are committed so the latest shift is visible on GitHub. The next run rewrites them.
 

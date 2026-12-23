@@ -52,6 +52,12 @@ button,input{font-family:inherit;font-size:inherit}
 .gate-line.bad{color:var(--bad)} .gate-line.bad .mark{background:var(--bad)}
 .need-line{color:var(--warn);margin-bottom:12px} .need-line .mark{background:var(--warn)}
 .need-line.quiet{color:var(--muted);font-weight:500} .need-line.quiet .mark{background:#8d8898}
+.voice{margin:4px 16px 16px;padding:12px;border:1px solid #c9a22744;border-radius:10px;background:#1a1408}
+.voice .label{margin:0 0 8px;color:var(--gold);font:700 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase}
+.voice audio,#voice audio{display:block;width:100%;height:36px;margin-top:12px}
+.voice .open{display:inline-block;margin-top:8px;color:var(--gold);font-size:13px}
+.spoken{margin:12px 0 0;padding:0;list-style:none}
+.spoken li{margin:0 0 8px;padding:8px 10px;border:1px solid #ffffff14;border-radius:8px;color:#e7e2d6}
 .lead,h1,.eyebrow{margin:0}
 .eyebrow{color:var(--gold);letter-spacing:.14em;text-transform:uppercase;font-size:11px;font-weight:700}
 h1{margin-top:6px;font-size:clamp(26px,4vw,36px);letter-spacing:-.04em;line-height:1.05}
@@ -144,6 +150,9 @@ function route() {
     else link.removeAttribute("aria-current");
   }
   if (page === "issues") applyIssues(arg || "all");
+  for (const audio of document.querySelectorAll("audio")) {
+    if (!target.contains(audio)) audio.pause();
+  }
   window.scrollTo(0, 0);
 }
 search?.addEventListener("input", () => {
@@ -364,18 +373,38 @@ function reportLinks() {
   const items = [
     ["morning-comic.html", "Night recap"],
     ["morning-report.md", "Markdown report"],
-    ["morning-digest.txt", "Digest"],
-    ["morning-voice.txt", "Voice script"]
+    ["morning-digest.txt", "Digest"]
   ];
   if (existsSync(FILES.message)) items.push(["morning-message.txt", "Chat message"]);
-  if (existsSync(FILES.voice)) items.push(["morning-voice.m4a", "Voice audio"]);
   return items;
+}
+
+function readVoice() {
+  let script = "";
+  try {
+    if (existsSync(FILES.voiceScript)) script = readFileSync(FILES.voiceScript, "utf8").trim();
+  } catch {
+    script = "";
+  }
+  return { script, audio: existsSync(FILES.voice) };
+}
+
+function voicePlayer(voice) {
+  if (voice.audio) {
+    return `<audio controls preload="metadata" src="morning-voice.m4a">This browser cannot play the voice note. <a href="morning-voice.m4a">Open the audio file</a>.</audio>`;
+  }
+  return `<p class="quiet">${voice.script ? "No audio was made for this shift. The script is below." : "No voice note is recorded for this shift."}</p>`;
+}
+
+function voiceScript(voice) {
+  if (!voice.script) return "";
+  return `<ol class="spoken">${voice.script.split("\n").filter(Boolean).map((line) => `<li>${esc(line)}</li>`).join("")}</ol>`;
 }
 
 function noteHref(note) {
   if (note.startsWith("Dry run:")) return "#pipeline/fix";
   if (note.startsWith("A fix is merge-ready") || note.startsWith("Nothing is auto-merged") || note.startsWith("Tirion exiting")) return "#gate";
-  if (note.startsWith("Voice note")) return existsSync(FILES.voice) ? "morning-voice.m4a" : "morning-voice.txt";
+  if (note.startsWith("Voice note")) return "#voice";
   if (note.startsWith("Comic recap")) return "morning-comic.html";
   if (note.startsWith("Chat message")) return existsSync(FILES.message) ? "morning-message.txt" : "#notes";
   if (note.startsWith("This report only states")) return "#overview";
@@ -466,6 +495,7 @@ export function renderDashboard(model) {
   const links = linksFor(model);
   const flow = pipeline(model, rows);
   const reports = reportLinks();
+  const voice = readVoice();
   const log = nightLog(model);
   const gate = gateLine(model);
   const needs = needsLine(model);
@@ -483,6 +513,7 @@ export function renderDashboard(model) {
 <a href="#pipeline">Pipeline</a>
 <a href="#timeline">Timeline</a>
 <a href="#notes">Notes</a>
+<a href="#voice">Voice note</a>
 ${reports.map(([href, label]) => `<a href="${href}">${label}</a>`).join("")}
 </nav>
 <section class="page on" id="overview">
@@ -497,6 +528,11 @@ ${log.length ? `<ol class="log">${log.map((line) => `<li><a href="${esc(line.hre
 <ul class="bullets">${morningBullets(model).map(([href, text]) => `<li><a href="${href}"><i class="mark" aria-hidden="true"></i><span>${esc(text)}</span></a></li>`).join("")}</ul>
 <a class="gate-line ${gate.tone}" href="#gate"><i class="mark" aria-hidden="true"></i><span>${esc(gate.text)}</span></a>
 <a class="need-line${needs.quiet ? " quiet" : ""}" href="${needs.quiet ? "#notes" : "#attention"}"><i class="mark" aria-hidden="true"></i><span>${esc(needs.text)}</span></a>
+<div class="voice">
+<p class="label">Voice note</p>
+${voicePlayer(voice)}
+<a class="open" href="#voice">Open the spoken script</a>
+</div>
 </article>
 <p class="lead">This page is a snapshot of the last shift. It does not re-scan SonarQube. ${model.nothingEdited ? "Dry run: nothing in this repository was edited. " : ""}${model.source === "local" ? "Local demo issues, not a real SonarQube scan. " : ""}Nothing is auto-merged.</p>
 </section>
@@ -511,7 +547,8 @@ ${model.timeline.map((item, index) => pageShell(`moment-${index}`, "Timeline", `
 ${pageShell("notes", "Notes", `<h1>How to read this</h1><ul class="notes">${model.notes.map((note) => {
     const href = noteHref(note);
     return `<li>${href ? `<a href="${esc(href)}">${esc(note)}</a>` : `<span class="note-line">${esc(note)}</span>`}</li>`;
-  }).join("")}</ul><div class="actions">${reports.map(([href, label]) => `<a href="${href}">${label}</a>`).join("")}</div>`)}
+  }).join("")}</ul><div class="actions"><a href="#voice">Voice note</a>${reports.map(([href, label]) => `<a href="${href}">${label}</a>`).join("")}</div>`)}
+${pageShell("voice", "Voice note", `<h1>Read by the agents</h1><p class="lead">Scanner, Fixer, and Reporter each read one line from this saved shift. Press play. Nothing is sent, and this page does not re-scan SonarQube.</p>${voicePlayer(voice)}${voiceScript(voice)}<div class="actions">${voice.audio ? `<a href="morning-voice.m4a">Open the audio file</a>` : ""}${voice.script ? `<a href="morning-voice.txt">Open the script</a>` : ""}<a href="#overview">Back to overview</a></div>`)}
 ${pageShell("missing", "Missing", `<h1>Page not recorded</h1><p class="quiet">That dashboard page is not in this snapshot.</p><div class="actions"><a href="#overview">Back to overview</a></div>`)}
 <p class="foot">Built from the last shift state files only. ${esc(model.delivery ?? "")}</p>
 </div>
